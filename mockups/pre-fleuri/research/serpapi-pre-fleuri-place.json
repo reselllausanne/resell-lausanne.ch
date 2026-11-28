@@ -1,0 +1,201 @@
+{
+  "search_metadata": {
+    "id": "6b0b25af246a1cda37ea8652",
+    "status": "Success",
+    "json_endpoint": "https://serpapi.com/searches/uWqvdZ9DIz5XJzgBE8_OpHzf7jpVjq0_7wr2mKq2cHw/6b0b25af246a1cda37ea8652.json",
+    "markdown_endpoint": "https://serpapi.com/searches/uWqvdZ9DIz5XJzgBE8_OpHzf7jpVjq0_7wr2mKq2cHw/6b0b25af246a1cda37ea8652.md",
+    "created_at": "2026-11-28 19:04:15 UTC",
+    "processed_at": "2026-11-28 19:04:15 UTC",
+    "google_maps_url": "https://www.google.com/maps/place///data=!4m6!3m5!1s0x478c2fcdc4e096b3:0x53c9e9de0399e8ce!8m2!3d0!4d0!16s?hl=fr&gl=ch",
+    "raw_html_file": "https://serpapi.com/searches/uWqvdZ9DIz5XJzgBE8_OpHzf7jpVjq0_7wr2mKq2cHw/6b0b25af246a1cda37ea8652.html",
+    "prettify_html_file": "https://serpapi.com/searches/uWqvdZ9DIz5XJzgBE8_OpHzf7jpVjq0_7wr2mKq2cHw/6b0b25af246a1cda37ea8652.prettify",
+    "total_time_taken": 0.25
+  },
+  "search_parameters": {
+    "engine": "google_maps",
+    "type": "place",
+    "data": "!4m5!3m4!1s0x478c2fcdc4e096b3:0x53c9e9de0399e8ce!8m2!3d46.512848!4d6.6299357",
+    "google_domain": "google.com",
+    "hl": "fr",
+    "gl": "ch"
+  },
+  "place_results": {
+    "title": "Le Pré-Fleuri",
+    "place_id": "ChIJs5bgxM0vjEcRzuiZA97pyVM",
+    "data_id": "0x478c2fcdc4e096b3:0x53c9e9de0399e8ce",
+    "data_cid": "6037613915219290318",
+    "reviews_link": "https://serpapi.com/search.json?data_id=0x478c2fcdc4e096b3%3A0x53c9e9de0399e8ce&engine=google_maps_reviews&hl=fr",
+    "photos_link": "https://serpapi.com/search.json?data_id=0x478c2fcdc4e096b3%3A0x53c9e9de0399e8ce&engine=google_maps_photos&hl=fr",
+    "gps_coordinates": {
+      "latitude": 46.512848,
+      "longitude": 6.6299357
+    },
+    "place_id_search": "https://serpapi.com/search.json?engine=google_maps&google_domain=google.com&hl=fr&place_id=ChIJs5bgxM0vjEcRzuiZA97pyVM",
+    "provider_id": "/g/11byx7q54c",
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLf4s1wKt6YDShX5TP_w_-pS9CrEmd17_ZS05QHWBWCv9YW8WM95P7SSDbHWx5BTBj0Hs4JaFUnfzM1sIb5NWPgpmluiNi_5DFMN_oaXACt7jPFAG6rR_5Ha-tcu25vwGRLLdrTK=w1000-h1000-c-n",
+    "serpapi_thumbnail": "https://serpapi.com/images/url/U0_9uXicHcRdDoIgAADgE5FYkdnWgz-ZlToLG9ULUzStVBxgti7YGbpNW9_D9_1USnVyoWl1NRmVnJd10ctCMN6qolUjxhutFKmUgEnNsuxHE1ynUh92anZ2cXVCSUwHCjpsOmLV5LpBLxiivU9s4jzNM5mT0ESxgbGb-eSF7MS-Q19Ot6l3bK_vUJebDEUkLrum7m_RjSLXCyPK05PlKOMee9Z6Jg4U-SlQrB-j57A-BEEukt1y0CGEoPrPQPsDz5dDDg",
+    "rating_summary": [
+      {
+        "stars": 1,
+        "amount": 25
+      },
+      {
+        "stars": 2,
+        "amount": 17
+      },
+      {
+        "stars": 3,
+        "amount": 26
+      },
+      {
+        "stars": 4,
+        "amount": 81
+      },
+      {
+        "stars": 5,
+        "amount": 576
+      }
+    ],
+    "rating": 4.6,
+    "reviews": 725,
+    "type": [
+      "Restaurant géorgien"
+    ],
+    "extensions": [
+      {
+        "accessibility": [
+          "Entrée accessible en fauteuil roulant",
+          "Places assises accessibles en fauteuil roulant"
+        ]
+      }
+    ],
+    "address": "Av. d'Ouchy 22, 1006 Lausanne",
+    "country": "Suisse",
+    "phone": "021 616 63 67",
+    "open_state": "Ouvert · Ferme à 00:00",
+    "plus_code": "GJ7H+4X Lausanne",
+    "hours": [
+      {
+        "samedi": "12:30–15:00, 18:30–00:00"
+      },
+      {
+        "dimanche": "12:30–15:00, 18:30–23:00"
+      },
+      {
+        "lundi": "Fermé"
+      },
+      {
+        "mardi": "11:30–14:00, 18:30–23:00"
+      },
+      {
+        "mercredi": "11:30–14:00, 18:30–23:00"
+      },
+      {
+        "jeudi": "11:30–14:00, 18:30–23:00"
+      },
+      {
+        "vendredi": "11:30–14:00, 18:30–23:00"
+      }
+    ],
+    "user_reviews": {
+      "most_relevant": [
+        {
+          "username": "Theo",
+          "rating": 5,
+          "contributor_id": "106217301067080199672",
+          "user_review_count": 66,
+          "user_photo_count": 172,
+          "user_thumbnail": "https://lh3.googleusercontent.com/a-/ALV-UjUpIwXHCVSC56aJX5yiE8BlsVC1PuDu4lxLk9kB0mo8gwAeIg=s120-c-rp-mo-ba12-br100",
+          "description": "10/10\nExpérience incroyable et inoubliable. C’était ma deuxième fois dans ce restaurant et j’en resort encore plus heureux que jamais. Les saveurs sont tellement délicieuses, les plats sont cuits à la perfection!!!\nIl y a beaucoup de choix et ça peut être difficile mais notre serveur (merciiiii a lui) nous a conseillé.\nTout les plats étaient absolument délicieux. C’est dommage que mon estomac n’est pas assez grand pour commander tout le menu.\n\n⚠️Il faut commander au moins 24 heures à l’avance si vous voulez un désesert fais maison.\nEt ça vaut la peine de réserver\n\nSuper endroit pour passer une soirée génial entre potes ou autres.\nJ’y retourne des que j’aurai l’occasion\n\nMerci encore pour l’accueil.",
+          "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2psdWVUWmtRMHN4TTI1cGRsRTRibVJKZDNGalExRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOjlueTZkQ0sxM25pdlE4bmRJd3FjQ1E%7C%7C?hl=fr",
+          "images": [
+            {
+              "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLcNl67G3uCk2snSOrDPLGvghkQ_-BItO5VHrLn2Ce91M0WleZLbEgnD8NUqwkFRv4ZFlBZh5zyvsD8dx3PPa73OZAgN1sxlxAhPzzJ4kAsGVIQ0touHnr01AlCx4I0c-V51EK9A80BBPwlh=k-no"
+            },
+            {
+              "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLedoSKCkb9w0hsZhSUw-ijX_MANM0O-AT2qXUa382OWPfLv3buaMHCcBcH2aRz1BNNhexkw8K7NPSdzhmaDU65haHexkrXzQ_Dvy4aH3ZIWkk7G1yuWR3KB0rS1oJRXbXpzvMSilZPY9UMf=k-no"
+            },
+            {
+              "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfqmwsONZEOae24ar09xNv5zKAj1tzHXrsm7Bzfk-H4Z45X8OsMgC6Fpw-R7ysXxhkZRvI2c3WakB5S67jKC8f_rqd0iq8zyTRdmgtks87Ct8adHLvSxLQwFyGySsTbPQHHrVFOqZjlLKQ=k-no"
+            },
+            {
+              "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfJg_Rq5jaIMCnh6ftq3UwXKwLKfeybzVk3SGY-e1CMPvPM4QNtkB6e2dbuAT7g8nOz4uT2Vpt9HD_szrMNYpZ1rJIATSG1IYYiCVZWSN0eA7_Ndy_Jw-3LQ3UtX1ib-CWEB3seeudQMcM=k-no"
+            },
+            {
+              "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfqx9DSmENyO-FpNIuN0p0goNOF6wGUAdDJ20z8ai1uITCQAHijykTza67rAWsBRbln4QN163F-TXKtBids4s0z1lCZ6fvbpc5Eb9pa9IRDTXo17_lrW11Xw_M5NKEX78PVI-QRpLBxLf-Z=k-no"
+            },
+            {
+              "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLcM8Auze2u4StbH7s7twjta7V-4YY4XQlsE9raFQxtNovvXtIhuZPKv0-ykR0wCOnp_OveeD5ulFjBgt55EflV7rGvcNxmJ5Xe8Hznk61CMK4rGoI8W-W_DEL5KBUER26zFmwKBeZuq9nzv=k-no"
+            },
+            {
+              "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfsmHZT5yt2H4yy1c_0SGb4OjU6YeRGWe-S6nGbx_aN7xglwUegDESOCTsk0Cz3ECdaI4jloaGgL-2SmNpDRQ8S7_AchFUrjU9Ll6yZWb_lk0roXEZZ4RhBODCOYtHW37NwKcNzHCjJMqlW=k-no"
+            }
+          ],
+          "date": "il y a 5 mois",
+          "date_iso8601": "2026-06-13T11:27:53+00:00"
+        },
+        {
+          "username": "Luci Rodriguez",
+          "rating": 5,
+          "contributor_id": "100822437155946676740",
+          "user_review_count": 15,
+          "user_photo_count": 1,
+          "user_thumbnail": "https://lh3.googleusercontent.com/a/ACg8ocKZYcJE64ZRJIT_I2LQz6iZSZG4LTH3oRS0pwxn-ESpUIGYEQ=s120-c-rp-mo-ba12-br100",
+          "description": "Une très belle découverte ! Une cuisine excellente, pleine de saveurs. Nous avons passé un merveilleux moment. Une adresse à découvrir absolument !",
+          "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pGVVprcFdPWGRRU0UxNVRVSnJSbll0TkZOd1dGRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOjFUZkpWOXdQSE15TUJrRnYtNFNwWFE%7C%7C?hl=fr",
+          "images": [
+            {
+              "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfjU5Pqy9lMdVlnTscugpOTtkISc3Blhs0B0m7QjwgqhoSAC4b7y1wHuRQxVc9nds3e_4PzsoU3inn2xfaZ9hEiNakiJeBsTMQ10xAzubzroBypKtA9NHjZvKsKXiyXLPnWy61XZK2R5RL2=k-no"
+            }
+          ],
+          "date": "il y a une semaine",
+          "date_iso8601": "2026-11-21T14:34:58+00:00"
+        },
+        {
+          "username": "Kellyana F. Silva",
+          "rating": 5,
+          "contributor_id": "102331393127223720105",
+          "user_review_count": 2,
+          "user_photo_count": 0,
+          "user_thumbnail": "https://lh3.googleusercontent.com/a/ACg8ocKV4bJoxk33BnbFldD6FPB-Utt3IJbAW9jFrkaMHfP9temChg=s120-c-rp-mo-br100",
+          "description": "Cela faisait un petit moment que je n’avais pas eu l’occasion de revenir dans ce magnifique restaurant, malheureusement parce que j’habite un peu loin.\n\nMais quel bonheur d’y être retournée ! Qu’est-ce que ça m’avait manqué ! 😍 Toujours aussi délicieux, avec un accueil aussi chaleureux et attentionné que lors de mes précédentes visites.\n\nJe pense pouvoir l’affirmer sans hésiter : c’est définitivement mon restaurant préféré ! ❤️\n\nUn immense merci à toute l’équipe pour vos plats savoureux et votre accueil toujours aussi chaleureux. C’est un vrai plaisir de revenir chez vous à chaque fois !\n\nPS : Petit conseil aux nouveaux visiteurs. Evitez de mettre une ceinture… vous risquez bien de devoir la desserrer d’un cran après le repas !",
+          "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xvNFZrbGhlRlo2UTBscFptb3hTR0V0VW14aWNGRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOlo4VklheFZ6Q0lpZmoxSGEtUmxicFE%7C%7C?hl=fr",
+          "date": "il y a une semaine",
+          "date_iso8601": "2026-11-17T19:03:04+00:00"
+        },
+        {
+          "username": "Mariia",
+          "rating": 5,
+          "contributor_id": "108197896892059077490",
+          "user_review_count": 22,
+          "user_photo_count": 13,
+          "user_thumbnail": "https://lh3.googleusercontent.com/a/ACg8ocLEut7q8FW7yB_r51jZD7U2_sBhZlAVtCnI1xaruVi4NscAxi4A=s120-c-rp-mo-ba12-br100",
+          "description": "Un repas inoubliable, merci pour tout !\nOn a passé une soirée absolument magique ! La cuisine géorgienne était authentique et délicieuse — les khinkali fondaient en bouche et le fromage du khachapuri était parfait 🤤\nMention spéciale aux serveurs qui nous ont accompagnés toute la soirée — adorables, souriants et tellement enthousiastes ! On sentait vraiment leur amour du métier et leur fierté de faire découvrir leur cuisine. Ça change tout à l'expérience !\nLe service était aux petits soins du début à la fin, attentionné et chaleureux. Vous avez rendu l'anniversaire de notre table vraiment spécial avec une attention touchante — on était très émus. Ces petits gestes font toute la différence !\nSans hésitation le meilleur restaurant géorgien, on reviendra très vite et on recommande chaudement à tout le monde😊",
+          "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25GS1luSnFRbGsyT0hneU9XaDVaREoxUmtWT2MxRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOnFKYnJqQlk2OHgyOWh5ZDJ1RkVOc1E%7C%7C?hl=fr",
+          "images": [
+            {
+              "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLeXQYAbYeBWeZpBcXWKOOjQ8mArlKDnWKL--HcaDxVTEkrlDR17B9V42LE7L3dPoVN4rfqot0zvhfdW8V1r0peveH5fREdvnRtYMroBAKjp6XfvxvNT7ECllCU162RoOlg1lSwwM019HInp=k-no"
+            },
+            {
+              "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfm437ZZdQCbduFUa5OwCe3kt2BMrZDT5sGQ6sy3HnxYFAJNAbNcXrw-vi8vCXjGIhlgtEGrI1sVIaCaptP6uZjYv9b-zfN6mihzykEK4X-4WWFNPpol6ABdwx2Wy5i_w0bGFRlZX-qLKk=k-no"
+            }
+          ],
+          "date": "il y a 7 mois",
+          "date_iso8601": "2026-04-26T07:27:34+00:00"
+        },
+        {
+          "username": "Jules Ferrari",
+          "rating": 5,
+          "contributor_id": "115402999512920849181",
+          "user_review_count": 6,
+          "user_photo_count": 0,
+          "user_thumbnail": "https://lh3.googleusercontent.com/a/ACg8ocKkLgtODnvIbb5dnF2WVFWLsDkGXZ6eu2XMfjgTZ1oKuemq=s120-c-rp-mo-br100",
+          "description": "Une magnifique découverte au restaurant Pré Fleuri à Lausanne ! Au-delà d’une cuisine absolument délicieuse, c’est surtout la passion et la générosité de Muto (en espérant ne pas écorcher son prénom !) qui rendent l’expérience si particulière. On ressent sa véritable envie de partager sa cuisine, ses origines et son histoire.\n\nUne expérience aussi gourmande qu’authentique, portée par un accueil chaleureux et sincère.\n\nEt comme promis lors de notre toast, nous reviendrons avec grand plaisir !",
+          "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21jek1VcHRRVXhuVVhOdE5uaDJTSFp6WWpBMFlrRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOmczMUptQUxnUXNtNnh2SHZzYjA0YkE%7C%7C?hl=fr",
+          "date": "il y a 3 semaines",
+          "date_iso8601": "2026-11-03T20:37:44+00:00"
+        }
+      ]
+    }
+  }
+}
