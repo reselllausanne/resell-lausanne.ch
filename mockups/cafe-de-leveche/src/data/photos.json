@@ -1,33 +1,184 @@
 [
-  { "id": "facade-terrasse", "category": "lieu", "file": "img_01-1500.jpg", "alt": "Façade du Café de l'Évêché et sa terrasse avec tables en bois, rue Louis-Curtat" },
-  { "id": "terrasse-vitrine", "category": "lieu", "file": "img_02-1500.jpg", "alt": "Terrasse en bois devant la vitrine du café" },
-  { "id": "terrasse-soir", "category": "lieu", "file": "img_03-1500.jpg", "alt": "Terrasse pleine de convives en soirée, sous les lumières" },
-  { "id": "nuit-pont", "category": "lieu", "file": "img_04-804.jpg", "alt": "Le café de nuit près du pont Bessières, enseigne éclairée" },
-  { "id": "salle-fresque", "category": "lieu", "file": "img_06-804.jpg", "alt": "Salle à manger aux tables dressées avec fresque de la cathédrale au mur" },
-  { "id": "salle-rouge", "category": "lieu", "file": "img_07-804.jpg", "alt": "Salle aux nappes rouges et appliques murales" },
-  { "id": "salle-lustre", "category": "lieu", "file": "img_08-749.jpg", "alt": "Salle voûtée avec lustre et fresque de la cathédrale de Lausanne" },
-  { "id": "salle-boiseries", "category": "lieu", "file": "img_09-804.jpg", "alt": "Tables dressées en nappes rouges devant les boiseries" },
-  { "id": "fromages-cave", "category": "lieu", "file": "img_12-1500.jpg", "alt": "Meules de fromage empilées en cave d'affinage" },
-  { "id": "fresque-anno-1525", "category": "lieu", "file": "img_14-793.jpg", "alt": "Fresque murale de trois personnages en costumes anciens, mention Anno 1525" },
-  { "id": "fresque-cortege", "category": "lieu", "file": "img_15-804.jpg", "alt": "Fresque murale d'un cortège de cavaliers devant une ville fortifiée" },
-  { "id": "fresque-ville", "category": "lieu", "file": "img_16-804.jpg", "alt": "Fresque murale de personnages en habits traditionnels devant la ville" },
-  { "id": "salade-composee", "category": "plat", "file": "10953016-e67c-4bb0-ac19-ddc96bbf4920-1080.jpg", "alt": "Salade composée dressée avec charcuterie, œuf et crudités" },
-  { "id": "salade-jambon-oeuf", "category": "plat", "file": "37a12b11-56a7-41a1-b548-60422c6a0981-1080.jpg", "alt": "Salade au jambon cru, œuf poché et tuiles de parmesan" },
-  { "id": "salade-asperges", "category": "plat", "file": "59601281-10d9-44b8-8fe9-68f9aeb27267-1080.jpg", "alt": "Assiette de salade tiède aux asperges et copeaux de fromage" },
-  { "id": "asperges-creme-verte", "category": "plat", "file": "9a800182-ede9-487d-aff5-52e8ac002010-1080.jpg", "alt": "Asperges sur crème verte dans une assiette sombre" },
-  { "id": "gambas-moules", "category": "plat", "file": "img-20210923-wa0015-1500.jpg", "alt": "Gambas et moules sur riz safrané" },
-  { "id": "fondant-chocolat", "category": "plat", "file": "img-20210923-wa0016-828.jpg", "alt": "Dessert au chocolat avec écorce d'orange confite" },
-  { "id": "rosti-oeufs", "category": "plat", "file": "img-20210923-wa0019-1500.jpg", "alt": "Rösti aux œufs au plat, concombre et cornichons" },
-  { "id": "carpaccio-boeuf", "category": "plat", "file": "img-20210923-wa0020-1500.jpg", "alt": "Carpaccio de bœuf avec copeaux de fromage" },
-  { "id": "fines-tranches", "category": "plat", "file": "img-20210923-wa0021-1500.jpg", "alt": "Fines tranches de viande froide dressées en rosace" },
-  { "id": "viande-sechee", "category": "plat", "file": "img-20210923-wa0024-1080.jpg", "alt": "Assiette de viande séchée et jambon cru, radis et cornichon" },
-  { "id": "tartare-boeuf", "category": "plat", "file": "img-20210923-wa0025-1500.jpg", "alt": "Tartare de bœuf dressé avec basilic et chips de légumes" },
-  { "id": "creme-brulee", "category": "plat", "file": "img-20210923-wa0027-1500.jpg", "alt": "Crème brûlée dans sa cocotte" },
-  { "id": "bouchees-riz", "category": "plat", "file": "img-20210923-wa0034-1500.jpg", "alt": "Bouchées sur lit de riz et de légumes, sauce en ramequin" },
-  { "id": "tartares-frites", "category": "plat", "file": "img-20210923-wa0037-1500.jpg", "alt": "Tartares de bœuf et frites servis sur ardoises" },
-  { "id": "entrecote-croquettes", "category": "plat", "file": "img-20210923-wa0038-1500.jpg", "alt": "Viande grillée, sauce et croquettes dorées sur assiettes" },
-  { "id": "magret-canard", "category": "plat", "file": "img-20210923-wa0040-1500.jpg", "alt": "Magret de canard en tranches nappé de sauce, accompagné de purée et légumes" },
-  { "id": "riz-legumes", "category": "plat", "file": "img-20210923-wa0043-1500.jpg", "alt": "Assiette de riz, sauté coloré et légumes avec fleurs comestibles" },
-  { "id": "croquettes-citron", "category": "plat", "file": "img-20210923-wa0046-1500.jpg", "alt": "Brochette de croquettes et poisson au citron avec légumes" },
-  { "id": "fromages-olives", "category": "plat", "file": "img-20210923-wa0047-1500.jpg", "alt": "Assiette de fromages en tranches fines avec olives" }
+  {
+    "id": "facade-terrasse",
+    "category": "lieu",
+    "file": "img_01-1500.jpg",
+    "alt": "Façade du Café de l'Évêché et sa terrasse avec tables en bois, rue Louis-Curtat",
+    "use": "feature"
+  },
+  {
+    "id": "terrasse-vitrine",
+    "category": "lieu",
+    "file": "img_02-1500.jpg",
+    "alt": "Terrasse en bois devant la vitrine du café",
+    "use": "gallery"
+  },
+  {
+    "id": "terrasse-soir",
+    "category": "lieu",
+    "file": "img_03-1500.jpg",
+    "alt": "Terrasse pleine de convives en soirée, sous les lumières",
+    "use": "hero"
+  },
+  {
+    "id": "nuit-pont",
+    "category": "lieu",
+    "file": "img_04-804.jpg",
+    "alt": "Le café de nuit près du pont Bessières, enseigne éclairée",
+    "use": "gallery"
+  },
+  {
+    "id": "salle-fresque",
+    "category": "lieu",
+    "file": "img_06-804.jpg",
+    "alt": "Salle à manger aux tables dressées avec fresque de la cathédrale au mur",
+    "use": "gallery"
+  },
+  {
+    "id": "salle-rouge",
+    "category": "lieu",
+    "file": "img_07-804.jpg",
+    "alt": "Salle aux nappes rouges et appliques murales",
+    "use": "gallery"
+  },
+  {
+    "id": "salle-lustre",
+    "category": "lieu",
+    "file": "img_08-749.jpg",
+    "alt": "Salle voûtée avec lustre et fresque de la cathédrale de Lausanne",
+    "use": "gallery"
+  },
+  {
+    "id": "salle-boiseries",
+    "category": "lieu",
+    "file": "img_09-804.jpg",
+    "alt": "Tables dressées en nappes rouges devant les boiseries",
+    "use": "gallery"
+  },
+  {
+    "id": "salade-composee",
+    "category": "plat",
+    "file": "10953016-e67c-4bb0-ac19-ddc96bbf4920-1080.jpg",
+    "alt": "Salade composée dressée avec charcuterie, œuf et crudités",
+    "use": "gallery"
+  },
+  {
+    "id": "salade-jambon-oeuf",
+    "category": "plat",
+    "file": "37a12b11-56a7-41a1-b548-60422c6a0981-1080.jpg",
+    "alt": "Salade au jambon cru, œuf poché et tuiles de parmesan",
+    "use": "gallery"
+  },
+  {
+    "id": "salade-asperges",
+    "category": "plat",
+    "file": "59601281-10d9-44b8-8fe9-68f9aeb27267-1080.jpg",
+    "alt": "Assiette de salade tiède aux asperges et copeaux de fromage",
+    "use": "gallery"
+  },
+  {
+    "id": "asperges-creme-verte",
+    "category": "plat",
+    "file": "9a800182-ede9-487d-aff5-52e8ac002010-1080.jpg",
+    "alt": "Asperges sur crème verte dans une assiette sombre",
+    "use": "gallery"
+  },
+  {
+    "id": "gambas-moules",
+    "category": "plat",
+    "file": "img-20210923-wa0015-1500.jpg",
+    "alt": "Gambas et moules sur riz safrané",
+    "use": "gallery"
+  },
+  {
+    "id": "fondant-chocolat",
+    "category": "plat",
+    "file": "img-20210923-wa0016-828.jpg",
+    "alt": "Dessert au chocolat avec écorce d'orange confite",
+    "use": "gallery"
+  },
+  {
+    "id": "rosti-oeufs",
+    "category": "plat",
+    "file": "img-20210923-wa0019-1500.jpg",
+    "alt": "Rösti aux œufs au plat, concombre et cornichons",
+    "use": "gallery"
+  },
+  {
+    "id": "carpaccio-boeuf",
+    "category": "plat",
+    "file": "img-20210923-wa0020-1500.jpg",
+    "alt": "Carpaccio de bœuf avec copeaux de fromage",
+    "use": "gallery"
+  },
+  {
+    "id": "fines-tranches",
+    "category": "plat",
+    "file": "img-20210923-wa0021-1500.jpg",
+    "alt": "Fines tranches de viande froide dressées en rosace",
+    "use": "gallery"
+  },
+  {
+    "id": "tartare-boeuf",
+    "category": "plat",
+    "file": "img-20210923-wa0025-1500.jpg",
+    "alt": "Tartare de bœuf dressé avec basilic et chips de légumes",
+    "use": "gallery"
+  },
+  {
+    "id": "creme-brulee",
+    "category": "plat",
+    "file": "img-20210923-wa0027-1500.jpg",
+    "alt": "Crème brûlée dans sa cocotte",
+    "use": "gallery"
+  },
+  {
+    "id": "bouchees-riz",
+    "category": "plat",
+    "file": "img-20210923-wa0034-1500.jpg",
+    "alt": "Bouchées sur lit de riz et de légumes, sauce en ramequin",
+    "use": "gallery"
+  },
+  {
+    "id": "tartares-frites",
+    "category": "plat",
+    "file": "img-20210923-wa0037-1500.jpg",
+    "alt": "Tartares de bœuf et frites servis sur ardoises",
+    "use": "gallery"
+  },
+  {
+    "id": "entrecote-croquettes",
+    "category": "plat",
+    "file": "img-20210923-wa0038-1500.jpg",
+    "alt": "Viande grillée, sauce et croquettes dorées sur assiettes",
+    "use": "gallery"
+  },
+  {
+    "id": "magret-canard",
+    "category": "plat",
+    "file": "img-20210923-wa0040-1500.jpg",
+    "alt": "Magret de canard en tranches nappé de sauce, accompagné de purée et légumes",
+    "use": "gallery"
+  },
+  {
+    "id": "riz-legumes",
+    "category": "plat",
+    "file": "img-20210923-wa0043-1500.jpg",
+    "alt": "Assiette de riz, sauté coloré et légumes avec fleurs comestibles",
+    "use": "gallery"
+  },
+  {
+    "id": "croquettes-citron",
+    "category": "plat",
+    "file": "img-20210923-wa0046-1500.jpg",
+    "alt": "Brochette de croquettes et poisson au citron avec légumes",
+    "use": "gallery"
+  },
+  {
+    "id": "fromages-olives",
+    "category": "plat",
+    "file": "img-20210923-wa0047-1500.jpg",
+    "alt": "Assiette de fromages en tranches fines avec olives",
+    "use": "feature"
+  }
 ]
