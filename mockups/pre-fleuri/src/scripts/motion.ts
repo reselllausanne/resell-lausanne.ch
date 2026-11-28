@@ -56,6 +56,14 @@ function setupStickyCall() {
   watched.forEach((el) => io.observe(el));
 }
 
+function setupHeader() {
+  const header = document.getElementById("site-header");
+  if (!header) return;
+  const update = () => header.setAttribute("data-scrolled", String(window.scrollY > 60));
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+}
+
 function setupCopyPhone() {
   const status = document.querySelector<HTMLElement>("[data-copy-status]");
   document.querySelectorAll<HTMLButtonElement>("[data-copy-phone]").forEach((btn) => {
@@ -195,6 +203,7 @@ function refreshOnHeightChange() {
 function boot() {
   highlightToday();
   setupStickyCall();
+  setupHeader();
   setupCopyPhone();
   countUp();
 

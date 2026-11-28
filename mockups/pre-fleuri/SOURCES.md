@@ -13,7 +13,7 @@ Relevé effectué le **2026-11-28** (corrections du 1er tour de contrôle le mê
 | S3 | GaultMillau, « Au restaurant Pré-Fleuri, à Lausanne, comme en Géorgie » (5 déc. 2019) | https://www.gaultmillau.ch/fr/romandie-gourmande/au-restaurant-pre-fleuri-a-lausanne-comme-en-georgie-278036 | Histoire familiale (ouverture 2018, rénovation 2019, Madame Haveri, La Chaux-de-Fonds, trajets depuis le Jura), descriptions khachapuri / satsivi / khinkali, sélection de vins géorgiens |
 | S4 | Global Dining, « Where to eat GEORGIA Lausanne: Pré-Fleuri » (26 nov. 2024) | https://www.globaldining.ch/where-to-eat-georgia-lausanne-pre-fleuri/ | Pkhali (aubergines à la pâte de noix, épinards aux noix, planche en bois), lulya kebab (agneau), variante adjaruli avec œuf, vin Marani Tsinandali. Lu via moteur de recherche (fetch direct en erreur 500 chez deux contrôleurs, DNS non résolu depuis la VM de QA) : à re-vérifier à la main |
 | S5 | speisekarte.menu, carte du Pré-Fleuri (agrégateur, carte issue d'un PDF/photo non vérifié) | https://speisekarte.menu/restaurants/lausanne/pre-fleuri/menu | Noms de plats, prix en CHF, noms de vins. 24/24 plats confirmés identiques par le fact-check |
-| S6 | Restaurant Guru FR | https://fr.restaurantguru.com/Le-Pre-Fleuri-Lausanne | Notes Facebook 4,8 (35) et TripAdvisor 3,9 (114), particularités (terrasse, wifi, à emporter, cartes, parking, réservation), compte Instagram `@restaurantgeorgien` |
+| S6 | Restaurant Guru FR | https://fr.restaurantguru.com/Le-Pre-Fleuri-Lausanne | Particularités (terrasse, wifi, à emporter, cartes, parking, réservation), compte Instagram `@restaurantgeorgien` |
 | S7 | Lausanne Tourisme, fiche Pré Fleuri | https://www.lausanne-tourisme.ch/fr/decouvrir/pre-fleuri/ | Confirmation spécialités, adresse, téléphone |
 | S8 | local.ch, fiche Pré-Fleuri | https://www.local.ch/en/d/lausanne/1006/restaurant/pre-fleuri-M6bLyIXUs8ru9fn-rXmJkg | Adresse, téléphone. **Non reconfirmé** par le fact-check (anti-bot) : le champ « Website » y renvoyait vers la fiche Lausanne Tourisme selon un relevé ; d'autres annuaires (S13-S15) donnent `restaurantgeorgien.ch` |
 | S9 | Note Gourmande | https://notegourmande.ch/restaurant-georgien-a-lausanne/ | « À moins de 5 min à pied de la station métro Grancy » (article non daté) ; mention `restaurantgeorgien.ch` « site actuellement en construction » |
@@ -35,10 +35,9 @@ Relevé effectué le **2026-11-28** (corrections du 1er tour de contrôle le mê
 | GPS | 46.512848, 6.6299357 | S1 |
 | Note Google | 4,6 / 5, 725 avis (relevé 2026-11-28) | S1 |
 | Répartition des notes | 5★ 576 · 4★ 81 · 3★ 26 · 2★ 17 · 1★ 25 | S1 |
-| Facebook / TripAdvisor | 4,8 (35) / 3,9 (114) | S6 |
 | Horaires | Lun fermé ; Mar-Ven 11 h 30-14 h, 18 h 30-23 h ; Sam 12 h 30-15 h, 18 h 30-minuit ; Dim 12 h 30-15 h, 18 h 30-23 h | S1 |
 | Services | Terrasse extérieure, à emporter, cartes de crédit, wifi, parking, réservation (S6) ; entrée accessible en fauteuil roulant (S1) | S1, S6 |
-| Métro | « Selon Note Gourmande, à moins de 5 minutes à pied du métro Grancy » | S9 |
+| Métro | Arrêt Délices (M2) à environ 150 m selon OpenStreetMap (S13) ; Note Gourmande cite aussi le métro Grancy, à moins de 5 minutes à pied (S9) | S13, S9 |
 | Ouverture 2018, rénovation 2019 | Faits de l'article GaultMillau 2019 | S3 |
 | Histoire de famille | Reformulée (non recopiée), datée de 2019 : Madame Haveri, vingt ans plus tôt, La Chaux-de-Fonds, sa mère, trois enfants, trajets depuis le Jura | S3 |
 | « Premier restaurant géorgien de Suisse » | Attribué à l'annuaire bars10.com relayant un post Instagram, « non vérifié directement » | S10 |
@@ -88,9 +87,9 @@ Contrôle des droits : fait le 2026-11-28 par un contrôleur indépendant (licen
 - **Descriptions** : seules celles de la presse (S3, S4), reformulées, sont affichées.
 - **Photos** : aucune photo du restaurant ni de la salle (droits). Pas de logo officiel. Les illustrations ne montrent pas les plats du restaurant (pkhali d'épinards sans aubergine).
 - **Histoire** : telle que publiée en 2019 (« Madame Haveri », trois enfants, trajets depuis le Jura) ; situation actuelle non vérifiée. Le prénom cité dans un avis n'est pas repris.
-- **Métro** : Grancy est la mention de Note Gourmande ; OSM/n4p indiquent l'arrêt Délices (M2) à environ 150 m (non affiché).
+- **Métro** : distance Délices (≈ 150 m) tirée d'OSM/n4p, non mesurée par nous ; Grancy = mention de Note Gourmande (article non daté). Le site ne désigne aucun des deux comme « le plus proche ».
 - **Réservation** : par téléphone affiché. Un site Wix antérieur avait un bouton « Info | Reservation » ; aucune réservation en ligne actuelle repérée, non prouvé. Pas d'e-mail affiché (une adresse Gmail existe sur Lausanne Tourisme, volontairement non reprise).
 - **Halal, végétarien, allergènes** : non affichés (pas de source fiable par plat).
 - **Statut juridique** : Zefix (via n4p, S14) : « Le Pré-Fleuri Sàrl », CHE-382.176.078, siège avenue d'Ouchy 22. Non affiché sur le site.
-- **Facebook/Instagram** : liens repris d'annuaires, contenu non consulté. Facebook 4,8 (35) est une valeur de Restaurant Guru ; d'autres annuaires plus anciens donnent 4,0 (43).
+- **Facebook/Instagram** : liens repris d'annuaires, contenu non consulté. Les notes Facebook et TripAdvisor relevées chez Restaurant Guru varient selon la page et la date (Facebook 4,8 puis 4,5 pour 35 avis, TripAdvisor 3,9 pour 112 à 114 avis) : elles ont été retirées du site, seule la note Google datée est affichée.
 - **Absence de site en ligne** : jamais prouvable à 100 % ; à re-vérifier juste avant tout contact.

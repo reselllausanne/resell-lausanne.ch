@@ -2,12 +2,12 @@
 
 Recherche faite le 2026-11-28. Méthode :
 
-1. SerpApi `google_maps` (clé `SERPAPI_KEY` présente dans l'env) : 33 requêtes dont 1 hors cible (« restaurant » sur 8 centres de Lausanne x 2 pages, + 12 requêtes par cuisine / commune : Pully, Renens, Prilly, Morges, Lutry, Cully). 261 établissements uniques récupérés (`research/serpapi-maps-scan-lausanne.json`).
+1. SerpApi `google_maps` (clé `SERPAPI_KEY` présente dans l'env) : 33 requêtes de liste : 1 hors cible (résultats du Michigan, sans coordonnées), 4 pages « restaurant » centrées sur Lausanne, 12 requêtes par cuisine (8) ou commune (4 : Pully, Renens/Prilly, Morges, Lutry/Cully), 16 pages « restaurant » sur 8 centres de Lausanne (2 pages chacun). Plus 3 appels de détail sur le Pré-Fleuri (fiche, avis, photos). 261 établissements uniques récupérés (`research/serpapi-maps-scan-lausanne.json`).
 2. Filtre 1 : champ `website` absent sur Google Maps (22 établissements) ou site = réseau social seul (Instagram / Facebook / Linktree).
 3. Filtre 2 (preuve d'absence) : recherche web `nom + ville + adresse`, test DNS/HTTP de domaines probables (`.ch`, `.com`, avec/sans tirets), lecture des annuaires (local.ch, TripAdvisor, Restaurant Guru, TheFork, presse).
 4. Filtre 3 : avis, photos et carte publics.
 
-Tous les NXDOMAIN de ce fichier ont été re-testés le 2026-11-28 par DoH Cloudflare (statut 3 = NXDOMAIN ; `pre-fleuri.com` = SERVFAIL, non concluant, mais le site de vente d'un courtier répond sur cette adresse, sans lien avec le restaurant).
+Tous les NXDOMAIN de ce fichier ont été re-testés le 2026-11-28 par DoH Cloudflare (statut 3 = NXDOMAIN ; `pre-fleuri.com` = SERVFAIL, non concluant ; `prefleuri.com`, autre graphie, est un domaine à vendre sans lien avec le restaurant).
 
 Limite : « aucun site » ne peut jamais être prouvé à 100 % (un site non indexé peut exister). Les preuves ci-dessous sont des faisceaux d'indices. À re-vérifier par le contrôleur indépendant avant tout contact.
 
@@ -38,4 +38,4 @@ Autres fiches « sans site » vues dans le scan mais non creusées (cafés/bars 
 
 ## Choix
 
-**Le Pré-Fleuri**, Avenue d'Ouchy 22, 1006 Lausanne : « Premier restaurant géorgien de Suisse » (affirmation de son propre Instagram, relayée par bars10.com), cuisine photogénique (khachapuri, khinkali), histoire de famille documentée (GaultMillau), 725 avis Google à 4,6, carte publique avec prix, aucun site en ligne aujourd'hui (ancien site Wix `restaurantgeorgien.ch` disparu en 2022, domaine toujours enregistré).
+**Le Pré-Fleuri**, Avenue d'Ouchy 22, 1006 Lausanne : « Premier restaurant géorgien de Suisse » (affirmation attribuée par bars10.com à un post Instagram du restaurant, non consulté directement ; 24heures, 8 mars 2019, écrit aussi que Tereza Haveri a ouvert le premier restaurant géorgien de Suisse), cuisine photogénique (khachapuri, khinkali), histoire de famille documentée (GaultMillau), 725 avis Google à 4,6, carte publique avec prix, aucun site en ligne aujourd'hui (ancien site Wix `restaurantgeorgien.ch` disparu en 2022, domaine toujours enregistré).

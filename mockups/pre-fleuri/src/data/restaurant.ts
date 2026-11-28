@@ -39,7 +39,7 @@ export const restaurant = {
     "Parking",
     "Entrée accessible en fauteuil roulant",
   ],
-  metro: `Selon Note Gourmande, à moins de 5${nb}minutes à pied du métro Grancy`, // S9
+  metro: `Selon OpenStreetMap, l’arrêt de métro Délices (M2) est à environ 150${nb}m ; Note Gourmande cite aussi le métro Grancy, à moins de 5${nb}minutes à pied`, // S9, S13
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=46.512848,6.6299357",
   osmUrl: "https://www.openstreetmap.org/?mlat=46.512848&mlon=6.6299357#map=18/46.512848/6.6299357",
   facebookUrl: "https://facebook.com/194817821153110", // S10
@@ -67,15 +67,15 @@ export const voyage = [
   {
     key: "khachapuri",
     name: "Khachapuri",
-    text: "Des pains servis chauds sous une couche de fromage. Selon la variante, un jaune d’œuf s’y ajoute et se remue dans le fromage.",
+    text: "Des pains chauds recouverts de fromage, que l’on peut aussi garnir d’un jaune d’œuf à mélanger au fromage.",
     source: "GaultMillau (article de 2019)",
     price: `Iméréti 21${nb}CHF · Adjaruli 23${nb}CHF · Mégrouli 25${nb}CHF`,
-    alt: "Khachapuri adjaruli : pain en forme de barque garni de fromage, d’un œuf et de beurre (illustration, pas le plat du restaurant)",
+    alt: `Khachapuri adjaruli${nb}: pain en forme de barque garni de fromage, d’un œuf et de beurre (illustration, pas le plat du restaurant)`,
   },
   {
     key: "khinkali",
     name: "Khinkali",
-    text: "Un plat de fête en Géorgie : de gros raviolis farcis au bœuf. On les croque d’abord pour boire le jus qu’ils renferment, puis on finit la pâte et la farce.",
+    text: `Raviolis géorgiens de fête, gros et farcis de bœuf${nb}: le jus qu’ils contiennent se boit à la première bouchée, avant d’attaquer la pâte et la farce.`,
     source: "GaultMillau (article de 2019)",
     price: `Khinkali 25${nb}CHF · aux champignons 27${nb}CHF`,
     alt: "Quatre khinkali, raviolis géorgiens, sur une assiette sombre (illustration)",
@@ -91,10 +91,10 @@ export const voyage = [
   {
     key: "pkhali",
     name: "Pkhali",
-    text: "Une entrée à base de noix : aubergines fourrées et épinards hachés, présentés en petites portions sur une planche en bois.",
+    text: `Une entrée à base de noix${nb}: aubergines fourrées et épinards hachés, présentés en petites portions sur une planche en bois.`,
     source: "Global Dining (article de 2024)",
     price: `21${nb}CHF`,
     alt: "Pkhali d’épinards en dôme sur une assiette blanche à motifs (illustration)",
-    captionNote: "photo : variante aux épinards",
+    captionNote: `photo${nb}: variante aux épinards`,
   },
 ] as const;

@@ -14,7 +14,8 @@ Les photos sont des illustrations Wikimedia Commons (pas le restaurant), redimen
 | astro, @astrojs/react, react, react-dom, tailwindcss, @tailwindcss/vite | MIT |
 | lenis | MIT |
 | gsap (dont ScrollTrigger) | GSAP « Standard no-charge license », https://gsap.com/standard-license |
-| lucide-react (icônes) | ISC |
-| @base-ui/react, class-variance-authority, clsx, tailwind-merge, tw-animate-css, shadcn (composants copiés dans `src/components/ui/`) | MIT |
+| class-variance-authority | Apache-2.0 |
+| lucide-react (icônes ; certaines icônes dérivées de Feather, MIT) | ISC |
+| @base-ui/react, clsx, tailwind-merge, tw-animate-css, shadcn (composants copiés dans `src/components/ui/`) | MIT |
 
 Les licences complètes figurent dans chaque paquet sous `node_modules/` (après `npm install`).

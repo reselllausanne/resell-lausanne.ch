@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "build:lighthouse": "PUBLIC_INDEXABLE=1 astro build"
+    "build:lighthouse": "PUBLIC_INDEXABLE=1 astro build --outDir dist-lighthouse"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

@@ -164,12 +164,20 @@ html[data-motion] .voyage-step {
 }
 html[data-motion] .voyage-frame {
   aspect-ratio: auto;
-  height: 36svh;
+  height: 32svh;
+}
+@media (max-height: 700px) {
+  html[data-motion] .voyage-frame {
+    height: 28svh;
+  }
 }
 @media (min-width: 768px) {
   html[data-motion] .voyage-frame {
-    height: 66svh;
+    height: 62svh;
   }
+}
+html[data-motion] .voyage-step {
+  padding-top: 4.5rem;
 }
 html[data-motion] .voyage-step:first-child {
   opacity: 1;

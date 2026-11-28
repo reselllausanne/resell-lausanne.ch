@@ -2,13 +2,9 @@
  "search_metadata": {
   "id": "6b0b25af246a1cda37ea8652",
   "status": "Success",
-  "json_endpoint": "https://serpapi.com/searches/uWqvdZ9DIz5XJzgBE8_OpHzf7jpVjq0_7wr2mKq2cHw/6b0b25af246a1cda37ea8652.json",
-  "markdown_endpoint": "https://serpapi.com/searches/uWqvdZ9DIz5XJzgBE8_OpHzf7jpVjq0_7wr2mKq2cHw/6b0b25af246a1cda37ea8652.md",
   "created_at": "2026-11-28 19:04:15 UTC",
   "processed_at": "2026-11-28 19:04:15 UTC",
   "google_maps_url": "https://www.google.com/maps/place///data=!4m6!3m5!1s0x478c2fcdc4e096b3:0x53c9e9de0399e8ce!8m2!3d0!4d0!16s?hl=fr&gl=ch",
-  "raw_html_file": "https://serpapi.com/searches/uWqvdZ9DIz5XJzgBE8_OpHzf7jpVjq0_7wr2mKq2cHw/6b0b25af246a1cda37ea8652.html",
-  "prettify_html_file": "https://serpapi.com/searches/uWqvdZ9DIz5XJzgBE8_OpHzf7jpVjq0_7wr2mKq2cHw/6b0b25af246a1cda37ea8652.prettify",
   "total_time_taken": 0.25
  },
  "search_parameters": {

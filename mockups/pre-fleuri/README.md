@@ -14,7 +14,7 @@ cd mockups/pre-fleuri
 npm install
 npm run dev        # http://localhost:4321
 npm run build      # build statique dans dist/ (balise noindex par défaut)
-npm run build:lighthouse   # même build SANS noindex, pour mesurer Lighthouse (voir ci-dessous)
+npm run build:lighthouse   # même build SANS noindex, écrit dans dist-lighthouse/ (ignoré par git), pour mesurer Lighthouse (voir ci-dessous)
 npm run preview    # sert dist/ sur http://localhost:4321
 ```
 
@@ -31,6 +31,8 @@ Le build par défaut contient `<meta name="robots" content="noindex, nofollow">`
 
 ## Lighthouse et noindex
 
-`noindex` fait échouer l'audit Lighthouse « is-crawlable » : la catégorie SEO tombe à 63 sur le build par défaut (Performance 98-100, Accessibilité 100, Bonnes pratiques 100). Pour mesurer le score SEO réel du gabarit, utiliser `npm run build:lighthouse` (SEO 100, sans noindex) et ne jamais mettre ce build en ligne.
+`noindex` fait échouer l'audit Lighthouse « is-crawlable » : la catégorie SEO tombe à 63 sur le build par défaut (Performance 96-100 (mobile : médiane 97), Accessibilité 100, Bonnes pratiques 100). Pour mesurer le score SEO réel du gabarit, utiliser `npm run build:lighthouse` (SEO 100, sans noindex) et ne jamais mettre ce build en ligne. Il sort dans `dist-lighthouse/` (servir ce dossier : `npx astro preview --outDir dist-lighthouse` ou un serveur statique) pour ne pas être confondu avec `dist/`. Côté hébergeur, ajouter aussi l'en-tête `X-Robots-Tag: noindex` tant que la démo est publique.
+
+Les notices de licences des polices et composants sont servies sur `/licences.txt` (copie de `THIRD-PARTY-NOTICES.md` : mettre les deux à jour ensemble).
 
 `research/` contient les extraits SerpApi utilisés (aucune clé API incluse).

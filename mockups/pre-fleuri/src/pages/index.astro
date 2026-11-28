@@ -28,8 +28,8 @@ const isSA = (license: string) => license.includes("SA");
 ---
 
 <Layout
-  title="Pré-Fleuri : restaurant géorgien à Lausanne (maquette de démonstration)"
-  description="Maquette de démonstration non officielle : le restaurant géorgien Pré-Fleuri, avenue d’Ouchy 22 à Lausanne. Khachapuri, khinkali, satsivi. Réservation par téléphone au 021 616 63 67."
+  title="Pré-Fleuri : restaurant géorgien à Lausanne (maquette de démonstration)"
+  description="Maquette de démonstration non officielle : le restaurant géorgien Pré-Fleuri, avenue d’Ouchy 22 à Lausanne. Khachapuri, khinkali, satsivi. Réservation par téléphone au 021 616 63 67."
 >
   <a
     href="#main"
@@ -43,8 +43,8 @@ const isSA = (license: string) => license.includes("SA");
     Non officielle, non affiliée au restaurant.
   </aside>
 
-  <header class="absolute inset-x-0 top-[2.1rem] z-30 text-cream md:top-9">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Navigation principale">
+  <header id="site-header" class="group/header sticky top-0 z-30 -mb-[4.5rem] h-[4.5rem] text-cream transition-colors duration-300 data-[scrolled=true]:bg-wine-deep/90 data-[scrolled=true]:shadow-[0_6px_20px_rgba(0,0,0,0.25)] data-[scrolled=true]:backdrop-blur">
+    <nav class="mx-auto flex h-full max-w-6xl items-center justify-between px-5" aria-label="Navigation principale">
       <a href="#accueil" class="font-display text-xl tracking-tight">Pré-Fleuri</a>
       <ul class="hidden items-center gap-7 text-sm md:flex">
         <li><a class="hover:text-gold" href="#voyage">Le voyage</a></li>
@@ -84,7 +84,7 @@ const isSA = (license: string) => license.includes("SA");
           <div data-hero-fade class="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={`tel:${phone.tel}`}
-              aria-label={`Réserver par téléphone : ${phone.plain}`}
+              aria-label={`Réserver : ${phone.plain}`}
               class="inline-flex h-12 items-center gap-2 rounded-full bg-gold px-6 text-base font-semibold text-wine-deep hover:bg-cream"
             >
               <Phone className="size-5" aria-hidden="true" />
@@ -93,11 +93,12 @@ const isSA = (license: string) => license.includes("SA");
             <button
               type="button"
               data-copy-phone={phone.plain}
-              class="group hidden h-12 items-center gap-2 rounded-full border border-cream/40 px-5 text-base font-medium hover:bg-cream/10 md:inline-flex"
+              title="Copier le numéro"
+              aria-label="Copier le numéro"
+              class="group hidden size-12 items-center justify-center rounded-full border border-cream/40 hover:bg-cream/10 md:inline-flex"
             >
               <Copy className="size-4 group-data-[copied=true]:hidden" aria-hidden="true" />
               <Check className="hidden size-4 group-data-[copied=true]:block" aria-hidden="true" />
-              Copier le numéro
             </button>
             <a
               href="#carte"
@@ -137,7 +138,7 @@ const isSA = (license: string) => license.includes("SA");
             </div>
           </div>
           <p class="mt-3 text-center text-xs text-cream/75">
-            Illustration&nbsp;: {creditOf("khachapuri").author},{" "}
+            Illustration&nbsp;: <a class="underline underline-offset-2" href={creditOf("khachapuri").page} rel="noopener noreferrer" target="_blank">{creditOf("khachapuri").author}<span class="sr-only"> (page Commons, nouvel onglet)</span></a>,{" "}
             <a class="underline underline-offset-2" href={creditOf("khachapuri").licenseUrl} rel="license noopener noreferrer" target="_blank">{creditOf("khachapuri").license}<span class="sr-only"> (nouvel onglet)</span></a>,{" "}Wikimedia Commons, modifiée. Pas une photo du restaurant.
           </p>
         </div>
@@ -181,7 +182,7 @@ const isSA = (license: string) => license.includes("SA");
                         </div>
                       </div>
                       <p class="mt-2 text-xs text-cream/75">
-                        Illustration{"captionNote" in step ? ` (${step.captionNote})` : ""}&nbsp;: {c.author},{" "}
+                        Illustration{"captionNote" in step ? ` (${step.captionNote})` : ""}&nbsp;: <a class="underline underline-offset-2" href={c.page} rel="noopener noreferrer" target="_blank">{c.author}<span class="sr-only"> (page Commons, nouvel onglet)</span></a>,{" "}
                         <a class="underline underline-offset-2" href={c.licenseUrl} rel="license noopener noreferrer" target="_blank">{c.license}<span class="sr-only"> (nouvel onglet)</span></a>,{" "}Wikimedia Commons, modifiée. Pas une photo du restaurant.
                       </p>
                     </div>
@@ -229,7 +230,7 @@ const isSA = (license: string) => license.includes("SA");
             </p>
             <p>
               Toujours selon cet article&nbsp;: le restaurant a ouvert en 2018 avenue d’Ouchy, avec la patronne et ses
-              trois enfants au travail, qui venaient chaque jour du Jura. En 2019, il a été entièrement rénové et sa carte
+              trois enfants, qui y travaillaient et faisaient chaque jour le trajet depuis le Jura. En 2019, il a été entièrement rénové et sa carte
               s’est étoffée. Ce récit date de 2019&nbsp;: l’équipe actuelle n’a pas été vérifiée.
             </p>
             <p>
@@ -255,7 +256,7 @@ const isSA = (license: string) => license.includes("SA");
           <figure class="overflow-hidden rounded-3xl border border-border bg-card">
             <Image
               src={buffet}
-              alt="Buffet de fête géorgien : pains au fromage, fromages en tranches, pain et pkhali (illustration)"
+              alt="Buffet de fête géorgien : pains au fromage, fromages en tranches, pain et pkhali (illustration)"
               widths={[480, 800, 1100]}
               sizes="(min-width: 768px) 45vw, 92vw"
               loading="lazy"
@@ -264,7 +265,7 @@ const isSA = (license: string) => license.includes("SA");
               class="aspect-[4/3] w-full object-cover"
             />
             <figcaption class="px-4 py-3 text-xs text-muted-foreground">
-              Illustration&nbsp;: {creditOf("buffet").author},{" "}
+              Illustration&nbsp;: <a class="underline underline-offset-2" href={creditOf("buffet").page} rel="noopener noreferrer" target="_blank">{creditOf("buffet").author}<span class="sr-only"> (page Commons, nouvel onglet)</span></a>,{" "}
               <a class="underline underline-offset-2" href={creditOf("buffet").licenseUrl} rel="license noopener noreferrer" target="_blank">{creditOf("buffet").license}<span class="sr-only"> (nouvel onglet)</span></a>,{" "}Wikimedia Commons, modifiée. Pas une photo du restaurant.
             </figcaption>
           </figure>
@@ -307,7 +308,7 @@ const isSA = (license: string) => license.includes("SA");
           </p>
         </div>
         <div class="reveal mt-8">
-          <MenuExplorer client:visible />
+          <MenuExplorer client:idle />
         </div>
 
         <div class="reveal mt-14 rounded-3xl border border-border bg-card p-6 md:p-8">
@@ -372,9 +373,6 @@ const isSA = (license: string) => license.includes("SA");
               ))
             }
           </ul>
-          <p class="mt-5 text-xs text-muted-foreground">
-            Autres plateformes, selon Restaurant Guru&nbsp;: Facebook 4,8&nbsp;/&nbsp;5 (35&nbsp;avis), TripAdvisor 3,9&nbsp;/&nbsp;5 (114&nbsp;avis).
-          </p>
         </div>
 
         <ul class="grid gap-4">
@@ -423,7 +421,7 @@ const isSA = (license: string) => license.includes("SA");
           <p class="text-sm tracking-[0.22em] text-gold uppercase">Venir au Pré-Fleuri</p>
           <h2 id="infos-title" class="mt-3 text-4xl leading-tight md:text-5xl">Réserver par téléphone</h2>
           <p class="mt-4 text-cream/80">
-            Réservation par téléphone&nbsp;: le plus simple est d’appeler le restaurant.
+            Le plus simple est d’appeler le restaurant.
           </p>
         </div>
 
@@ -482,6 +480,7 @@ const isSA = (license: string) => license.includes("SA");
               </div>
             </div>
 
+            <p class="-mb-3 text-xs text-cream/75">Services selon Restaurant Guru et Google Maps (accessibilité) ; à confirmer.</p>
             <ul class="flex flex-wrap gap-2" aria-label="Services">
               {
                 restaurant.services.map((s) => (
@@ -508,7 +507,12 @@ const isSA = (license: string) => license.includes("SA");
                         </span>
                       </th>
                       <td class="py-3 text-right tabular-nums">
-                        {h.slots.length ? h.slots.join(" · ") : "Fermé"}
+                        {h.slots.length ? h.slots.map((slot, i) => (
+                          <span class="block whitespace-nowrap sm:inline">
+                            {i > 0 && <span class="hidden sm:inline" aria-hidden="true">{" · "}</span>}
+                            {slot}
+                          </span>
+                        )) : "Fermé"}
                       </td>
                     </tr>
                   ))
@@ -555,6 +559,7 @@ const isSA = (license: string) => license.includes("SA");
         <p class="mt-2 text-xs leading-relaxed">
           Photos Wikimedia Commons, redimensionnées, recadrées et converties en WebP (modifiées). Chaque licence
           s’applique à sa photo, pas au reste du site.
+          <a class="underline underline-offset-2" href="/licences.txt">Licences des polices et composants</a>.
         </p>
         <ul class="mt-2 space-y-1.5">
           {
@@ -582,7 +587,7 @@ const isSA = (license: string) => license.includes("SA");
   >
     <a
       href={`tel:${phone.tel}`}
-      aria-label={`Réserver par téléphone : ${phone.plain}`}
+      aria-label={`Réserver : ${phone.plain}`}
       class="flex h-12 items-center justify-center gap-2 rounded-full bg-gold text-base font-semibold text-wine-deep"
     >
       <Phone className="size-5" aria-hidden="true" />
