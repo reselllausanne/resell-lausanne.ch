@@ -18,6 +18,8 @@ npm run build && npm run preview
 
 Les photos du restaurant ne sont pas dans git (droits non validés). `npm run photos` les télécharge dans `src/assets/photos/` (aussi lancé avant `dev` et `build`).
 
+Contrôle des images : `npm run check:images` (netteté / résolution, lancé avant chaque build) et `npm run audit:images` (audit Chrome sur un serveur lancé). Détail dans [IMAGES.md](./IMAGES.md).
+
 Pour mesurer SEO avec Lighthouse sans `noindex` : `PUBLIC_ALLOW_INDEX=1 npm run build`.
 
 Ce dossier est indépendant du thème Shopify du dépôt (listé dans `.shopifyignore`).

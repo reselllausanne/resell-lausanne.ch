@@ -28,13 +28,24 @@ Contrastes vérifiés par Lighthouse (accessibilité 100) : crème sur bordeaux,
 - Espaces généreux : sections `py-24` à `py-32`, largeur max 80 rem, colonnes de lecture ≤ 36 rem.
 - Mobile first : barre de filtres défilante horizontalement, cibles tactiles ≥ 44 px, CTA téléphone en pleine largeur.
 
+## Registre éditorial
+
+Voix : sobre, posée, factuelle, sans superlatifs creux ni exclamations. Phrases courtes, vocabulaire de la table (caquelon, terroir, cave). Chaque affirmation est rattachée à une source publiée (tableau « Textes » de `SOURCES.md`).
+
 ## Composants et interactions
 
 - **Carte filtrable** : puces par catégorie (Tout, Entrées, Pâtes & risottos, Plats des gourmets, Terroir vaudois, Assiettes du boucher, Fondues, Café & douceurs, Vins, Midi & groupes) + recherche plein texte insensible aux accents. Barre collante sous le header. Prix alignés à droite avec points de conduite.
 - **Galerie** : masonry CSS, filtre Plats / Le lieu, visionneuse `<dialog>` native (flèches clavier, Échap, légende).
 - **Fondues** : bloc sombre avec les 3 recettes phares, lien qui ouvre la catégorie complète.
 - **Infos** : horaires avec jour courant surligné, adresse, appel / e-mail, carte OpenStreetMap, itinéraire.
-- **Micro-animations** (respectent `prefers-reduced-motion`) : léger zoom lent sur le hero, révélation au scroll, bandeau défilant (esprit Magic UI Marquee), reflet sur le bouton principal (esprit Shimmer Button), soulignement animé du menu.
+- **Mouvement (v2)**, tout en `transform`/`opacity`/`clip-path`, sans décalage de mise en page (CLS 0) :
+  - parallaxe pilotée par le scroll en CSS (`animation-timeline: view()` / `scroll()`, Chrome et Edge ; statique ailleurs) : image du hero qui descend et s'estompe, photos de la maison et des fondues qui glissent dans leur cadre, texte du hero qui s'efface ;
+  - barre de progression de lecture en haut de page ;
+  - titres révélés mot à mot, photos révélées par masque, blocs en fondu décalé (`IntersectionObserver`) ;
+  - compteurs animés (14 fondues, 7/7, 5 menus, 12+ personnes) : la valeur finale est déjà dans le HTML ;
+  - filtres de la carte et de la galerie rejouent une entrée échelonnée ; visionneuse avec flou progressif ;
+  - bandeau défilant (esprit Magic UI Marquee), reflet sur le bouton principal (esprit Shimmer Button) ;
+  - `prefers-reduced-motion: reduce` : toutes ces animations sont coupées, le contenu est affiché tel quel.
 - Icônes : Lucide. Composants shadcn/ui (Button, Badge, Separator) via `class-variance-authority`.
 
 ## Inspirations (principes uniquement, rien de copié)
