@@ -1,0 +1,51 @@
+=== https://cubalibre.ch 21:27:14
+code=302 final=https://aten.ch-dns.net:8443/ size=0
+grep: body-cubalibre.ch-https.html: No such file or directory
+=== http://cubalibre.ch 21:27:29
+code=301 final=https://www.hite.ch/ size=0
+grep: body-cubalibre.ch-http.html: No such file or directory
+=== https://www.cubalibre.ch 21:27:45
+code=200 final=https://aten.ch-dns.net:8443/login_up.php size=114924
+<title>Plesk Obsidian 18.0.82
+=== http://www.cubalibre.ch 21:27:48
+code=200 final=https://www.hite.ch/ size=12552
+<title>www.HiTe.ch - Internet L
+=== https://cuba-libre.ch 21:27:50
+code=404 final=https://cuba-libre.ch/ size=146
+<title>404 Not Found
+=== http://cuba-libre.ch 21:27:51
+code=200 final=http://cuba-libre.ch/ size=16749
+<title>Hoststar - cuba-libre.ch
+=== https://www.cuba-libre.ch 21:27:52
+code=404 final=https://www.cuba-libre.ch/ size=146
+<title>404 Not Found
+=== http://www.cuba-libre.ch 21:27:53
+code=200 final=http://www.cuba-libre.ch/ size=16749
+<title>Hoststar - cuba-libre.ch
+=== https://cuba-libre.com 21:27:54
+code=000 final=https://cuba-libre.com/ size=0
+grep: body-cuba-libre.com-https.html: No such file or directory
+=== http://cuba-libre.com 21:28:09
+code=502 final=http://cuba-libre.com/ size=0
+=== https://cubalibrerestaurant.com 21:28:09
+code=406 final=https://cubalibrerestaurant.com/ size=226
+<title>Not Acceptable!
+=== http://cubalibrerestaurant.com 21:28:10
+code=406 final=https://cubalibrerestaurant.com/ size=226
+<title>Not Acceptable!
+=== https://barcubalibre.com 21:28:10
+code=000 final=https://barcubalibre.com/ size=0
+grep: body-barcubalibre.com-https.html: No such file or directory
+=== http://barcubalibre.com 21:28:25
+code=200 final=http://barcubalibre.com/ size=7852
+<title>barcubalibre.com
+=== https://cubalibrebar.com 21:28:26
+code=200 final=https://cubalibrebar.com/ size=114
+=== http://cubalibrebar.com 21:28:26
+code=200 final=http://cubalibrebar.com/ size=114
+=== https://cuba-libre-bar.com 21:28:27
+code=200 final=https://cuba-libre-bar.com/ size=1619
+<title>Speicherplatz
+=== http://cuba-libre-bar.com 21:28:27
+code=200 final=http://cuba-libre-bar.com/ size=1351
+<title>CUBA LIBRE

@@ -1,0 +1,680 @@
+{
+ "@context": "https://schema.org",
+ "@id": "https://www.thefork.ch/restaurant/cuba-libre-restaurant-r806303",
+ "@type": "Restaurant",
+ "acceptsReservations": true,
+ "additionalProperty": [
+  {
+   "@type": "PropertyValue",
+   "name": "Ambiance",
+   "value": "Fait Maison"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Dish Types",
+   "value": "Brochette, Frites, Poissons et fruits de mer, Spécialités de viande, Tapas, Viande et grillades"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Targeted Audience",
+   "value": "Entre amis"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Reviews Summary",
+   "value": "Cuba Libre Restaurant offre une ambiance chaleureuse et conviviale, avec une décoration adorable et une musique latine en fond qui invite au voyage. Les spécialités latines, telles que la bandeja paisa et le mojito cubain, sont généreusement servies et pleines de saveurs authentiques. Le service est exceptionnel, avec un personnel très accueillant et amical. Une adresse vivement recommandée pour une expérience culinaire réussie."
+  }
+ ],
+ "address": {
+  "@type": "PostalAddress",
+  "addressCountry": "Suisse",
+  "addressLocality": "Lausanne",
+  "postalCode": "1005",
+  "streetAddress": "Pl. du Tunnel 5"
+ },
+ "aggregateRating": {
+  "@type": "AggregateRating",
+  "bestRating": 10,
+  "ratingCount": 539,
+  "ratingValue": 9.2,
+  "worstRating": 0
+ },
+ "amenityFeature": [
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Bar",
+   "value": true
+  },
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Wifi",
+   "value": true
+  }
+ ],
+ "contactPoint": {
+  "@type": "ContactPoint",
+  "availableLanguage": [
+   {
+    "@type": "Language",
+    "alternateName": "fr",
+    "name": "French"
+   }
+  ]
+ },
+ "description": null,
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 46.5252874,
+  "longitude": 6.635129999999999
+ },
+ "hasMenu": "https://www.thefork.ch/restaurant/cuba-libre-restaurant-r806303/menu",
+ "image": [
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/a510eddb-01ab-4489-b8ee-3ded4c966121.jpg",
+   "description": "Intérieur de restaurant animé avec une fresque représentant une décapotable rouge dans un décor tropical."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/289c7e74-ce4c-4dca-9bc0-522f4e16657a.jpg",
+   "description": "Intérieur de restaurant au décor moderne et tropical, avec des œuvres colorées et de la végétation."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/e69091de-becd-4da3-bd13-bf6a007091f9.jpg",
+   "description": "Trois assortiments d’entrées : des empanadas, des bouchées au four garnies d’herbes et de tomates, avec des sauces verte et brune."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/cb2dab6c-9df3-44e1-b470-27cec7c40e79.jpg",
+   "description": "Intérieur de restaurant animé avec une carte illustrée d’une voiture ancienne et un écran affichant un feu."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/9b2d6e11-daf2-4085-9b61-b3184b47fd03.jpg",
+   "description": "Nems dorés et croustillants accompagnés d’une feuille de laitue fraîche."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/39c5585e-3872-4775-8315-40ebde7f3758.jpg",
+   "description": "Trois empanadas dorées à la pâte feuilletée et à la garniture savoureuse."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/401f7df1-3980-4b80-b0bc-50e8f16c334c.jpg",
+   "description": "Coupelles croustillantes garnies de viande effilochée, de sauce verte crémeuse et d'herbes fraîches."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/21c1f7ed-aa86-4680-8f5a-bb2f163ff1a8.jpg",
+   "description": "Bananes plantain frites avec du tofu ou une protéine similaire, accompagnées d'une sauce savoureuse."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/d9a00e2d-56bc-4e82-bb12-1fe25bcc6b0c.jpg",
+   "description": "Steak grillé accompagné de quartiers de pommes de terre croustillants et d'une salade de laitue, tomates et légumes."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/8a6b2b30-37cb-43bb-8754-d1cb958f8ea7.jpg",
+   "description": "Viande grillée aux herbes, riz blanc parsemé d'herbes, banane plantain et sauce aux herbes."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/bfe33954-b543-47a7-ac5a-65948d2a506e.jpg",
+   "description": "Brochettes de viande grillée avec une sauce verte crémeuse, des pommes de terre en quartiers, une salade de laitue et tomate et du riz blanc."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/ae86f7aa-47a2-4235-b669-d22e515a6227.jpg",
+   "description": "Viande grillée aux oignons sautés, riz, haricots noirs, salade, sauce crémeuse et banane plantain frite."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/8f882610-bfa7-4d6f-8629-bb9c94f51791.jpg",
+   "description": "Ragoût de crevettes aux légumes et aux épices, accompagné d’empanadas à la salsa et de beignets croustillants avec une sauce crémeuse."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/4b422c29-e085-400a-ae27-81e30e5e7ecb.jpg",
+   "description": "Poitrine de porc croustillante accompagnée d'un quartier de citron."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/0373af77-b71f-43d7-ada8-ec87571be92c.jpg",
+   "description": "Lanières de bœuf sautées en sauce avec poivrons et oignons, servies avec du riz blanc, un œuf au plat et des frites."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/93296311-53fd-4513-b651-e5ca30455be6.jpg",
+   "description": "Bœuf effiloché avec riz blanc, bananes plantains frites, salade fraîche et sauce crémeuse."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/64a73b8c-d0e0-4a2e-b011-f41e5711ce91.jpg",
+   "description": "Travers nappés de sauce barbecue, avec frites, salade de laitue, carotte et tomate, et sauce crémeuse."
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/4c070f6e-4495-445d-9dc3-f98056dac5a4.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/ffc42454-5b43-43da-869d-6f9a71730155.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/5b7fda3f-90a3-43e5-be85-a88f64007021.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/9901bd5f-ef1c-45cc-a08a-fef875f5c9a8.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/7a7bee39-7d3f-4148-ac7a-995c69104042.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/90f00e05-10ad-49a0-9fe4-7ae15d042007.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/e5642040-4c33-4255-9c3b-36f0ddec65d2.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/41671862-1f58-4e95-9014-c5f8b780e483.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/5749c8f3-9bdc-4042-b593-21a6e7f7f8f0.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/c2418ba7-f36f-43b0-8a6b-ff9172dc20c3.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/ab6af1dd-b6b1-4411-ad42-02bd4135ab40.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/643cd7b2-529d-41b6-a395-763f918e699c.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/eee61cf1-a71c-4b2f-8ca6-b4dc6fa34d68.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/3fa77078-aa87-4a56-8ae6-d76f9c5bca0e.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/f3879434-7247-4326-b4cb-8ddfecfe4262.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/d52342d8-0ea5-471c-b8cb-97653fe15cc3.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/b04d8d2d-3aae-4066-ab10-028be69487a2.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/405a6b40-87a3-454d-84cf-36cfa890fb33.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/df85305b-29f0-49e8-a5f5-9c7a88402fec.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/33146758-12cd-446d-970a-175c92babb0a.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/88a9add7-0dd1-435d-8734-7e14e68ceaba.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/d2c90961-b2f2-40e7-8dca-e7becd1bb8ef.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/65c365df-3cdf-481f-acbf-d3c03c43d58b.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/97e904ca-3493-4a3a-8c91-26ada443c084.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/bef2d12d-8aa4-42a7-95e3-bf0c1c9052f1.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/5c97e481-333a-4def-8685-87e0adb22765.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/71590c1b-353d-4425-ba11-3f7370e8a06a.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/7955a5b3-2ae2-4906-b9ca-8900e395d06b.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/f1ee1965-d0f5-438d-a39c-bc74e0ddbdfc.jpg"
+  },
+  {
+   "@type": "ImageObject",
+   "url": "https://cdn.thefork.com/tf-lab/image/upload/w_1080,c_fill,q_auto,f_auto/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/97351b8e-af99-4bf8-b55f-25108414a24f.jpg"
+  }
+ ],
+ "name": "Cuba Libre Restaurant",
+ "openingHoursSpecification": [],
+ "paymentAccepted": "Carte bleue",
+ "potentialAction": {
+  "@type": "ReserveAction",
+  "result": {
+   "@type": "FoodEstablishmentReservation",
+   "name": "Réservez une table"
+  },
+  "target": [
+   {
+    "@type": "EntryPoint",
+    "actionPlatform": "https://schema.org/DesktopWebPlatform",
+    "inLanguage": "fr_CH",
+    "urlTemplate": "https://www.thefork.ch/restaurant/cuba-libre-restaurant-r806303?cc=18174-54f"
+   },
+   {
+    "@type": "EntryPoint",
+    "actionPlatform": "https://schema.org/MobileWebPlatform",
+    "inLanguage": "fr_CH",
+    "urlTemplate": "https://www.thefork.ch/restaurant/cuba-libre-restaurant-r806303?cc=18174-54f"
+   },
+   {
+    "@type": "EntryPoint",
+    "actionPlatform": "https://schema.org/AndroidPlatform",
+    "inLanguage": "fr_CH",
+    "urlTemplate": "android-app://com.lafourchette.lafourchette/lafourchette/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf?cc=18174-54f"
+   }
+  ]
+ },
+ "priceRange": "40 CHF (Les prix ont été fournis par le restaurant)",
+ "review": [
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Sandra M."
+   },
+   "datePublished": "2026-11-08",
+   "image": [],
+   "reviewBody": "Le lomo saltado delicieux",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 9.5,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Janick F."
+   },
+   "datePublished": "2026-11-08",
+   "image": [],
+   "reviewBody": "La nourriture est très bonne et nous fait voyager",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 9,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Valentina G."
+   },
+   "datePublished": "2026-11-06",
+   "image": [],
+   "reviewBody": "La qualité de la nourriture n'était pas bonne. Surtout très sec.",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 3.5,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Ana M."
+   },
+   "datePublished": "2026-10-31",
+   "image": [
+    {
+     "@type": "ImageObject",
+     "url": "https://cdn.thefork.com/tf-lab/image/upload/f_auto,q_auto,w_800,c_limit/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/4c070f6e-4495-445d-9dc3-f98056dac5a4.jpg"
+    },
+    {
+     "@type": "ImageObject",
+     "url": "https://cdn.thefork.com/tf-lab/image/upload/f_auto,q_auto,w_800,c_limit/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/ffc42454-5b43-43da-869d-6f9a71730155.jpg"
+    },
+    {
+     "@type": "ImageObject",
+     "url": "https://cdn.thefork.com/tf-lab/image/upload/f_auto,q_auto,w_800,c_limit/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/5b7fda3f-90a3-43e5-be85-a88f64007021.jpg"
+    },
+    {
+     "@type": "ImageObject",
+     "url": "https://cdn.thefork.com/tf-lab/image/upload/f_auto,q_auto,w_800,c_limit/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/9901bd5f-ef1c-45cc-a08a-fef875f5c9a8.jpg"
+    },
+    {
+     "@type": "ImageObject",
+     "url": "https://cdn.thefork.com/tf-lab/image/upload/f_auto,q_auto,w_800,c_limit/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/7a7bee39-7d3f-4148-ac7a-995c69104042.jpg"
+    }
+   ],
+   "reviewBody": "C’était déjà ma deuxième visite dans ce restaurant, et ce n’est clairement pas un hasard ! L’accueil était très généreux, l’équipe formidable et la nourriture exquise et riche en saveurs.\n\nJe vous le recommande à 100 %. Laissez-vous tenter par la cuisine latino, c’est une expérience que vous ne regretterez pas !\n\nNo lo pienses dos veces y ve corriendo a hacer tu reserva! 🥳",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 10,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Gilcielen D."
+   },
+   "datePublished": "2026-10-24",
+   "image": [],
+   "reviewBody": "Une cuisine qui représente merveilleusement bien les saveurs et l’esprit cubains, avec des plats généreux, un service excellent et des cocktails qui valent vraiment le détour ! 🍹 Le tout dans une ambiance chaleureuse et conviviale qui invite au voyage. Une belle adresse à découvrir et que je recommande sans hésitation ! 🇨🇺❤️",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 9,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Ivone o."
+   },
+   "datePublished": "2026-10-24",
+   "image": [],
+   "reviewBody": "Magnifique",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 10,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Alejandra C."
+   },
+   "datePublished": "2026-10-15",
+   "image": [],
+   "reviewBody": "Sitio excelente !!! Recomendado al 100%",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 10,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Gilcielen D."
+   },
+   "datePublished": "2026-10-08",
+   "image": [],
+   "reviewBody": "La cuisine représente bien les saveurs latines. Le service était également agréable. Le cocktail était plaisant, sans être exceptionnel. J’ai passé un bon moment et je recommande volontiers cette adresse !",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 8,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Marcos L."
+   },
+   "datePublished": "2026-09-27",
+   "image": [],
+   "reviewBody": "Endroit sympa, bon cocktail, bonne cuisine",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 8,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Sandra A."
+   },
+   "datePublished": "2026-09-24",
+   "image": [],
+   "reviewBody": "service rapide et les plats sont très bons et copieux",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 10,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Maria C."
+   },
+   "datePublished": "2026-09-19",
+   "image": [
+    {
+     "@type": "ImageObject",
+     "url": "https://cdn.thefork.com/tf-lab/image/upload/f_auto,q_auto,w_800,c_limit/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/90f00e05-10ad-49a0-9fe4-7ae15d042007.jpg"
+    },
+    {
+     "@type": "ImageObject",
+     "url": "https://cdn.thefork.com/tf-lab/image/upload/f_auto,q_auto,w_800,c_limit/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/e5642040-4c33-4255-9c3b-36f0ddec65d2.jpg"
+    }
+   ],
+   "reviewBody": "excelent restaurant 100% recommande",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 10,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Joanna F."
+   },
+   "datePublished": "2026-09-13",
+   "image": [],
+   "reviewBody": "Le meilleur latino loin à la ronde!",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 10,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Virginie A."
+   },
+   "datePublished": "2026-09-12",
+   "image": [
+    {
+     "@type": "ImageObject",
+     "url": "https://cdn.thefork.com/tf-lab/image/upload/f_auto,q_auto,w_800,c_limit/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/41671862-1f58-4e95-9014-c5f8b780e483.jpg"
+    }
+   ],
+   "reviewBody": "Gentillesse du personnel, et bonne découverte de la cuisine cubaine dans une ambiance typique",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 10,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Laura B."
+   },
+   "datePublished": "2026-09-11",
+   "image": [],
+   "reviewBody": "Simplemente delicioso sabor cubano. \nGracias por hacernos viajar y por la gentileza de las chicas al servicio.",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 9.5,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Chantal T."
+   },
+   "datePublished": "2026-09-09",
+   "image": [],
+   "reviewBody": "Endroit très sympa tenu pas une famille très accueillante et à l’écoute. Cuisine très bonne",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 10,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Carolina V."
+   },
+   "datePublished": "2026-09-06",
+   "image": [],
+   "reviewBody": "Excelente ambiente. Platos deliciosos y excelente atención.",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 10,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Jean-Marc H."
+   },
+   "datePublished": "2026-09-05",
+   "image": [],
+   "reviewBody": "Très bon",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 9,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Junior  S."
+   },
+   "datePublished": "2026-08-20",
+   "image": [],
+   "reviewBody": "Top très bon",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 10,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "A s."
+   },
+   "datePublished": "2026-08-19",
+   "image": [],
+   "reviewBody": "El personal es encantador y las raciones de comida muy abundantes, el lugar ideal para cuando echas de menos una buena bandeja paisa. Volveremos.",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 10,
+    "worstRating": 0
+   }
+  },
+  {
+   "@type": "Review",
+   "author": {
+    "@type": "Person",
+    "name": "Julia C."
+   },
+   "datePublished": "2026-08-14",
+   "image": [
+    {
+     "@type": "ImageObject",
+     "url": "https://cdn.thefork.com/tf-lab/image/upload/f_auto,q_auto,w_800,c_limit/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/5749c8f3-9bdc-4042-b593-21a6e7f7f8f0.jpg"
+    },
+    {
+     "@type": "ImageObject",
+     "url": "https://cdn.thefork.com/tf-lab/image/upload/f_auto,q_auto,w_800,c_limit/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/c2418ba7-f36f-43b0-8a6b-ff9172dc20c3.jpg"
+    }
+   ],
+   "reviewBody": "C’est toujours un plaisir de venir manger dans ce restaurant. Les plats en plus d’être bons sont très copieux.",
+   "reviewRating": {
+    "@type": "Rating",
+    "bestRating": 10,
+    "ratingValue": 10,
+    "worstRating": 0
+   }
+  }
+ ],
+ "servesCuisine": [
+  "Plats végétariens",
+  "Latino"
+ ],
+ "url": "https://www.thefork.ch/restaurant/cuba-libre-restaurant-r806303"
+}

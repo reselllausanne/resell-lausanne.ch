@@ -32,6 +32,7 @@ for (const vp of VIEWPORTS) {
   })
   page.on('requestfailed', r => r.resourceType() === 'image' && failedReq.push(`FAILED ${r.url()}`))
   await page.goto(BASE, { waitUntil: 'networkidle' })
+  await page.locator('#gallery-more').click().catch(() => {})
 
   await page.evaluate(async () => {
     const step = Math.round(innerHeight * 0.6)
@@ -96,7 +97,7 @@ for (const vp of VIEWPORTS) {
     await buttons[k].click()
     await page.waitForFunction(() => {
       const im = document.getElementById('lb-img')
-      return im && im.complete && im.naturalWidth > 1
+      return im && im.complete && im.naturalWidth > 1 && im.style.filter !== 'blur(8px)'
     }, null, { timeout: 8000 }).catch(() => problems.push(`[${vp.name}] visionneuse: image ${k + 1} non chargée`))
     const lb = await page.$eval('#lb-img', el => {
       const r = el.getBoundingClientRect()

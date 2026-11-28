@@ -1,0 +1,106 @@
+{
+    "rdapConformance": [
+        "rdap_level_0"
+    ],
+    "notices": [
+        {
+            "title": "Acceptable Use Policy (AUP)",
+            "description": [
+                "This information is subject to an Acceptable Use Policy."
+            ],
+            "links": [
+                {
+                    "rel": "alternate",
+                    "type": "text/html",
+                    "href": "https://www.nic.ch/terms/aup/"
+                }
+            ]
+        }
+    ],
+    "objectClassName": "domain",
+    "ldhName": "cubalibre.ch",
+    "switch_name": "cubalibre.ch",
+    "handle": "cubalibre.ch",
+    "entities": [
+        {
+            "objectClassName": "entity",
+            "roles": [
+                "registrar"
+            ],
+            "vcardArray": [
+                "vcard",
+                [
+                    [
+                        "version",
+                        {
+                        },
+                        "text",
+                        "4.0"
+                    ],
+                    [
+                        "org",
+                        {
+                        },
+                        "text",
+                        "Kreativ Media GmbH"
+                    ],
+                    [
+                        "adr",
+                        {
+                        },
+                        "text",
+                        [
+                            "",
+                            "",
+                            "Höschgasse 45",
+                            "Zürich",
+                            "",
+                            "8008",
+                            "CH"
+                        ]
+                    ],
+                    [
+                        "kind",
+                        {
+                        },
+                        "text",
+                        "group"
+                    ]
+                ]
+            ],
+            "url": "https://www.kreativmedia.ch"
+        }
+    ],
+    "status": [
+        "active"
+    ],
+    "events": [
+        {
+            "eventAction": "registration",
+            "eventDate": "1998-06-15"
+        }
+    ],
+    "secureDNS": {
+        "delegationSigned": true
+    },
+    "nameservers": [
+        {
+            "ldhName": "dns1.hite.ch",
+            "objectClassName": "nameserver",
+            "ipAddresses": {
+                "v4": [
+                    "80.74.147.132"
+                ]
+            }
+        },
+        {
+            "ldhName": "dns2.hite.ch",
+            "objectClassName": "nameserver",
+            "ipAddresses": {
+                "v4": [
+                    "80.74.147.132"
+                ]
+            }
+        }
+    ]
+}

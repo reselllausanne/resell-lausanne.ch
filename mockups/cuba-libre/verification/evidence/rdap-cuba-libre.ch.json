@@ -1,0 +1,100 @@
+{
+    "rdapConformance": [
+        "rdap_level_0"
+    ],
+    "notices": [
+        {
+            "title": "Acceptable Use Policy (AUP)",
+            "description": [
+                "This information is subject to an Acceptable Use Policy."
+            ],
+            "links": [
+                {
+                    "rel": "alternate",
+                    "type": "text/html",
+                    "href": "https://www.nic.ch/terms/aup/"
+                }
+            ]
+        }
+    ],
+    "objectClassName": "domain",
+    "ldhName": "cuba-libre.ch",
+    "switch_name": "cuba-libre.ch",
+    "handle": "cuba-libre.ch",
+    "entities": [
+        {
+            "objectClassName": "entity",
+            "roles": [
+                "registrar"
+            ],
+            "vcardArray": [
+                "vcard",
+                [
+                    [
+                        "version",
+                        {
+                        },
+                        "text",
+                        "4.0"
+                    ],
+                    [
+                        "org",
+                        {
+                        },
+                        "text",
+                        "Hoststar - Multimedia Networks AG"
+                    ],
+                    [
+                        "adr",
+                        {
+                        },
+                        "text",
+                        [
+                            "",
+                            "",
+                            "Kirchgasse 30",
+                            "Fraubrunnen",
+                            "",
+                            "3312",
+                            "CH"
+                        ]
+                    ],
+                    [
+                        "kind",
+                        {
+                        },
+                        "text",
+                        "group"
+                    ]
+                ]
+            ],
+            "url": "https://www.hoststar.ch"
+        }
+    ],
+    "status": [
+        "active"
+    ],
+    "events": [
+        {
+            "eventAction": "registration",
+            "eventDate": "1998-06-15"
+        }
+    ],
+    "secureDNS": {
+        "delegationSigned": true
+    },
+    "nameservers": [
+        {
+            "ldhName": "ns1.nameserver.center",
+            "objectClassName": "nameserver",
+            "ipAddresses": {
+            }
+        },
+        {
+            "ldhName": "ns2.nameserver.center",
+            "objectClassName": "nameserver",
+            "ipAddresses": {
+            }
+        }
+    ]
+}

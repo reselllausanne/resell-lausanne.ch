@@ -1,0 +1,67 @@
+# DNS 2026-11-28T21:26:05Z
+cubalibre.ch | A=80.74.147.132  | AAAA=2a00:1128:0:157::5  | MX=10 mail.cubalibre.ch.  | NS=dns1.hite.ch. dns2.hite.ch. 
+cubalibre.com | A= | AAAA= | MX= | NS=
+cubalibre.swiss | A= | AAAA= | MX= | NS=
+cuba-libre.ch | A=78.46.40.20  | AAAA= | MX= | NS=ns1.nameserver.center. ns2.nameserver.center. 
+cuba-libre.com | A=104.247.81.99  | AAAA= | MX=5 mail.h-email.net.  | NS=ns2.parkingcrew.net. ns1.parkingcrew.net. 
+cuba-libre.swiss | A= | AAAA= | MX= | NS=
+cubalibrelausanne.ch | A= | AAAA= | MX= | NS=
+cubalibrelausanne.com | A= | AAAA= | MX= | NS=
+cubalibrelausanne.swiss | A= | AAAA= | MX= | NS=
+cuba-libre-lausanne.ch | A= | AAAA= | MX= | NS=
+cuba-libre-lausanne.com | A= | AAAA= | MX= | NS=
+cuba-libre-lausanne.swiss | A= | AAAA= | MX= | NS=
+cubalibre-lausanne.ch | A= | AAAA= | MX= | NS=
+cubalibre-lausanne.com | A= | AAAA= | MX= | NS=
+cubalibre-lausanne.swiss | A= | AAAA= | MX= | NS=
+barcubalibre.ch | A= | AAAA= | MX= | NS=
+barcubalibre.com | A=217.76.128.34  | AAAA= | MX=10 mx.serviciodecorreo.es.  | NS=dns9.servidoresdns.net. dns10.servidoresdns.net. 
+barcubalibre.swiss | A= | AAAA= | MX= | NS=
+bar-cuba-libre.ch | A= | AAAA= | MX= | NS=
+bar-cuba-libre.com | A= | AAAA= | MX= | NS=
+bar-cuba-libre.swiss | A= | AAAA= | MX= | NS=
+cubalibrebar.ch | A= | AAAA= | MX= | NS=
+cubalibrebar.com | A=76.223.54.146 13.248.169.48  | AAAA= | MX=0 .  | NS=ns4.afternic.com. ns3.afternic.com. 
+cubalibrebar.swiss | A= | AAAA= | MX= | NS=
+cuba-libre-bar.ch | A= | AAAA= | MX= | NS=
+cuba-libre-bar.com | A=80.82.223.106  | AAAA= | MX=10 mail.cuba-libre-bar.com.  | NS=ns.norplex-communications.com. ns.norplex-communications.net. 
+cuba-libre-bar.swiss | A= | AAAA= | MX= | NS=
+cubalibrerestaurant.ch | A= | AAAA= | MX= | NS=
+cubalibrerestaurant.com | A=67.20.76.175  | AAAA= | MX=1 aspmx.l.google.com. 5 alt1.aspmx.l.google.com. 5 alt2.aspmx.l.google.com. 10 alt3.aspmx.l.google.com. 10 alt4.aspmx.l.google.com.  | NS=ns2.hostmonster.com. ns1.hostmonster.com. 
+cubalibrerestaurant.swiss | A= | AAAA= | MX= | NS=
+cuba-libre-restaurant.ch | A= | AAAA= | MX= | NS=
+cuba-libre-restaurant.com | A= | AAAA= | MX= | NS=
+cuba-libre-restaurant.swiss | A= | AAAA= | MX= | NS=
+restaurantcubalibre.ch | A= | AAAA= | MX= | NS=
+restaurantcubalibre.com | A= | AAAA= | MX= | NS=
+restaurantcubalibre.swiss | A= | AAAA= | MX= | NS=
+restaurant-cuba-libre.ch | A= | AAAA= | MX= | NS=
+restaurant-cuba-libre.com | A= | AAAA= | MX= | NS=
+restaurant-cuba-libre.swiss | A= | AAAA= | MX= | NS=
+cubalibrerestolausanne.ch | A= | AAAA= | MX= | NS=
+cubalibrerestolausanne.com | A= | AAAA= | MX= | NS=
+cubalibrerestolausanne.swiss | A= | AAAA= | MX= | NS=
+cubalibre-resto.ch | A= | AAAA= | MX= | NS=
+cubalibre-resto.com | A= | AAAA= | MX= | NS=
+cubalibre-resto.swiss | A= | AAAA= | MX= | NS=
+cafecubalibre.ch | A= | AAAA= | MX= | NS=
+cafecubalibre.com | A= | AAAA= | MX= | NS=
+cafecubalibre.swiss | A= | AAAA= | MX= | NS=
+lausannecubalibre.ch | A= | AAAA= | MX= | NS=
+lausannecubalibre.com | A= | AAAA= | MX= | NS=
+lausannecubalibre.swiss | A= | AAAA= | MX= | NS=
+cubalibre1005.ch | A= | AAAA= | MX= | NS=
+cubalibre1005.com | A= | AAAA= | MX= | NS=
+cubalibre1005.swiss | A= | AAAA= | MX= | NS=
+cubalibreflon.ch | A= | AAAA= | MX= | NS=
+cubalibreflon.com | A= | AAAA= | MX= | NS=
+cubalibreflon.swiss | A= | AAAA= | MX= | NS=
+cubalibretunnel.ch | A= | AAAA= | MX= | NS=
+cubalibretunnel.com | A= | AAAA= | MX= | NS=
+cubalibretunnel.swiss | A= | AAAA= | MX= | NS=
+cubalibre-tunnel.ch | A= | AAAA= | MX= | NS=
+cubalibre-tunnel.com | A= | AAAA= | MX= | NS=
+cubalibre-tunnel.swiss | A= | AAAA= | MX= | NS=
+cubalibreresto.ch | A= | AAAA= | MX= | NS=
+cubalibreresto.com | A= | AAAA= | MX= | NS=
+cubalibreresto.swiss | A= | AAAA= | MX= | NS=
