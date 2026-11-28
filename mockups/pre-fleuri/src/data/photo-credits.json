@@ -4,23 +4,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Khachapuri_Adjaruli_with_egg_and_butter_2016.jpg",
   "author": "Eugene Krasnaok",
   "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "credit": "Own work"
  },
  "khinkali": {
-  "title": "File:Kazbegi, Khinkali, Georgia.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Kazbegi,_Khinkali,_Georgia.jpg",
-  "author": "Vyacheslav Argenberg",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "credit": "Own work"
- },
- "table": {
-  "title": "File:Tbilisi, Khachapuri and khinkali, Georgian traditional food, Georgia.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Tbilisi,_Khachapuri_and_khinkali,_Georgian_traditional_food,_Georgia.jpg",
-  "author": "Vyacheslav Argenberg",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "title": "File:Khinkali - Batumi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Khinkali_-_Batumi.jpg",
+  "author": "Francesc Fort",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "credit": "Own work"
  },
  "pkhali": {
@@ -28,23 +20,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pkhali_3.jpg",
   "author": "Krista",
   "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
   "credit": "phkali (spinach and walnut salad)"
  },
  "satsivi": {
-  "title": "File:Satsivi (2).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Satsivi_(2).jpg",
-  "author": "Lesya Dolyk",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "credit": "Georgian dish of chicken - satzivi."
+  "title": "File:Satsivi - Batumi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Satsivi_-_Batumi.jpg",
+  "author": "Francesc Fort",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "credit": "Own work"
  },
- "lobio": {
-  "title": "File:Lobio Moscow 2023.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Lobio_Moscow_2023.jpg",
-  "author": "Svetlov Artem",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+ "buffet": {
+  "title": "File:Georgian cheese, khachapuri, eggplant and pkhali.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Georgian_cheese,_khachapuri,_eggplant_and_pkhali.jpg",
+  "author": "Ekkatterrinna",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "credit": "Own work"
  }
 }

@@ -1,13 +1,15 @@
 // Chaque donnée est tracée dans SOURCES.md (identifiants S1, S2, ...).
+const nb = "\u00A0";
+
 export const restaurant = {
   name: "Pré-Fleuri",
   cuisine: "Restaurant géorgien", // S1
   address: {
-    street: "Avenue d'Ouchy 22", // S1
+    street: "Avenue d’Ouchy 22", // S1
     zip: "1006",
     city: "Lausanne",
   },
-  phone: { display: "021 616 63 67", tel: "+41216166367" }, // S1
+  phone: { display: `021${nb}616${nb}63${nb}67`, tel: "+41216166367", plain: "021 616 63 67" }, // S1
   geo: { lat: 46.512848, lng: 6.6299357 }, // S1
   rating: { value: 4.6, count: 725, retrieved: "28 novembre 2026" }, // S1
   ratingDistribution: [
@@ -17,38 +19,32 @@ export const restaurant = {
     { stars: 2, count: 17 },
     { stars: 1, count: 25 },
   ], // S1
-  // Horaires Google Maps (S1). Désaccord avec d'autres annuaires : voir SOURCES.md.
+  // Horaires Google Maps (S1). Désaccords avec d’autres annuaires : voir SOURCES.md.
   hours: [
     { day: "Lundi", dow: 1, slots: [] as string[] },
-    { day: "Mardi", dow: 2, slots: ["11:30–14:00", "18:30–23:00"] },
-    { day: "Mercredi", dow: 3, slots: ["11:30–14:00", "18:30–23:00"] },
-    { day: "Jeudi", dow: 4, slots: ["11:30–14:00", "18:30–23:00"] },
-    { day: "Vendredi", dow: 5, slots: ["11:30–14:00", "18:30–23:00"] },
-    { day: "Samedi", dow: 6, slots: ["12:30–15:00", "18:30–00:00"] },
-    { day: "Dimanche", dow: 0, slots: ["12:30–15:00", "18:30–23:00"] },
+    { day: "Mardi", dow: 2, slots: [`11${nb}h${nb}30 – 14${nb}h`, `18${nb}h${nb}30 – 23${nb}h`] },
+    { day: "Mercredi", dow: 3, slots: [`11${nb}h${nb}30 – 14${nb}h`, `18${nb}h${nb}30 – 23${nb}h`] },
+    { day: "Jeudi", dow: 4, slots: [`11${nb}h${nb}30 – 14${nb}h`, `18${nb}h${nb}30 – 23${nb}h`] },
+    { day: "Vendredi", dow: 5, slots: [`11${nb}h${nb}30 – 14${nb}h`, `18${nb}h${nb}30 – 23${nb}h`] },
+    { day: "Samedi", dow: 6, slots: [`12${nb}h${nb}30 – 15${nb}h`, `18${nb}h${nb}30 – minuit`] },
+    { day: "Dimanche", dow: 0, slots: [`12${nb}h${nb}30 – 15${nb}h`, `18${nb}h${nb}30 – 23${nb}h`] },
   ],
-  // S6 (Restaurant Guru), S1 (accessibilité), S9 (métro)
+  // S6 (Restaurant Guru), S1 (accessibilité)
   services: [
     "Réservation par téléphone",
     "Terrasse extérieure",
     "À emporter",
     "Cartes de crédit acceptées",
-    "Wifi",
+    "Wi-Fi",
     "Parking",
     "Entrée accessible en fauteuil roulant",
   ],
-  metro: "À moins de 5 minutes à pied de la station de métro Grancy", // S9
-  directionsUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=46.512848,6.6299357",
+  metro: `Selon Note Gourmande, à moins de 5${nb}minutes à pied du métro Grancy`, // S9
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=46.512848,6.6299357",
   osmUrl: "https://www.openstreetmap.org/?mlat=46.512848&mlon=6.6299357#map=18/46.512848/6.6299357",
   facebookUrl: "https://facebook.com/194817821153110", // S10
   instagramHandle: "@restaurantgeorgien", // S10
   instagramUrl: "https://www.instagram.com/restaurantgeorgien/",
-  platforms: [
-    { name: "Google", score: "4,6 / 5", count: "725 avis" }, // S1
-    { name: "Facebook", score: "4,8 / 5", count: "35 avis" }, // S6
-    { name: "TripAdvisor", score: "3,9 / 5", count: "114 avis" }, // S6
-  ],
 };
 
 export const press = {
@@ -59,41 +55,46 @@ export const press = {
     url: "https://www.gaultmillau.ch/fr/romandie-gourmande/au-restaurant-pre-fleuri-a-lausanne-comme-en-georgie-278036",
   }, // S3
   globalDining: {
-    title: "Where to eat GEORGIA 🇬🇪 Lausanne: Pré-Fleuri",
+    title: "Where to eat GEORGIA Lausanne: Pré-Fleuri",
     outlet: "Global Dining",
     date: "26 novembre 2024",
     url: "https://www.globaldining.ch/where-to-eat-georgia-lausanne-pre-fleuri/",
   }, // S4
 };
 
-// Étapes du scrollytelling. Descriptions : uniquement celles citées par la presse (S3, S4).
+// Étapes du scrollytelling. Textes reformulés à partir de la presse (S3, S4), jamais recopiés.
 export const voyage = [
   {
     key: "khachapuri",
     name: "Khachapuri",
-    text: "Une sélection de pains chauds recouverts de fromage, que l'on peut garnir d'un jaune d'œuf à mélanger énergiquement avec le fromage.",
-    source: "GaultMillau, 2019",
-    price: "Iméréti 21 CHF · Adjari 23 CHF · Mégrouli 25 CHF",
+    text: "Des pains servis chauds sous une couche de fromage. Selon la variante, un jaune d’œuf s’y ajoute et se remue dans le fromage.",
+    source: "GaultMillau (article de 2019)",
+    price: `Iméréti 21${nb}CHF · Adjaruli 23${nb}CHF · Mégrouli 25${nb}CHF`,
+    alt: "Khachapuri adjaruli : pain en forme de barque garni de fromage, d’un œuf et de beurre (illustration, pas le plat du restaurant)",
   },
   {
     key: "khinkali",
     name: "Khinkali",
-    text: "Plat de fête en Géorgie : de gros raviolis farcis à la viande de bœuf. On mord d'abord pour aspirer le jus, puis on mange la pâte et la farce.",
-    source: "GaultMillau, 2019",
-    price: "Khinkali 25 CHF · aux champignons 27 CHF",
+    text: "Un plat de fête en Géorgie : de gros raviolis farcis au bœuf. On les croque d’abord pour boire le jus qu’ils renferment, puis on finit la pâte et la farce.",
+    source: "GaultMillau (article de 2019)",
+    price: `Khinkali 25${nb}CHF · aux champignons 27${nb}CHF`,
+    alt: "Quatre khinkali, raviolis géorgiens, sur une assiette sombre (illustration)",
   },
   {
     key: "satsivi",
     name: "Satsivi",
-    text: "Un excellent poulet à la sauce aux noix et aux épices, selon GaultMillau.",
-    source: "GaultMillau, 2019",
-    price: "23 CHF",
+    text: "Du poulet nappé d’une sauce aux noix et aux épices, que GaultMillau juge excellent.",
+    source: "GaultMillau (article de 2019)",
+    price: `23${nb}CHF`,
+    alt: "Morceaux de poulet dans une sauce crémeuse aux noix, herbes ciselées et morceau de pain (illustration)",
   },
   {
     key: "pkhali",
     name: "Pkhali",
-    text: "Pour ouvrir le repas : des aubergines farcies à la pâte de noix et des épinards hachés aux noix, servis en petites cuillerées sur une planche en bois.",
-    source: "Global Dining, 2024",
-    price: "21 CHF",
+    text: "Une entrée à base de noix : aubergines fourrées et épinards hachés, présentés en petites portions sur une planche en bois.",
+    source: "Global Dining (article de 2024)",
+    price: `21${nb}CHF`,
+    alt: "Pkhali d’épinards en dôme sur une assiette blanche à motifs (illustration)",
+    captionNote: "photo : variante aux épinards",
   },
 ] as const;

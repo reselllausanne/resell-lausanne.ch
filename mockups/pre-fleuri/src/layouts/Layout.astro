@@ -1,11 +1,14 @@
 ---
 import "@/styles/global.css";
+import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
 interface Props {
   title: string;
   description: string;
 }
 const { title, description } = Astro.props;
+const indexable = import.meta.env.PUBLIC_INDEXABLE === "1";
 ---
 
 <!doctype html>
@@ -15,17 +18,25 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#2b0a12" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_CH" />
+    <meta property="og:site_name" content="Pré-Fleuri (maquette de démonstration)" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href={frauncesLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
     <script is:inline>
       (function () {
         var d = document.documentElement;
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           d.setAttribute("data-motion", "");
+          setTimeout(function () {
+            if (!d.hasAttribute("data-js-ready")) d.removeAttribute("data-motion");
+          }, 4000);
         }
       })();
     </script>
@@ -33,7 +44,12 @@ const { title, description } = Astro.props;
   <body>
     <slot />
     <script>
-      import "@/scripts/motion";
+      const run = () => import("@/scripts/motion");
+      if ("requestIdleCallback" in window) {
+        (window as any).requestIdleCallback(run, { timeout: 700 });
+      } else {
+        setTimeout(run, 200);
+      }
     </script>
   </body>
 </html>

@@ -43,7 +43,7 @@ export default function MenuExplorer() {
           onValueChange={(v) => setActive((v[0] as Category | "Tout") ?? "Tout")}
         >
           <ToggleGroupItem value="Tout" className={chip}>
-            Tout ({dishes.length})
+            Tout&nbsp;({dishes.length})
           </ToggleGroupItem>
           {categories.map((c) => (
             <ToggleGroupItem key={c} value={c} className={chip}>
@@ -56,12 +56,13 @@ export default function MenuExplorer() {
       <div className="mt-4 flex items-center justify-between gap-3 text-sm text-muted-foreground">
         <p aria-live="polite" className="flex items-center gap-2">
           <ListFilter className="size-4" aria-hidden />
-          {list.length} plat{list.length > 1 ? "s" : ""}
+          {list.length}&nbsp;plat{list.length > 1 ? "s" : ""}
         </p>
         <Button
           variant="outline"
           size="sm"
           className="h-9 rounded-full border-border bg-card px-4 text-foreground"
+          aria-label={`Trier la carte. Tri actuel : ${sortLabel[sort]}. Activer pour changer.`}
           onClick={() => setSort(nextSort[sort])}
         >
           {sort === "desc" ? (
@@ -92,7 +93,7 @@ export default function MenuExplorer() {
             {d.price !== undefined && (
               <p className="shrink-0 pt-0.5 font-display text-xl text-wine tabular-nums">
                 {d.price}
-                <span className="ml-1 text-xs font-sans tracking-wide text-muted-foreground">CHF</span>
+                <span className="text-xs font-sans tracking-wide text-muted-foreground">&nbsp;CHF</span>
               </p>
             )}
           </li>

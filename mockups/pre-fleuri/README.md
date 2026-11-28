@@ -1,7 +1,7 @@
 # Maquette Pré-Fleuri (restaurant géorgien, Lausanne)
 
 Maquette de démonstration pour l'outreach Resell Lausanne. **Non officielle, non déployée, aucun contact avec le restaurant.**
-Le Pré-Fleuri (Avenue d'Ouchy 22, 1006 Lausanne) n'a pas de site web propre. Voir `CANDIDATS.md` (choix), `SOURCES.md` (sources, droits photos, faits non vérifiés).
+Le Pré-Fleuri (Avenue d’Ouchy 22, 1006 Lausanne) n'a **aucun site en ligne aujourd'hui** : son ancien site Wix `restaurantgeorgien.ch` (archivé par Wayback Machine fin 2021 à début 2022) a disparu, alors que le domaine est toujours enregistré. Ne pas affirmer « n'a jamais eu de site » : formulation sûre, « votre site restaurantgeorgien.ch est hors ligne ». Voir `CANDIDATS.md` (choix), `SOURCES.md` (sources, droits photos, faits non vérifiés), `THIRD-PARTY-NOTICES.md`.
 
 Stack : Astro 7, Tailwind CSS 4, shadcn/ui (Base UI), React (îlot de la carte filtrable), GSAP + ScrollTrigger + Lenis (scrollytelling).
 
@@ -13,7 +13,8 @@ Node 22+ requis.
 cd mockups/pre-fleuri
 npm install
 npm run dev        # http://localhost:4321
-npm run build      # build statique dans dist/
+npm run build      # build statique dans dist/ (balise noindex par défaut)
+npm run build:lighthouse   # même build SANS noindex, pour mesurer Lighthouse (voir ci-dessous)
 npm run preview    # sert dist/ sur http://localhost:4321
 ```
 
@@ -26,6 +27,10 @@ npm run preview    # sert dist/ sur http://localhost:4321
 
 ## Avant toute mise en ligne
 
-Ajouter `noindex` (ou protéger l'accès) : la maquette ne doit pas être indexée. Re-vérifier horaires, prix et absence de site avec le restaurant.
+Le build par défaut contient `<meta name="robots" content="noindex, nofollow">` : la maquette ne doit pas être indexée. Re-vérifier horaires, prix et absence de site avec le restaurant.
+
+## Lighthouse et noindex
+
+`noindex` fait échouer l'audit Lighthouse « is-crawlable » : la catégorie SEO tombe à 63 sur le build par défaut (Performance 98-100, Accessibilité 100, Bonnes pratiques 100). Pour mesurer le score SEO réel du gabarit, utiliser `npm run build:lighthouse` (SEO 100, sans noindex) et ne jamais mettre ce build en ligne.
 
 `research/` contient les extraits SerpApi utilisés (aucune clé API incluse).

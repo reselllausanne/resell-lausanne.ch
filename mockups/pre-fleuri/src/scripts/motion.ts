@@ -7,6 +7,23 @@ gsap.registerPlugin(ScrollTrigger);
 const root = document.documentElement;
 const motionOk = root.hasAttribute("data-motion");
 
+function onceInView(el: Element, cb: () => void, rootMargin = "0px 0px -10% 0px") {
+  if (!("IntersectionObserver" in window)) {
+    cb();
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        cb();
+      }
+    },
+    { rootMargin },
+  );
+  io.observe(el);
+}
+
 function highlightToday() {
   const short = new Intl.DateTimeFormat("en-US", {
     weekday: "short",
@@ -24,55 +41,82 @@ function highlightToday() {
 
 function setupStickyCall() {
   const bar = document.getElementById("call-bar");
-  const hero = document.getElementById("accueil");
-  if (!bar || !hero || !("IntersectionObserver" in window)) return;
+  if (!bar || !("IntersectionObserver" in window)) return;
+  const watched = ["accueil", "voyage", "infos"]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => !!el);
+  const inView = new Set<Element>();
   const io = new IntersectionObserver(
-    ([entry]) => {
-      bar.dataset.visible = String(!entry.isIntersecting);
+    (entries) => {
+      entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+      bar.dataset.visible = String(inView.size === 0);
     },
-    { threshold: 0.2 },
+    { threshold: [0, 0.05] },
   );
-  io.observe(hero);
+  watched.forEach((el) => io.observe(el));
+}
+
+function setupCopyPhone() {
+  const status = document.querySelector<HTMLElement>("[data-copy-status]");
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-phone]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const value = btn.dataset.copyPhone ?? "";
+      try {
+        await navigator.clipboard.writeText(value);
+        if (status) status.textContent = `Numéro copié : ${value}`;
+        btn.dataset.copied = "true";
+        setTimeout(() => {
+          btn.dataset.copied = "false";
+          if (status) status.textContent = "";
+        }, 2500);
+      } catch {
+        if (status) status.textContent = `Copie impossible. Numéro : ${value}`;
+      }
+    });
+  });
 }
 
 function countUp() {
   document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
     const target = Number(el.dataset.count);
     const decimals = Number(el.dataset.decimals ?? 0);
+    const grouping = el.dataset.grouping !== "false";
     const fmt = (v: number) =>
-      v.toLocaleString("fr-CH", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      v.toLocaleString("fr-CH", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+        useGrouping: grouping,
+      });
     el.textContent = fmt(target);
-    if (!motionOk) return;
-    const state = { v: 0 };
-    ScrollTrigger.create({
-      trigger: el,
-      start: "top 90%",
-      once: true,
-      onEnter: () =>
-        gsap.fromTo(
-          state,
-          { v: 0 },
-          {
-            v: target,
-            duration: 1.6,
-            ease: "power2.out",
-            onUpdate: () => {
-              el.textContent = fmt(state.v);
-            },
-            onComplete: () => {
-              el.textContent = fmt(target);
-            },
-          },
-        ),
-    });
+    if (!motionOk || !grouping) return;
+    onceInView(el, () => {
+      const state = { v: 0 };
+      gsap.to(state, {
+        v: target,
+        duration: 1.6,
+        ease: "power2.out",
+        onUpdate: () => {
+          el.textContent = fmt(state.v);
+        },
+        onComplete: () => {
+          el.textContent = fmt(target);
+        },
+      });
+    }, "0px 0px -5% 0px");
   });
 }
 
 function heroIntro() {
   if (!motionOk) return;
+  gsap.set("[data-hero-line]", { yPercent: 110, opacity: 0 });
+  gsap.set("[data-hero-fade]", { y: 18, opacity: 0 });
+  root.setAttribute("data-js-ready", "");
   const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-  tl.from("[data-hero-line]", { yPercent: 110, opacity: 0, duration: 1, stagger: 0.12 })
-    .from("[data-hero-fade]", { y: 18, opacity: 0, duration: 0.8, stagger: 0.1 }, "-=0.5");
+  tl.to("[data-hero-line]", { yPercent: 0, opacity: 1, duration: 1, stagger: 0.12 }).to(
+    "[data-hero-fade]",
+    { y: 0, opacity: 1, duration: 0.8, stagger: 0.1 },
+    "-=0.5",
+  );
   gsap.to("[data-hero-image]", {
     yPercent: 8,
     scale: 1.06,
@@ -83,27 +127,8 @@ function heroIntro() {
 
 function reveals() {
   if (!motionOk) return;
-  gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
-    gsap.to(el, {
-      opacity: 1,
-      y: 0,
-      duration: 0.9,
-      ease: "power3.out",
-      scrollTrigger: { trigger: el, start: "top 88%", once: true },
-    });
-  });
-  gsap.utils.toArray<HTMLElement>("[data-bar]").forEach((el) => {
-    gsap.fromTo(
-      el,
-      { scaleX: 0 },
-      {
-        scaleX: 1,
-        duration: 1.2,
-        ease: "power3.out",
-        transformOrigin: "left center",
-        scrollTrigger: { trigger: el, start: "top 92%", once: true },
-      },
-    );
+  document.querySelectorAll<HTMLElement>(".reveal, [data-bar]").forEach((el) => {
+    onceInView(el, () => el.classList.add("is-in"), "0px 0px -8% 0px");
   });
 }
 
@@ -116,8 +141,9 @@ function voyage() {
   const bar = stage.querySelector<HTMLElement>("[data-voyage-fill]");
   if (steps.length < 2) return;
 
-  gsap.set(steps, { autoAlpha: 0 });
-  gsap.set(steps[0], { autoAlpha: 1 });
+  // opacity (et non visibility) : les 4 étapes restent dans l'arbre d'accessibilité.
+  gsap.set(steps, { opacity: 0, pointerEvents: "none" });
+  gsap.set(steps[0], { opacity: 1, pointerEvents: "auto" });
 
   const tl = gsap.timeline({
     defaults: { ease: "none" },
@@ -135,25 +161,41 @@ function voyage() {
   steps.forEach((step, i) => {
     const img = step.querySelector("[data-step-img]");
     const copy = step.querySelector("[data-step-copy]");
-    const at = i;
     if (i > 0) {
-      tl.to(steps[i - 1], { autoAlpha: 0, duration: 0.35 }, at - 0.2);
-      tl.fromTo(step, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35 }, at - 0.2);
-      if (img) tl.fromTo(img, { scale: 1.12, yPercent: 6 }, { scale: 1, yPercent: 0, duration: 0.9 }, at - 0.2);
-      if (copy) tl.fromTo(copy, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, at - 0.05);
+      tl.to(steps[i - 1], { opacity: 0, pointerEvents: "none", duration: 0.35 }, i - 0.2);
+      tl.fromTo(step, { opacity: 0 }, { opacity: 1, pointerEvents: "auto", duration: 0.35 }, i - 0.2);
+      if (img) tl.fromTo(img, { scale: 1.12, yPercent: 6 }, { scale: 1, yPercent: 0, duration: 0.9 }, i - 0.2);
+      if (copy) tl.fromTo(copy, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, i - 0.05);
     }
     tl.add(() => {
       dots.forEach((d, j) => d.toggleAttribute("data-active", j === i));
-    }, at);
+    }, i);
   });
   tl.add(() => dots.forEach((d, j) => d.toggleAttribute("data-active", j === 0)), 0);
   tl.to({}, { duration: 0.6 });
   if (bar) tl.fromTo(bar, { scaleY: 0 }, { scaleY: 1, duration: tl.duration(), ease: "none" }, 0);
 }
 
+function refreshOnHeightChange() {
+  if (!motionOk || !("ResizeObserver" in window)) return;
+  let lastH = root.scrollHeight;
+  let timer: number | undefined;
+  new ResizeObserver(() => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      const h = root.scrollHeight;
+      if (h !== lastH) {
+        lastH = h;
+        ScrollTrigger.refresh();
+      }
+    }, 120);
+  }).observe(document.body);
+}
+
 function boot() {
   highlightToday();
   setupStickyCall();
+  setupCopyPhone();
   countUp();
 
   if (motionOk) {
@@ -178,6 +220,7 @@ function boot() {
   heroIntro();
   voyage();
   reveals();
+  refreshOnHeightChange();
   if (motionOk) ScrollTrigger.refresh();
 }
 

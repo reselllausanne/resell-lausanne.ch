@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { Phone, MapPin, Clock, Star, ExternalLink, Quote, Utensils, Wine } from "lucide-react";
+import { Phone, MapPin, Clock, ExternalLink, Quote, Utensils, Wine, Copy, Check } from "lucide-react";
 import Layout from "@/layouts/Layout.astro";
 import MenuExplorer from "@/components/MenuExplorer";
 import { restaurant, press, voyage } from "@/data/restaurant";
@@ -12,26 +12,36 @@ import khachapuri from "@/assets/photos/khachapuri.jpg";
 import khinkali from "@/assets/photos/khinkali.jpg";
 import satsivi from "@/assets/photos/satsivi.jpg";
 import pkhali from "@/assets/photos/pkhali.jpg";
-import table from "@/assets/photos/table.jpg";
+import buffet from "@/assets/photos/buffet.jpg";
 
 const photos = { khachapuri, khinkali, satsivi, pkhali } as const;
 const { address, phone, rating } = restaurant;
 const maxCount = Math.max(...restaurant.ratingDistribution.map((d) => d.count));
+const ratingText = String(rating.value).replace(".", ",");
+const ratingFill = `${(rating.value / 5) * 100}%`;
+const callLabel = `Appeler le restaurant au ${phone.plain}`;
 
 const fmtDate = (iso: string) =>
   new Intl.DateTimeFormat("fr-CH", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
-const stars = (n: number) => "★".repeat(n) + "☆".repeat(5 - n);
 const creditOf = (key: keyof typeof credits) => credits[key];
+const isSA = (license: string) => license.includes("SA");
 ---
 
 <Layout
-  title="Pré-Fleuri · Restaurant géorgien à Lausanne (maquette de démonstration)"
-  description="Maquette de démonstration non officielle : le restaurant géorgien Pré-Fleuri, avenue d'Ouchy 22 à Lausanne. Khachapuri, khinkali, satsivi. Réservation par téléphone au 021 616 63 67."
+  title="Pré-Fleuri : restaurant géorgien à Lausanne (maquette de démonstration)"
+  description="Maquette de démonstration non officielle : le restaurant géorgien Pré-Fleuri, avenue d’Ouchy 22 à Lausanne. Khachapuri, khinkali, satsivi. Réservation par téléphone au 021 616 63 67."
 >
-  <div class="bg-wine-deep px-4 py-2 text-center text-xs leading-snug text-cream/90">
+  <a
+    href="#main"
+    class="sr-only z-50 rounded-full bg-gold px-4 py-2 font-semibold text-wine-deep focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+  >
+    Aller au contenu
+  </a>
+
+  <aside aria-label="Avertissement" class="bg-wine-deep px-4 py-2 text-center text-xs leading-snug text-cream/90">
     Maquette de démonstration réalisée par <strong class="font-semibold text-gold">Resell Lausanne</strong>.
     Non officielle, non affiliée au restaurant.
-  </div>
+  </aside>
 
   <header class="absolute inset-x-0 top-[2.1rem] z-30 text-cream md:top-9">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Navigation principale">
@@ -45,22 +55,23 @@ const creditOf = (key: keyof typeof credits) => credits[key];
       </ul>
       <a
         href={`tel:${phone.tel}`}
+        aria-label={callLabel}
         class="inline-flex h-10 items-center gap-2 rounded-full bg-gold px-4 text-sm font-semibold text-wine-deep hover:bg-cream"
       >
         <Phone className="size-4" aria-hidden="true" />
-        <span class="hidden sm:inline">{phone.display}</span>
-        <span class="sm:hidden">Appeler</span>
+        <span class="hidden sm:inline" aria-hidden="true">{phone.display}</span>
+        <span class="sm:hidden" aria-hidden="true">Appeler</span>
       </a>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section id="accueil" class="grain relative isolate overflow-hidden bg-wine-deep text-cream">
       <div class="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_80%_30%,rgba(94,18,36,0.9),transparent)]"></div>
       <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-28 pb-16 md:min-h-[88svh] md:grid-cols-[1.1fr_0.9fr] md:pt-32 md:pb-20">
         <div>
           <p data-hero-fade class="mb-5 text-sm tracking-[0.22em] text-gold uppercase">
-            {restaurant.cuisine} · Ouchy, Lausanne
+            {restaurant.cuisine} · Avenue d’Ouchy, Lausanne
           </p>
           <h1 class="text-[clamp(2.9rem,9.5vw,5.9rem)] leading-[1] font-medium">
             <span class="block overflow-hidden pb-[0.14em] -mb-[0.14em]"><span data-hero-line class="block">Le goût</span></span>
@@ -68,16 +79,26 @@ const creditOf = (key: keyof typeof credits) => credits[key];
             <span class="block overflow-hidden pb-[0.14em] -mb-[0.14em]"><span data-hero-line class="block">à Lausanne</span></span>
           </h1>
           <p data-hero-fade class="mt-6 max-w-xl text-lg leading-relaxed text-cream/85">
-            Khachapuri, khinkali, satsivi : le Pré-Fleuri, avenue d'Ouchy 22, fait connaître la cuisine géorgienne depuis 2018.
+            Khachapuri, khinkali, satsivi&nbsp;: le Pré-Fleuri, avenue d’Ouchy&nbsp;22, a ouvert ses portes en 2018 (selon GaultMillau).
           </p>
           <div data-hero-fade class="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={`tel:${phone.tel}`}
+              aria-label={`Réserver par téléphone : ${phone.plain}`}
               class="inline-flex h-12 items-center gap-2 rounded-full bg-gold px-6 text-base font-semibold text-wine-deep hover:bg-cream"
             >
               <Phone className="size-5" aria-hidden="true" />
-              Réserver : {phone.display}
+              <span aria-hidden="true">Réserver&nbsp;: {phone.display}</span>
             </a>
+            <button
+              type="button"
+              data-copy-phone={phone.plain}
+              class="group hidden h-12 items-center gap-2 rounded-full border border-cream/40 px-5 text-base font-medium hover:bg-cream/10 md:inline-flex"
+            >
+              <Copy className="size-4 group-data-[copied=true]:hidden" aria-hidden="true" />
+              <Check className="hidden size-4 group-data-[copied=true]:block" aria-hidden="true" />
+              Copier le numéro
+            </button>
             <a
               href="#carte"
               class="inline-flex h-12 items-center rounded-full border border-cream/40 px-6 text-base font-medium hover:bg-cream/10"
@@ -86,10 +107,13 @@ const creditOf = (key: keyof typeof credits) => credits[key];
             </a>
           </div>
           <p data-hero-fade class="mt-8 flex items-center gap-2 text-sm text-cream/80">
-            <Star className="size-4 fill-gold text-gold" aria-hidden="true" />
+            <span class="relative inline-block text-base leading-none" aria-hidden="true">
+              <span class="text-cream/25">★★★★★</span>
+              <span class="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap text-gold" style={`width:${ratingFill}`}>★★★★★</span>
+            </span>
             <span>
-              <strong class="font-semibold text-cream">{String(rating.value).replace(".", ",")} / 5</strong> sur Google
-              · {rating.count} avis <span class="text-cream/60">(relevé le {rating.retrieved})</span>
+              <strong class="font-semibold text-cream">{ratingText}&nbsp;/&nbsp;5</strong> sur Google
+              · {rating.count}&nbsp;avis <span class="text-cream/70">(relevé le {rating.retrieved})</span>
             </span>
           </p>
         </div>
@@ -100,21 +124,21 @@ const creditOf = (key: keyof typeof credits) => credits[key];
               <div data-hero-image class="aspect-[4/5] will-change-transform">
                 <Image
                   src={khachapuri}
-                  alt="Khachapuri adjaruli : pain géorgien au fromage garni d'un œuf et de beurre (photo d'illustration, pas du restaurant)"
+                  alt={voyage[0].alt}
                   widths={[480, 720, 960]}
                   sizes="(min-width: 768px) 40vw, 90vw"
                   loading="eager"
                   fetchpriority="high"
                   format="webp"
-                  quality={72}
+                  quality={65}
                   class="size-full object-cover"
                 />
               </div>
             </div>
           </div>
-          <p class="mt-3 text-center text-xs text-cream/65">
-            Photo d'illustration : {creditOf("khachapuri").author}, {creditOf("khachapuri").license}, Wikimedia Commons.
-            Pas une photo du restaurant.
+          <p class="mt-3 text-center text-xs text-cream/75">
+            Illustration&nbsp;: {creditOf("khachapuri").author},{" "}
+            <a class="underline underline-offset-2" href={creditOf("khachapuri").licenseUrl} rel="license noopener noreferrer" target="_blank">{creditOf("khachapuri").license}<span class="sr-only"> (nouvel onglet)</span></a>,{" "}Wikimedia Commons, modifiée. Pas une photo du restaurant.
           </p>
         </div>
       </div>
@@ -126,15 +150,15 @@ const creditOf = (key: keyof typeof credits) => credits[key];
       <div class="mx-auto max-w-6xl px-5 pt-16 pb-6 md:pt-24">
         <p class="text-sm tracking-[0.22em] text-gold uppercase">Le voyage</p>
         <h2 id="voyage-title" class="mt-3 max-w-2xl text-4xl leading-tight md:text-5xl">
-          Quatre plats pour partir en Géorgie sans quitter Ouchy
+          Quatre plats pour voyager en Géorgie, à Lausanne
         </h2>
         <p class="mt-4 max-w-2xl text-cream/80">
-          Descriptions tirées de la presse (GaultMillau 2019, Global Dining 2024). Prix relevés sur un agrégateur de cartes, à confirmer auprès du restaurant.
+          Descriptions reformulées d’après la presse (GaultMillau 2019, Global Dining 2024). Prix relevés sur un agrégateur de cartes, à confirmer auprès du restaurant.
         </p>
       </div>
 
       <div data-voyage class="voyage-stage">
-        <ol class="flex flex-col gap-16 py-10">
+        <ol class="flex flex-col gap-16 py-10" aria-label="Quatre plats du Pré-Fleuri">
           {
             voyage.map((step, i) => {
               const c = creditOf(step.key as keyof typeof credits);
@@ -146,27 +170,28 @@ const creditOf = (key: keyof typeof credits) => credits[key];
                         <div data-step-img class="size-full">
                           <Image
                             src={photos[step.key as keyof typeof photos]}
-                            alt={`${step.name} : photo d'illustration, pas du restaurant`}
+                            alt={step.alt}
                             widths={[480, 800, 1100]}
                             sizes="(min-width: 768px) 45vw, 92vw"
                             loading="lazy"
                             format="webp"
-                            quality={70}
+                            quality={65}
                             class="size-full object-cover"
                           />
                         </div>
                       </div>
-                      <p class="mt-2 text-xs text-cream/60">
-                        Illustration : {c.author}, {c.license}, Wikimedia Commons. Pas une photo du restaurant.
+                      <p class="mt-2 text-xs text-cream/75">
+                        Illustration{"captionNote" in step ? ` (${step.captionNote})` : ""}&nbsp;: {c.author},{" "}
+                        <a class="underline underline-offset-2" href={c.licenseUrl} rel="license noopener noreferrer" target="_blank">{c.license}<span class="sr-only"> (nouvel onglet)</span></a>,{" "}Wikimedia Commons, modifiée. Pas une photo du restaurant.
                       </p>
                     </div>
                     <div data-step-copy>
-                      <p class="font-display text-gold tabular-nums">
+                      <p class="font-display text-gold tabular-nums" aria-label={`Plat ${i + 1} sur ${voyage.length}`}>
                         0{i + 1} <span class="text-cream/75">/ 0{voyage.length}</span>
                       </p>
                       <h3 class="mt-2 text-4xl md:text-6xl">{step.name}</h3>
                       <p class="mt-4 max-w-md text-lg leading-relaxed text-cream/90">{step.text}</p>
-                      <p class="mt-3 text-sm text-cream/65">Source : {step.source}</p>
+                      <p class="mt-3 text-sm text-cream/75">Source&nbsp;: {step.source}</p>
                       <p class="mt-5 inline-flex rounded-full border border-gold/50 px-4 py-1.5 text-sm text-gold">
                         {step.price}
                       </p>
@@ -199,17 +224,17 @@ const creditOf = (key: keyof typeof credits) => credits[key];
           </h2>
           <div class="mt-6 space-y-4 text-lg leading-relaxed text-foreground/85">
             <p>
-              Selon GaultMillau (2019), Madame Haveri a quitté la Géorgie depuis vingt ans. Installée à La Chaux-de-Fonds,
-              elle rêve avec sa mère de faire connaître aux Suisses les merveilles culinaires de son pays.
+              D’après GaultMillau (article de 2019), Madame Haveri avait quitté la Géorgie vingt ans plus tôt. Établie à
+              La Chaux-de-Fonds, elle imaginait avec sa mère un lieu pour faire découvrir la cuisine de son pays aux Suisses.
             </p>
             <p>
-              En 2018, le Pré-Fleuri ouvre ses portes avenue d'Ouchy. La patronne et ses trois enfants y travaillent, et
-              la famille fait le trajet chaque jour depuis le Jura. En 2019, le restaurant est entièrement rénové et
-              propose un nouveau menu, avec encore plus de spécialités.
+              Toujours selon cet article&nbsp;: le restaurant a ouvert en 2018 avenue d’Ouchy, avec la patronne et ses
+              trois enfants au travail, qui venaient chaque jour du Jura. En 2019, il a été entièrement rénové et sa carte
+              s’est étoffée. Ce récit date de 2019&nbsp;: l’équipe actuelle n’a pas été vérifiée.
             </p>
             <p>
-              Le restaurant se présente sur Instagram comme le
-              <em class="font-display"> « Premier restaurant géorgien de Suisse »</em>.
+              Selon l’annuaire bars10.com, qui relaie un message Instagram du restaurant, celui-ci se présente comme le
+              «&nbsp;Premier restaurant géorgien de Suisse&nbsp;» (non vérifié directement).
             </p>
           </div>
           <p class="mt-6 text-sm">
@@ -229,21 +254,22 @@ const creditOf = (key: keyof typeof credits) => credits[key];
         <div class="reveal space-y-6">
           <figure class="overflow-hidden rounded-3xl border border-border bg-card">
             <Image
-              src={table}
-              alt="Khachapuri et khinkali sur une table à Tbilissi (photo d'illustration, pas du restaurant)"
+              src={buffet}
+              alt="Buffet de fête géorgien : pains au fromage, fromages en tranches, pain et pkhali (illustration)"
               widths={[480, 800, 1100]}
               sizes="(min-width: 768px) 45vw, 92vw"
               loading="lazy"
               format="webp"
-              quality={70}
+              quality={65}
               class="aspect-[4/3] w-full object-cover"
             />
             <figcaption class="px-4 py-3 text-xs text-muted-foreground">
-              Illustration : {creditOf("table").author}, {creditOf("table").license}, Wikimedia Commons. Pas une photo du restaurant.
+              Illustration&nbsp;: {creditOf("buffet").author},{" "}
+              <a class="underline underline-offset-2" href={creditOf("buffet").licenseUrl} rel="license noopener noreferrer" target="_blank">{creditOf("buffet").license}<span class="sr-only"> (nouvel onglet)</span></a>,{" "}Wikimedia Commons, modifiée. Pas une photo du restaurant.
             </figcaption>
           </figure>
           <div class="flex aspect-[16/7] items-center justify-center rounded-3xl border-2 border-dashed border-border bg-parchment/60 px-6 text-center text-sm text-muted-foreground">
-            Photos de la salle et de la terrasse : à fournir par le restaurant (aucune photo libre de droits trouvée).
+            Photos de la salle et de la terrasse&nbsp;: à fournir par le restaurant (aucune photo libre de droits trouvée).
           </div>
         </div>
       </div>
@@ -252,7 +278,7 @@ const creditOf = (key: keyof typeof credits) => credits[key];
         <div class="reveal">
           <dt class="text-sm tracking-wide text-muted-foreground uppercase">Note Google</dt>
           <dd class="mt-1 font-display text-5xl text-wine">
-            <span data-count="4.6" data-decimals="1">4,6</span><span class="text-2xl text-muted-foreground"> / 5</span>
+            <span data-count="4.6" data-decimals="1">4,6</span><span class="text-2xl text-muted-foreground">&nbsp;/&nbsp;5</span>
           </dd>
         </div>
         <div class="reveal">
@@ -261,7 +287,7 @@ const creditOf = (key: keyof typeof credits) => credits[key];
         </div>
         <div class="reveal">
           <dt class="text-sm tracking-wide text-muted-foreground uppercase">Ouverture</dt>
-          <dd class="mt-1 font-display text-5xl text-wine"><span data-count="2018">2018</span></dd>
+          <dd class="mt-1 font-display text-5xl text-wine"><span data-count="2018" data-grouping="false">2018</span></dd>
         </div>
       </dl>
     </section>
@@ -276,8 +302,8 @@ const creditOf = (key: keyof typeof credits) => credits[key];
             Explorer la carte géorgienne
           </h2>
           <p class="mt-4 text-muted-foreground">
-            Plats et prix relevés le 28 novembre 2026 sur l'agrégateur speisekarte.menu. La carte du restaurant peut
-            différer : à confirmer par téléphone. Un plat sans prix n'a pas de prix relevé.
+            Plats et prix relevés le 28 novembre 2026 sur l’agrégateur speisekarte.menu. La carte du restaurant peut
+            différer&nbsp;: à confirmer par téléphone. Un plat sans prix&nbsp;: prix non relevé.
           </p>
         </div>
         <div class="reveal mt-8">
@@ -305,35 +331,49 @@ const creditOf = (key: keyof typeof credits) => credits[key];
 
     <section id="avis" aria-labelledby="avis-title" class="mx-auto max-w-6xl px-5 py-20 md:py-28">
       <div class="reveal max-w-2xl">
-        <p class="text-sm tracking-[0.22em] text-sage uppercase">Ce qu'en disent les clients</p>
+        <p class="text-sm tracking-[0.22em] text-sage uppercase">Avis Google</p>
         <h2 id="avis-title" class="mt-3 text-4xl leading-tight text-wine-deep md:text-5xl">
-          {String(rating.value).replace(".", ",")} sur 5, {rating.count} avis Google
+          {ratingText}&nbsp;sur&nbsp;5, {rating.count}&nbsp;avis
         </h2>
+        <p class="mt-4 text-muted-foreground">
+          Extraits d’avis à 5 étoiles, choisis parmi les mieux notés (tri «&nbsp;note haute&nbsp;» de Google Maps)&nbsp;:
+          ils ne reflètent pas l’ensemble des avis. Citations coupées par «&nbsp;[…]&nbsp;», texte non modifié.
+        </p>
       </div>
 
-      <div class="mt-10 grid gap-10 md:grid-cols-[0.8fr_1.2fr]">
-        <div class="reveal rounded-3xl border border-border bg-card p-6">
-          <p class="font-display text-6xl text-wine">{String(rating.value).replace(".", ",")}</p>
-          <p class="mt-1 text-gold" aria-hidden="true">★★★★★</p>
+      <div class="mt-10 grid items-start gap-10 md:grid-cols-[0.8fr_1.2fr]">
+        <div class="reveal rounded-3xl border border-border bg-card p-6 md:sticky md:top-8">
+          <p class="font-display text-6xl text-wine">{ratingText}</p>
+          <p class="mt-1 text-base leading-none" role="img" aria-label={`Note moyenne : ${ratingText} sur 5`}>
+            <span class="relative inline-block" aria-hidden="true">
+              <span class="text-gold-dark/25">★★★★★</span>
+              <span class="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap text-gold-dark" style={`width:${ratingFill}`}>★★★★★</span>
+            </span>
+          </p>
           <ul class="mt-5 space-y-2" aria-label="Répartition des notes Google">
             {
               restaurant.ratingDistribution.map((d) => (
                 <li class="flex items-center gap-3 text-sm">
-                  <span class="w-12 shrink-0 tabular-nums text-muted-foreground">{d.stars} ★</span>
-                  <span class="h-2.5 flex-1 overflow-hidden rounded-full bg-parchment">
+                  <span class="w-14 shrink-0 tabular-nums text-muted-foreground">
+                    <span aria-hidden="true">{d.stars}&nbsp;★</span>
+                    <span class="sr-only">{d.stars} étoile{d.stars > 1 ? "s" : ""}</span>
+                  </span>
+                  <span class="h-2.5 flex-1 overflow-hidden rounded-full bg-parchment" aria-hidden="true">
                     <span
                       data-bar
                       class="block h-full rounded-full bg-wine"
                       style={`width:${(d.count / maxCount) * 100}%`}
                     />
                   </span>
-                  <span class="w-10 shrink-0 text-right tabular-nums text-muted-foreground">{d.count}</span>
+                  <span class="w-16 shrink-0 text-right tabular-nums text-muted-foreground">
+                    {d.count}<span class="sr-only"> avis</span>
+                  </span>
                 </li>
               ))
             }
           </ul>
           <p class="mt-5 text-xs text-muted-foreground">
-            Autres plateformes : Facebook 4,8 / 5 (35 avis), TripAdvisor 3,9 / 5 (114 avis), selon Restaurant Guru.
+            Autres plateformes, selon Restaurant Guru&nbsp;: Facebook 4,8&nbsp;/&nbsp;5 (35&nbsp;avis), TripAdvisor 3,9&nbsp;/&nbsp;5 (114&nbsp;avis).
           </p>
         </div>
 
@@ -341,23 +381,26 @@ const creditOf = (key: keyof typeof credits) => credits[key];
           {
             reviews.map((r) => (
               <li class="reveal rounded-3xl border border-border bg-card p-6">
-                <Quote className="size-6 text-gold" aria-hidden="true" />
+                <Quote className="size-6 text-gold-dark" aria-hidden="true" />
                 <blockquote class="mt-2 font-display text-xl leading-relaxed text-wine-deep">
-                  « {r.quote} »
+                  «&nbsp;{r.quote}&nbsp;»
                 </blockquote>
                 <p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-                  <span class="text-gold" aria-label={`${r.rating} étoiles sur 5`}>{stars(r.rating)}</span>
+                  <span class="text-gold-dark" role="img" aria-label={`${r.rating} étoile${r.rating > 1 ? "s" : ""} sur 5`}>
+                    <span aria-hidden="true">{"★".repeat(r.rating)}</span>
+                  </span>
                   <span>
                     {r.author}, {fmtDate(r.isoDate)} · avis Google
                   </span>
                   <a
                     class="inline-flex items-center gap-1 text-wine underline underline-offset-4"
                     href={r.url}
+                    aria-label={`Voir l’avis de ${r.author} sur Google Maps (nouvel onglet)`}
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    Voir l'avis <ExternalLink className="size-3.5" aria-hidden="true" />
-                    <span class="sr-only">(nouvel onglet)</span>
+                    <span aria-hidden="true">Voir l’avis</span>
+                    <ExternalLink className="size-3.5" aria-hidden="true" />
                   </a>
                 </p>
               </li>
@@ -367,7 +410,7 @@ const creditOf = (key: keyof typeof credits) => credits[key];
       </div>
 
       <p class="reveal mt-10 text-sm text-muted-foreground">
-        Aussi dans la presse :
+        Aussi dans la presse&nbsp;:{" "}
         <a class="text-wine underline underline-offset-4" href={press.globalDining.url} rel="noopener noreferrer" target="_blank">
           {press.globalDining.outlet}, {press.globalDining.date}<span class="sr-only"> (nouvel onglet)</span>
         </a>.
@@ -380,7 +423,7 @@ const creditOf = (key: keyof typeof credits) => credits[key];
           <p class="text-sm tracking-[0.22em] text-gold uppercase">Venir au Pré-Fleuri</p>
           <h2 id="infos-title" class="mt-3 text-4xl leading-tight md:text-5xl">Réserver par téléphone</h2>
           <p class="mt-4 text-cream/80">
-            Pas de réservation en ligne : le plus simple est d'appeler le restaurant.
+            Réservation par téléphone&nbsp;: le plus simple est d’appeler le restaurant.
           </p>
         </div>
 
@@ -388,14 +431,25 @@ const creditOf = (key: keyof typeof credits) => credits[key];
           <div class="reveal space-y-6">
             <a
               href={`tel:${phone.tel}`}
+              aria-label={`Appeler pour réserver : ${phone.plain}`}
               class="flex items-center justify-between gap-4 rounded-3xl bg-gold p-6 text-wine-deep transition hover:bg-cream"
             >
-              <span>
+              <span aria-hidden="true">
                 <span class="block text-sm font-medium tracking-wide uppercase">Appeler pour réserver</span>
                 <span class="mt-1 block font-display text-4xl md:text-5xl tabular-nums">{phone.display}</span>
               </span>
               <Phone className="size-9 shrink-0" aria-hidden="true" />
             </a>
+            <button
+              type="button"
+              data-copy-phone={phone.plain}
+              class="group hidden h-11 items-center gap-2 rounded-full border border-cream/40 px-5 text-sm font-medium hover:bg-cream/10 md:inline-flex"
+            >
+              <Copy className="size-4 group-data-[copied=true]:hidden" aria-hidden="true" />
+              <Check className="hidden size-4 group-data-[copied=true]:block" aria-hidden="true" />
+              Copier le numéro
+            </button>
+            <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
 
             <div class="rounded-3xl border border-cream/20 p-6">
               <p class="flex items-start gap-3">
@@ -403,7 +457,7 @@ const creditOf = (key: keyof typeof credits) => credits[key];
                 <span>
                   <strong class="block text-lg font-medium">{address.street}</strong>
                   {address.zip} {address.city}
-                  <span class="mt-1 block text-sm text-cream/70">{restaurant.metro}.</span>
+                  <span class="mt-1 block text-sm text-cream/80">{restaurant.metro}.</span>
                 </span>
               </p>
               <div class="mt-4 flex flex-wrap gap-3">
@@ -442,7 +496,7 @@ const creditOf = (key: keyof typeof credits) => credits[key];
               <Clock className="size-5 text-gold" aria-hidden="true" /> Horaires
             </h3>
             <table class="mt-4 w-full text-left text-base">
-              <caption class="sr-only">Horaires d'ouverture (Google Maps)</caption>
+              <caption class="sr-only">Horaires d’ouverture (Google Maps)</caption>
               <tbody>
                 {
                   restaurant.hours.map((h) => (
@@ -450,7 +504,7 @@ const creditOf = (key: keyof typeof credits) => credits[key];
                       <th scope="row" class="py-3 pr-4 font-medium">
                         {h.day}
                         <span data-today-tag hidden class="ml-2 rounded-full bg-gold px-2 py-0.5 text-[0.65rem] font-semibold tracking-wide text-wine-deep uppercase">
-                          Aujourd'hui
+                          Aujourd’hui
                         </span>
                       </th>
                       <td class="py-3 text-right tabular-nums">
@@ -461,9 +515,10 @@ const creditOf = (key: keyof typeof credits) => credits[key];
                 }
               </tbody>
             </table>
-            <p class="mt-4 text-xs leading-relaxed text-cream/65">
-              Horaires affichés sur Google Maps le 28 novembre 2026. D'autres annuaires indiquent une ouverture dès 10 h
-              en semaine : à confirmer par téléphone.
+            <p class="mt-4 text-xs leading-relaxed text-cream/75">
+              Horaires affichés sur Google Maps le 28 novembre 2026. D’autres annuaires indiquent une ouverture dès
+              10&nbsp;h le midi (au lieu de 11&nbsp;h&nbsp;30), dès 18&nbsp;h le soir (au lieu de 18&nbsp;h&nbsp;30), ou
+              un service le lundi soir&nbsp;: à confirmer par téléphone avant de venir.
             </p>
           </div>
         </div>
@@ -471,39 +526,46 @@ const creditOf = (key: keyof typeof credits) => credits[key];
     </section>
   </main>
 
-  <footer class="bg-[#1d060c] px-5 pt-12 pb-28 text-sm text-cream/75 md:pb-12">
+  <footer class="bg-[#1d060c] px-5 pt-12 pb-28 text-sm text-cream/80 md:pb-12">
     <div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
       <div>
         <p class="font-display text-xl text-cream">Pré-Fleuri</p>
         <p class="mt-2">{address.street}, {address.zip} {address.city}</p>
         <p>
-          <a class="underline underline-offset-4" href={`tel:${phone.tel}`}>{phone.display}</a>
+          <a class="underline underline-offset-4" href={`tel:${phone.tel}`} aria-label={callLabel}>{phone.display}</a>
         </p>
         <p class="mt-3">
-          Réseaux du restaurant :
-          <a class="underline underline-offset-4" href={restaurant.facebookUrl} rel="noopener noreferrer" target="_blank">Facebook</a>,
+          Réseaux du restaurant&nbsp;:{" "}
+          <a class="underline underline-offset-4" href={restaurant.facebookUrl} rel="noopener noreferrer" target="_blank">Facebook<span class="sr-only"> (nouvel onglet)</span></a>,{" "}
           <a class="underline underline-offset-4" href={restaurant.instagramUrl} rel="noopener noreferrer" target="_blank">
-            Instagram {restaurant.instagramHandle}
+            Instagram {restaurant.instagramHandle}<span class="sr-only"> (nouvel onglet)</span>
           </a>
         </p>
       </div>
       <div>
         <p class="font-medium text-cream">Maquette de démonstration</p>
         <p class="mt-2 leading-relaxed">
-          Réalisée par Resell Lausanne à partir d'informations publiques, sans contact avec le restaurant. Site non
-          officiel, non affilié. Sources et faits non vérifiés listés dans <code>SOURCES.md</code>.
+          Réalisée par Resell Lausanne à partir d’informations publiques, sans contact avec le restaurant. Site non
+          officiel, non affilié. Sources, droits des photos et faits non vérifiés&nbsp;: fournis avec le dossier de la
+          maquette.
         </p>
       </div>
       <div>
-        <p class="font-medium text-cream">Crédits photos (illustrations)</p>
-        <ul class="mt-2 space-y-1">
+        <p class="font-medium text-cream">Crédits photos (illustrations, pas le restaurant)</p>
+        <p class="mt-2 text-xs leading-relaxed">
+          Photos Wikimedia Commons, redimensionnées, recadrées et converties en WebP (modifiées). Chaque licence
+          s’applique à sa photo, pas au reste du site.
+        </p>
+        <ul class="mt-2 space-y-1.5">
           {
-            Object.values(credits).map((c) => (
+            Object.entries(credits).map(([key, c]) => (
               <li>
                 <a class="underline underline-offset-4" href={c.page} rel="noopener noreferrer" target="_blank">
-                  {c.title.replace("File:", "").replace(/\.jpg$/i, "")}
+                  {c.title.replace("File:", "").replace(/\.jpg$/i, "")}<span class="sr-only"> (nouvel onglet)</span>
                 </a>
-                : {c.author}, {c.license}
+                &nbsp;: {c.author},{" "}
+                <a class="underline underline-offset-4" href={c.licenseUrl} rel="license noopener noreferrer" target="_blank">{c.license}<span class="sr-only"> (nouvel onglet)</span></a>
+                {isSA(c.license) ? ", adaptation diffusée sous la même licence" : ""}.
               </li>
             ))
           }
@@ -512,17 +574,19 @@ const creditOf = (key: keyof typeof credits) => credits[key];
     </div>
   </footer>
 
-  <div
+  <nav
     id="call-bar"
+    aria-label="Appel rapide"
     data-visible="false"
     class="fixed inset-x-0 bottom-0 z-40 translate-y-full bg-wine-deep/95 p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.25)] backdrop-blur transition-transform duration-300 data-[visible=true]:translate-y-0 md:hidden"
   >
     <a
       href={`tel:${phone.tel}`}
+      aria-label={`Réserver par téléphone : ${phone.plain}`}
       class="flex h-12 items-center justify-center gap-2 rounded-full bg-gold text-base font-semibold text-wine-deep"
     >
       <Phone className="size-5" aria-hidden="true" />
-      Réserver : {phone.display}
+      <span aria-hidden="true">Réserver&nbsp;: {phone.display}</span>
     </a>
-  </div>
+  </nav>
 </Layout>

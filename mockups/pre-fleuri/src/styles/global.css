@@ -35,6 +35,7 @@
   --color-parchment: #ede2cf;
   --color-gold: #c79a4b;
   --color-sage: #55633a;
+  --color-gold-dark: #7d5d1f;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -114,13 +115,30 @@
   background-size: 3px 3px;
 }
 
-.reveal {
+html[data-motion][data-js-ready] .reveal {
   opacity: 0;
   transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
-html:not([data-motion]) .reveal {
+html[data-motion][data-js-ready] .reveal.is-in {
   opacity: 1;
   transform: none;
+}
+html[data-motion][data-js-ready] [data-bar] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[data-motion][data-js-ready] [data-bar].is-in {
+  transform: scaleX(1);
+}
+html[data-motion]:not([data-js-ready]) [data-hero-line] {
+  opacity: 0;
+}
+html[data-motion]:not([data-js-ready]) [data-hero-fade] {
+  opacity: 0;
 }
 
 .voyage-frame {
@@ -142,7 +160,7 @@ html[data-motion] .voyage-step {
   display: flex;
   align-items: center;
   opacity: 0;
-  visibility: hidden;
+  pointer-events: none;
 }
 html[data-motion] .voyage-frame {
   aspect-ratio: auto;
@@ -155,7 +173,15 @@ html[data-motion] .voyage-frame {
 }
 html[data-motion] .voyage-step:first-child {
   opacity: 1;
-  visibility: visible;
+  pointer-events: auto;
+}
+html[data-motion] .voyage-inner {
+  padding-bottom: 1rem;
+}
+@media (min-width: 768px) {
+  html[data-motion] .voyage-inner {
+    padding-bottom: 0;
+  }
 }
 .voyage-progress {
   display: none;
