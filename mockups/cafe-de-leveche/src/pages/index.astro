@@ -1,0 +1,32 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Header from '@/components/sections/Header.astro'
+import Hero from '@/components/sections/Hero.astro'
+import Marquee from '@/components/sections/Marquee.astro'
+import Story from '@/components/sections/Story.astro'
+import Fondues from '@/components/sections/Fondues.astro'
+import MenuSection from '@/components/sections/MenuSection.astro'
+import Gallery from '@/components/sections/Gallery.astro'
+import Visit from '@/components/sections/Visit.astro'
+import Footer from '@/components/sections/Footer.astro'
+---
+
+<Layout
+  title="Café de l'Évêché, Lausanne | Fondues, terroir vaudois et cuisine de brasserie"
+  description="Le Café de l'Évêché, sous la cathédrale de Lausanne : carte complète avec prix, fondues au fromage suisse, vins vaudois, horaires et accès. Maquette de démonstration."
+>
+  <Header />
+  <main>
+    <Hero />
+    <Marquee />
+    <Story />
+    <Fondues />
+    <MenuSection />
+    <Gallery />
+    <Visit />
+  </main>
+  <Footer />
+  <script>
+    import '@/scripts/main'
+  </script>
+</Layout>

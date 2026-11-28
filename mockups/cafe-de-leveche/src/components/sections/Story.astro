@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets'
+import { Landmark, Flame, Sun, Users } from 'lucide-react'
+import { photo } from '@/lib/photos'
+
+const a = photo('salle-lustre')
+const b = photo('facade-terrasse')
+const c = photo('salle-rouge')
+
+const facts = [
+  { icon: Landmark, title: 'Sous la cathédrale', text: 'Au bout du pont Bessières, au cœur de la vieille ville.' },
+  { icon: Flame, title: 'Fait maison', text: 'Produits frais et de saison travaillés par le chef et son équipe.' },
+  { icon: Sun, title: 'Terrasse et jardin', text: 'Un point de rencontre pour les amoureux de la table.' },
+  { icon: Users, title: 'Fêtes & groupes', text: 'Fêtes de fin d’année, anniversaires, baptêmes, réunions de famille.' }
+]
+---
+
+<section id='histoire' class='mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8'>
+  <div class='grid items-center gap-14 lg:grid-cols-12'>
+    <div class='reveal lg:col-span-6'>
+      <p class='eyebrow text-bordeaux'>Le lieu</p>
+      <h2 class='section-title mt-4'>Un établissement incontournable de Lausanne</h2>
+      <div class='text-muted-foreground mt-7 max-w-xl space-y-5 text-lg leading-relaxed'>
+        <p>
+          Le Café de l’Évêché vous invite à déguster une cuisine gourmande en plein cœur de la vieille ville, juste en dessous de la cathédrale.
+        </p>
+        <p>
+          Spécialiste de la fondue au fromage, une équipe jeune et professionnelle vous accueille dans un cadre chaleureux et convivial : cuisine de brasserie,
+          plats du terroir vaudois, viandes grillées, pâtes et risottos. Restaurant ouvert 7 jours sur 7.
+        </p>
+      </div>
+      <ul class='mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2'>
+        {
+          facts.map(f => (
+            <li class='flex gap-4'>
+              <span class='bg-bordeaux text-creme flex size-11 shrink-0 items-center justify-center rounded-full'>
+                <f.icon className='size-5' aria-hidden='true' />
+              </span>
+              <div>
+                <h3 class='font-display text-xl font-semibold'>{f.title}</h3>
+                <p class='text-muted-foreground mt-1 text-sm leading-relaxed'>{f.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class='reveal grid grid-cols-6 gap-4 lg:col-span-6'>
+      <figure class='col-span-4 overflow-hidden rounded-2xl'>
+        <Image src={a.src} alt={a.alt} widths={[400, 640, 900]} sizes='(min-width:1024px) 33vw, 66vw' class='aspect-[4/5] h-full w-full object-cover transition-transform duration-700 hover:scale-105' />
+      </figure>
+      <figure class='col-span-2 mt-16 overflow-hidden rounded-2xl'>
+        <Image src={b.src} alt={b.alt} widths={[240, 400, 600]} sizes='(min-width:1024px) 16vw, 33vw' class='aspect-[3/5] h-full w-full object-cover transition-transform duration-700 hover:scale-105' />
+      </figure>
+      <figure class='col-span-6 overflow-hidden rounded-2xl'>
+        <Image src={c.src} alt={c.alt} widths={[480, 800, 1100]} sizes='(min-width:1024px) 50vw, 100vw' class='aspect-[16/8] w-full object-cover transition-transform duration-700 hover:scale-105' />
+      </figure>
+    </div>
+  </div>
+</section>

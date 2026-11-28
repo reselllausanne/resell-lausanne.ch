@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets'
+import { photo } from '@/lib/photos'
+import { menu } from '@/data/menu'
+import { badgeVariants } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
+
+const cave = photo('fromages-cave')
+const fond = menu.find(c => c.id === 'fondues')!.groups[0].items
+const featured = [fond[0], fond[1], fond[2]]
+---
+
+<section id='fondues' class='on-dark bg-brun text-creme'>
+  <div class='mx-auto grid max-w-7xl items-stretch lg:grid-cols-2'>
+    <div class='relative min-h-[22rem] lg:min-h-[34rem]'>
+      <Image src={cave.src} alt={cave.alt} widths={[480, 800, 1200]} sizes='(min-width:1024px) 50vw, 100vw' class='absolute inset-0 h-full w-full object-cover' />
+      <div class='absolute inset-0 bg-gradient-to-t from-brun/60 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-brun/50'></div>
+    </div>
+    <div class='reveal flex flex-col justify-center px-4 py-20 sm:px-10 lg:px-16'>
+      <p class='eyebrow text-creme/80'>La spécialité de la maison</p>
+      <h2 class='section-title mt-4'>L’incontournable : la fondue</h2>
+      <p class='text-creme/85 mt-6 max-w-xl text-lg leading-relaxed'>
+        Fromages d’alpage suisse, 14 recettes à la carte : moitié-moitié, chevrière, aux bolets, à la tomate, au poivre vert… Toutes servies au minimum pour 2 personnes.
+      </p>
+      <ul class='mt-8 max-w-xl divide-y divide-creme/15 border-y border-creme/15'>
+        {
+          featured.map(f => (
+            <li class='flex items-baseline gap-3 py-4'>
+              <div>
+                <p class='font-display text-xl font-semibold'>{f.name}</p>
+                {f.desc && <p class='text-creme/70 text-sm'>{f.desc}</p>}
+              </div>
+              <span class='leader'></span>
+              <p class='font-display text-xl whitespace-nowrap'>
+                <span class='sr-only'>CHF </span>{f.price}<span class='text-creme/60 ml-1 text-xs'>/ pers.</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class='mt-8'>
+        <a href='#carte' data-open-cat='fondues' class={cn(badgeVariants({ variant: 'default' }), 'bg-creme text-bordeaux h-11 px-6 text-sm hover:bg-creme/90')}>
+          Voir les 14 fondues
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

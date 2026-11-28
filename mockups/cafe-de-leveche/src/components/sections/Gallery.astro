@@ -1,0 +1,88 @@
+---
+import { Image, getImage } from 'astro:assets'
+import { X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { photos } from '@/lib/photos'
+
+const plats = photos.filter(p => p.category === 'plat')
+const lieux = photos.filter(p => p.category === 'lieu')
+const ordered: typeof photos = []
+for (let i = 0; i < Math.max(plats.length, lieux.length); i++) {
+  if (plats[i]) ordered.push(plats[i])
+  if (lieux[i]) ordered.push(lieux[i])
+}
+const items = await Promise.all(
+  ordered.map(async p => ({ ...p, full: (await getImage({ src: p.src, width: 1600, format: 'webp', quality: 80 })).src }))
+)
+---
+
+<section id='galerie' class='bg-muted'>
+  <div class='mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8'>
+    <div class='reveal flex flex-col justify-between gap-6 md:flex-row md:items-end'>
+      <div class='max-w-2xl'>
+        <p class='eyebrow text-bordeaux'>Galerie</p>
+        <h2 class='section-title mt-4'>Les assiettes et la maison</h2>
+      </div>
+      <div class='flex gap-2' role='group' aria-label='Filtrer la galerie'>
+        {
+          [
+            ['all', 'Tout'],
+            ['plat', 'Plats'],
+            ['lieu', 'Le lieu']
+          ].map(([id, label]) => (
+            <button
+              type='button'
+              data-gfilter={id}
+              aria-pressed={id === 'all' ? 'true' : 'false'}
+              class='border-input bg-card hover:bg-background aria-pressed:border-bordeaux aria-pressed:bg-bordeaux aria-pressed:text-creme h-11 rounded-full border px-5 text-sm font-medium transition-colors'
+            >
+              {label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <ul id='gallery-grid' class='mt-12 columns-2 gap-3 sm:gap-4 lg:columns-3 xl:columns-4'>
+      {
+        items.map(p => (
+          <li class='gallery-item mb-3 break-inside-avoid sm:mb-4' data-category={p.category}>
+            <button
+              type='button'
+              class='group relative block w-full overflow-hidden rounded-xl'
+              data-full={p.full}
+              data-alt={p.alt}
+              aria-label={`Agrandir : ${p.alt}`}
+            >
+              <Image
+                src={p.src}
+                alt=''
+                widths={[320, 480, 640]}
+                sizes='(min-width:1280px) 25vw, (min-width:1024px) 33vw, 50vw'
+                loading='lazy'
+                decoding='async'
+                class='h-auto w-full transition-transform duration-700 group-hover:scale-105'
+              />
+              <span class='bg-brun/0 group-hover:bg-brun/25 absolute inset-0 transition-colors'></span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <dialog id='lightbox' class='on-dark bg-transparent m-0 h-full max-h-none w-full max-w-none p-0 text-creme' aria-label='Visionneuse de photos'>
+    <div class='flex h-full w-full flex-col items-center justify-center gap-4 p-4 sm:p-10'>
+      <button type='button' id='lb-close' class='absolute top-4 right-4 flex size-12 items-center justify-center rounded-full bg-creme/10 hover:bg-creme/25' aria-label='Fermer'>
+        <X aria-hidden='true' />
+      </button>
+      <button type='button' id='lb-prev' class='absolute top-1/2 left-2 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-creme/10 hover:bg-creme/25 sm:left-6' aria-label='Photo précédente'>
+        <ChevronLeft aria-hidden='true' />
+      </button>
+      <button type='button' id='lb-next' class='absolute top-1/2 right-2 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-creme/10 hover:bg-creme/25 sm:right-6' aria-label='Photo suivante'>
+        <ChevronRight aria-hidden='true' />
+      </button>
+      <img id='lb-img' src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==' alt='' class='max-h-[78vh] max-w-full rounded-lg object-contain' />
+      <p id='lb-caption' class='max-w-2xl text-center text-sm text-creme/85' aria-live='polite'></p>
+    </div>
+  </dialog>
+</section>

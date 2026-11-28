@@ -1,0 +1,84 @@
+---
+import { MapPin, Phone, Mail, Clock, Navigation, ExternalLink } from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
+import { cn } from '@/lib/utils'
+import { site } from '@/data/site'
+
+const { lat, lon } = site.geo
+const bbox = `${lon - 0.0035},${lat - 0.0016},${lon + 0.0035},${lat + 0.0016}`
+const osmEmbed = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`
+const osmLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon}`
+const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${site.name}, ${site.address.street}, ${site.address.zip} ${site.address.city}`)}`
+---
+
+<section id='infos' class='mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8'>
+  <div class='reveal max-w-3xl'>
+    <p class='eyebrow text-bordeaux'>Infos pratiques</p>
+    <h2 class='section-title mt-4'>Venez nous retrouver</h2>
+  </div>
+
+  <div class='mt-14 grid gap-10 lg:grid-cols-12'>
+    <div class='reveal lg:col-span-5'>
+      <div class='bg-card rounded-2xl border p-6 sm:p-8'>
+        <h3 class='flex items-center gap-2 text-2xl font-semibold'><Clock className='text-bordeaux size-6' aria-hidden='true' />Horaires</h3>
+        <table class='mt-5 w-full text-left' id='hours-table'>
+          <caption class='sr-only'>Horaires d’ouverture</caption>
+          <tbody>
+            {
+              site.hours.map((h, i) => (
+                <tr class='border-b last:border-0 data-[today=true]:text-bordeaux data-[today=true]:font-semibold' data-slot={i}>
+                  <th scope='row' class='py-3 pr-4 font-normal data-[today=true]:font-semibold'>{h.days}</th>
+                  <td class='font-display py-3 text-right text-lg whitespace-nowrap'>{h.open} – {h.close}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class='text-muted-foreground mt-4 text-sm'>{site.hoursNote}</p>
+
+        <Separator className='my-7' />
+
+        <h3 class='flex items-center gap-2 text-2xl font-semibold'><MapPin className='text-bordeaux size-6' aria-hidden='true' />Adresse</h3>
+        <address class='mt-4 text-lg leading-relaxed not-italic'>
+          {site.name}<br />
+          {site.address.street}<br />
+          {site.address.zip} {site.address.city}
+        </address>
+        <p class='text-muted-foreground mt-2 text-sm'>En dessous de la cathédrale de Lausanne, au bout du pont Bessières.</p>
+
+        <div class='mt-7 grid gap-3 sm:grid-cols-2'>
+          <a href={site.phoneHref} class={cn(buttonVariants({ size: 'lg' }), 'h-12 text-base')}>
+            <Phone aria-hidden='true' /> Appeler
+          </a>
+          <a href={`mailto:${site.email}`} class={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-12 text-base')}>
+            <Mail aria-hidden='true' /> Écrire
+          </a>
+        </div>
+        <p class='text-muted-foreground mt-4 text-sm'>
+          Réservation par téléphone au <a class='underline underline-offset-4' href={site.phoneHref}>{site.phone}</a> ou par e-mail à
+          <a class='underline underline-offset-4' href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+    </div>
+
+    <div class='reveal lg:col-span-7'>
+      <div class='bg-muted h-full min-h-[22rem] overflow-hidden rounded-2xl border'>
+        <iframe
+          title='Carte OpenStreetMap : Café de l’Évêché, rue Louis-Curtat 4, Lausanne'
+          src={osmEmbed}
+          loading='lazy'
+          referrerpolicy='no-referrer'
+          class='h-[22rem] w-full lg:h-[calc(100%-4.5rem)]'></iframe>
+        <div class='flex flex-wrap items-center gap-x-6 gap-y-2 border-t bg-card px-5 py-3 text-sm'>
+          <a href={gmaps} class='inline-flex min-h-11 items-center gap-2 font-medium underline underline-offset-4' rel='noopener'>
+            <Navigation className='size-4' aria-hidden='true' /> Itinéraire (Google Maps)
+          </a>
+          <a href={osmLink} class='inline-flex min-h-11 items-center gap-2 underline underline-offset-4' rel='noopener'>
+            <ExternalLink className='size-4' aria-hidden='true' /> Agrandir (OpenStreetMap)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
