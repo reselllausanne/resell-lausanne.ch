@@ -1,0 +1,366 @@
+{
+ "search_metadata": {
+  "id": "6b0b25af34b8a5cd3f126066",
+  "status": "Success",
+  "created_at": "2026-11-28 19:04:15 UTC",
+  "processed_at": "2026-11-28 19:04:15 UTC",
+  "google_maps_reviews_url": "https://www.google.com/maps/place/data=!4m7!3m6!1s0x478c2fcdc4e096b3:0x53c9e9de0399e8ce!5m2!4m1!1i2!9m1!1b1?hl=fr",
+  "total_time_taken": 0.78
+ },
+ "search_parameters": {
+  "engine": "google_maps_reviews",
+  "data_id": "0x478c2fcdc4e096b3:0x53c9e9de0399e8ce",
+  "hl": "fr",
+  "sort_by": "ratingHigh"
+ },
+ "place_info": {
+  "title": "Le Pré-Fleuri",
+  "address": "Av. d'Ouchy 22, 1006 Lausanne, Suisse",
+  "rating": 4.6,
+  "reviews": 725,
+  "type": "Restaurant géorgien"
+ },
+ "topics": [
+  {
+   "keyword": "viticulture en géorgie",
+   "mentions": 10,
+   "id": "/m/0260yc_"
+  },
+  {
+   "keyword": "pays",
+   "mentions": 8,
+   "id": "/m/01lff"
+  },
+  {
+   "keyword": "culinaire",
+   "mentions": 6,
+   "id": "/m/07qn8g"
+  },
+  {
+   "keyword": "goûter",
+   "mentions": 5,
+   "id": "/g/122qgl_k"
+  },
+  {
+   "keyword": "sympathique",
+   "mentions": 5,
+   "id": "/m/01bhrz"
+  },
+  {
+   "keyword": "raviolis",
+   "mentions": 5,
+   "id": "/m/02wf2z"
+  },
+  {
+   "keyword": "nettoyage",
+   "mentions": 4,
+   "id": "/g/11c5rmbjqg"
+  },
+  {
+   "keyword": "générosité",
+   "mentions": 3,
+   "id": "/m/0h16"
+  },
+  {
+   "keyword": "adresse",
+   "mentions": 3,
+   "id": "/m/03w6kx"
+  },
+  {
+   "keyword": "couvre-théière",
+   "mentions": 2,
+   "id": "/m/0497kr"
+  }
+ ],
+ "reviews": [
+  {
+   "position": 1,
+   "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2psdWVUWmtRMHN4TTI1cGRsRTRibVJKZDNGalExRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOjlueTZkQ0sxM25pdlE4bmRJd3FjQ1E%7C%7C?hl=fr",
+   "rating": 5.0,
+   "date": "il y a 5 mois",
+   "iso_date": "2026-06-13T11:27:53Z",
+   "iso_date_of_last_edit": "2026-06-13T11:27:53Z",
+   "videos": [
+    {}
+   ],
+   "source": "Google",
+   "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2psdWVUWmtRMHN4TTI1cGRsRTRibVJKZDNGalExRRAB",
+   "user": {
+    "name": "Theo",
+    "link": "https://www.google.com/maps/contrib/106217301067080199672/reviews?hl=fr",
+    "contributor_id": "106217301067080199672",
+    "local_guide": true,
+    "reviews": 66
+   },
+   "snippet": "10/10\nExpérience incroyable et inoubliable. C’était ma deuxième fois dans ce restaurant et j’en resort encore plus heureux que jamais. Les saveurs sont tellement délicieuses, les plats sont cuits à la perfection!!!\nIl y a beaucoup de choix et ça peut être difficile mais notre serveur (merciiiii a lui) nous a conseillé.\nTout les plats étaient absolument délicieux. C’est dommage que mon estomac n’est pas assez grand pour commander tout le menu.\n\n⚠️Il faut commander au moins 24 heures à l’avance si vous voulez un désesert fais maison.\nEt ça vaut la peine de réserver\n\nSuper endroit pour passer une soirée génial entre potes ou autres.\nJ’y retourne des que j’aurai l’occasion\n\nMerci encore pour l’accueil.",
+   "extracted_snippet": {
+    "original": "10/10\nExpérience incroyable et inoubliable. C’était ma deuxième fois dans ce restaurant et j’en resort encore plus heureux que jamais. Les saveurs sont tellement délicieuses, les plats sont cuits à la perfection!!!\nIl y a beaucoup de choix et ça peut être difficile mais notre serveur (merciiiii a lui) nous a conseillé.\nTout les plats étaient absolument délicieux. C’est dommage que mon estomac n’est pas assez grand pour commander tout le menu.\n\n⚠️Il faut commander au moins 24 heures à l’avance si vous voulez un désesert fais maison.\nEt ça vaut la peine de réserver\n\nSuper endroit pour passer une soirée génial entre potes ou autres.\nJ’y retourne des que j’aurai l’occasion\n\nMerci encore pour l’accueil."
+   },
+   "details": {
+    "type_de_repas": "Dîner",
+    "prix_par_personne": "30–40 fr.",
+    "cuisine": 5,
+    "service": 5,
+    "ambiance": 5,
+    "événements_spéciaux": "Pas sûr",
+    "type_d_emplacement": "Espace repas intérieur, Terrasse/Patio extérieur",
+    "options_pour_les_végétariens": "Oui, il y a en a beaucoup et elles sont super bonnes!!",
+    "place_de_parking": "Stationnement plutôt difficile à trouver",
+    "options_de_stationnement": "Parking payant"
+   },
+   "likes": 1
+  },
+  {
+   "position": 2,
+   "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pGVVprcFdPWGRRU0UxNVRVSnJSbll0TkZOd1dGRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOjFUZkpWOXdQSE15TUJrRnYtNFNwWFE%7C%7C?hl=fr",
+   "rating": 5.0,
+   "date": "il y a une semaine",
+   "iso_date": "2026-11-21T14:34:58Z",
+   "iso_date_of_last_edit": "2026-11-21T14:34:58Z",
+   "source": "Google",
+   "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2pGVVprcFdPWGRRU0UxNVRVSnJSbll0TkZOd1dGRRAB",
+   "user": {
+    "name": "Luci Rodriguez",
+    "link": "https://www.google.com/maps/contrib/100822437155946676740/reviews?hl=fr",
+    "contributor_id": "100822437155946676740",
+    "local_guide": true,
+    "reviews": 15
+   },
+   "snippet": "Une très belle découverte ! Une cuisine excellente, pleine de saveurs. Nous avons passé un merveilleux moment. Une adresse à découvrir absolument !",
+   "extracted_snippet": {
+    "original": "Une très belle découverte ! Une cuisine excellente, pleine de saveurs. Nous avons passé un merveilleux moment. Une adresse à découvrir absolument !"
+   },
+   "details": {
+    "type_de_repas": "Déjeuner",
+    "cuisine": 5,
+    "service": 5,
+    "ambiance": 5
+   },
+   "likes": 2
+  },
+  {
+   "position": 3,
+   "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xvNFZrbGhlRlo2UTBscFptb3hTR0V0VW14aWNGRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOlo4VklheFZ6Q0lpZmoxSGEtUmxicFE%7C%7C?hl=fr",
+   "rating": 5.0,
+   "date": "il y a une semaine",
+   "iso_date": "2026-11-17T19:03:04Z",
+   "iso_date_of_last_edit": "2026-11-17T19:03:04Z",
+   "source": "Google",
+   "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2xvNFZrbGhlRlo2UTBscFptb3hTR0V0VW14aWNGRRAB",
+   "user": {
+    "name": "Kellyana F. Silva",
+    "link": "https://www.google.com/maps/contrib/102331393127223720105/reviews?hl=fr",
+    "contributor_id": "102331393127223720105",
+    "reviews": 2
+   },
+   "snippet": "Cela faisait un petit moment que je n’avais pas eu l’occasion de revenir dans ce magnifique restaurant, malheureusement parce que j’habite un peu loin.\n\nMais quel bonheur d’y être retournée ! Qu’est-ce que ça m’avait manqué ! 😍 Toujours aussi délicieux, avec un accueil aussi chaleureux et attentionné que lors de mes précédentes visites.\n\nJe pense pouvoir l’affirmer sans hésiter : c’est définitivement mon restaurant préféré ! ❤️\n\nUn immense merci à toute l’équipe pour vos plats savoureux et votre accueil toujours aussi chaleureux. C’est un vrai plaisir de revenir chez vous à chaque fois !\n\nPS : Petit conseil aux nouveaux visiteurs. Evitez de mettre une ceinture… vous risquez bien de devoir la desserrer d’un cran après le repas !",
+   "extracted_snippet": {
+    "original": "Cela faisait un petit moment que je n’avais pas eu l’occasion de revenir dans ce magnifique restaurant, malheureusement parce que j’habite un peu loin.\n\nMais quel bonheur d’y être retournée ! Qu’est-ce que ça m’avait manqué ! 😍 Toujours aussi délicieux, avec un accueil aussi chaleureux et attentionné que lors de mes précédentes visites.\n\nJe pense pouvoir l’affirmer sans hésiter : c’est définitivement mon restaurant préféré ! ❤️\n\nUn immense merci à toute l’équipe pour vos plats savoureux et votre accueil toujours aussi chaleureux. C’est un vrai plaisir de revenir chez vous à chaque fois !\n\nPS : Petit conseil aux nouveaux visiteurs. Evitez de mettre une ceinture… vous risquez bien de devoir la desserrer d’un cran après le repas !"
+   },
+   "details": {
+    "cuisine": 5,
+    "service": 5,
+    "ambiance": 5
+   },
+   "likes": 2
+  },
+  {
+   "position": 4,
+   "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25GS1luSnFRbGsyT0hneU9XaDVaREoxUmtWT2MxRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOnFKYnJqQlk2OHgyOWh5ZDJ1RkVOc1E%7C%7C?hl=fr",
+   "rating": 5.0,
+   "date": "il y a 7 mois",
+   "iso_date": "2026-04-26T07:27:34Z",
+   "iso_date_of_last_edit": "2026-04-26T07:27:34Z",
+   "source": "Google",
+   "review_id": "Ci9DQUlRQUNvZENodHljRjlvT25GS1luSnFRbGsyT0hneU9XaDVaREoxUmtWT2MxRRAB",
+   "user": {
+    "name": "Mariia",
+    "link": "https://www.google.com/maps/contrib/108197896892059077490/reviews?hl=fr",
+    "contributor_id": "108197896892059077490",
+    "local_guide": true,
+    "reviews": 22
+   },
+   "snippet": "Un repas inoubliable, merci pour tout !\nOn a passé une soirée absolument magique ! La cuisine géorgienne était authentique et délicieuse — les khinkali fondaient en bouche et le fromage du khachapuri était parfait 🤤\nMention spéciale aux serveurs qui nous ont accompagnés toute la soirée — adorables, souriants et tellement enthousiastes ! On sentait vraiment leur amour du métier et leur fierté de faire découvrir leur cuisine. Ça change tout à l'expérience !\nLe service était aux petits soins du début à la fin, attentionné et chaleureux. Vous avez rendu l'anniversaire de notre table vraiment spécial avec une attention touchante — on était très émus. Ces petits gestes font toute la différence !\nSans hésitation le meilleur restaurant géorgien, on reviendra très vite et on recommande chaudement à tout le monde😊",
+   "extracted_snippet": {
+    "original": "Un repas inoubliable, merci pour tout !\nOn a passé une soirée absolument magique ! La cuisine géorgienne était authentique et délicieuse — les khinkali fondaient en bouche et le fromage du khachapuri était parfait 🤤\nMention spéciale aux serveurs qui nous ont accompagnés toute la soirée — adorables, souriants et tellement enthousiastes ! On sentait vraiment leur amour du métier et leur fierté de faire découvrir leur cuisine. Ça change tout à l'expérience !\nLe service était aux petits soins du début à la fin, attentionné et chaleureux. Vous avez rendu l'anniversaire de notre table vraiment spécial avec une attention touchante — on était très émus. Ces petits gestes font toute la différence !\nSans hésitation le meilleur restaurant géorgien, on reviendra très vite et on recommande chaudement à tout le monde😊"
+   },
+   "details": {
+    "type_de_repas": "Dîner",
+    "prix_par_personne": "40–50 fr.",
+    "cuisine": 5,
+    "service": 5,
+    "ambiance": 5,
+    "niveau_de_bruit": "Peu élevé (on peut discuter facilement)",
+    "temps_d_attente": "Aucune attente",
+    "place_de_parking": "Il est facile de se garer",
+    "options_de_stationnement": "Parking gratuit dans la rue, Parking payant dans la rue"
+   },
+   "likes": 1
+  },
+  {
+   "position": 5,
+   "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21jek1VcHRRVXhuVVhOdE5uaDJTSFp6WWpBMFlrRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOmczMUptQUxnUXNtNnh2SHZzYjA0YkE%7C%7C?hl=fr",
+   "rating": 5.0,
+   "date": "il y a 3 semaines",
+   "iso_date": "2026-11-03T20:37:44Z",
+   "iso_date_of_last_edit": "2026-11-03T20:37:44Z",
+   "source": "Google",
+   "review_id": "Ci9DQUlRQUNvZENodHljRjlvT21jek1VcHRRVXhuVVhOdE5uaDJTSFp6WWpBMFlrRRAB",
+   "user": {
+    "name": "Jules Ferrari",
+    "link": "https://www.google.com/maps/contrib/115402999512920849181/reviews?hl=fr",
+    "contributor_id": "115402999512920849181",
+    "reviews": 6
+   },
+   "snippet": "Une magnifique découverte au restaurant Pré Fleuri à Lausanne ! Au-delà d’une cuisine absolument délicieuse, c’est surtout la passion et la générosité de Muto (en espérant ne pas écorcher son prénom !) qui rendent l’expérience si particulière. On ressent sa véritable envie de partager sa cuisine, ses origines et son histoire.\n\nUne expérience aussi gourmande qu’authentique, portée par un accueil chaleureux et sincère.\n\nEt comme promis lors de notre toast, nous reviendrons avec grand plaisir !",
+   "extracted_snippet": {
+    "original": "Une magnifique découverte au restaurant Pré Fleuri à Lausanne ! Au-delà d’une cuisine absolument délicieuse, c’est surtout la passion et la générosité de Muto (en espérant ne pas écorcher son prénom !) qui rendent l’expérience si particulière. On ressent sa véritable envie de partager sa cuisine, ses origines et son histoire.\n\nUne expérience aussi gourmande qu’authentique, portée par un accueil chaleureux et sincère.\n\nEt comme promis lors de notre toast, nous reviendrons avec grand plaisir !"
+   },
+   "details": {
+    "type_de_commande": "Repas sur place",
+    "type_de_repas": "Dîner",
+    "cuisine": 5,
+    "service": 5,
+    "ambiance": 5
+   },
+   "likes": 1
+  },
+  {
+   "position": 6,
+   "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xvMlVXcFBZVlZZUnpkUlNGRXhaWFZITjFSU1ZHYxAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOlo2UWpPYVVYRzdRSFExZXVHN1RSVGc%7C%7C?hl=fr",
+   "rating": 5.0,
+   "date": "il y a 8 mois",
+   "iso_date": "2026-03-22T17:34:09Z",
+   "iso_date_of_last_edit": "2026-03-22T17:34:09Z",
+   "source": "Google",
+   "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2xvMlVXcFBZVlZZUnpkUlNGRXhaWFZITjFSU1ZHYxAB",
+   "user": {
+    "name": "Nacera Bdd",
+    "link": "https://www.google.com/maps/contrib/116507111416465901473/reviews?hl=fr",
+    "contributor_id": "116507111416465901473",
+    "local_guide": true,
+    "reviews": 24
+   },
+   "snippet": "Super découverte ! Cuisine géorgienne authentique et savoureuse. Les serveurs sont très accueillants et prennent le temps de partager leur culture, ce qui rend l’expérience vraiment agréable. Mention spéciale pour les khinkali et le khachapuri ! Petit plus : certains plats sont halal. Je recommande vivement et j’y retournerais sans hésiter pour goûter d’autres plats.",
+   "extracted_snippet": {
+    "original": "Super découverte ! Cuisine géorgienne authentique et savoureuse. Les serveurs sont très accueillants et prennent le temps de partager leur culture, ce qui rend l’expérience vraiment agréable. Mention spéciale pour les khinkali et le khachapuri ! Petit plus : certains plats sont halal. Je recommande vivement et j’y retournerais sans hésiter pour goûter d’autres plats."
+   },
+   "details": {
+    "cuisine": 5,
+    "service": 5,
+    "ambiance": 5
+   },
+   "likes": 1
+  },
+  {
+   "position": 7,
+   "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2t4VFRtOUhlVkV4Vlc1Q1dGY3haM1Y1Wm1OaGVIYxAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOkxTTm9HeVExVW5CWFcxZ3V5ZmNheHc%7C%7C?hl=fr",
+   "rating": 5.0,
+   "date": "il y a un mois",
+   "iso_date": "2026-10-15T10:55:34Z",
+   "iso_date_of_last_edit": "2026-10-15T10:55:34Z",
+   "source": "Google",
+   "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2t4VFRtOUhlVkV4Vlc1Q1dGY3haM1Y1Wm1OaGVIYxAB",
+   "user": {
+    "name": "Murielle",
+    "link": "https://www.google.com/maps/contrib/105727640603038729738/reviews?hl=fr",
+    "contributor_id": "105727640603038729738",
+    "local_guide": true,
+    "reviews": 17
+   },
+   "snippet": "Nous rêvions d'un voyage culinaire en Géorgie suite à un reportage vu sur Arte, le Pré fleuri a comblé nos désirs avec une cuisine authentique et savoureuse. Quel régal ! Ce restaurant nous a offert plus qu'une découverte gastronomique. De par son décor et son récit, c'était un délicieux voyage culturel et le témoignage d'une belle transmission familiale. Longue vie au Pré Fleuri! Nous espérons revenir, il nous reste tant de plats à découvrir! Les antillais",
+   "extracted_snippet": {
+    "original": "Nous rêvions d'un voyage culinaire en Géorgie suite à un reportage vu sur Arte, le Pré fleuri a comblé nos désirs avec une cuisine authentique et savoureuse. Quel régal ! Ce restaurant nous a offert plus qu'une découverte gastronomique. De par son décor et son récit, c'était un délicieux voyage culturel et le témoignage d'une belle transmission familiale. Longue vie au Pré Fleuri! Nous espérons revenir, il nous reste tant de plats à découvrir! Les antillais"
+   },
+   "details": {
+    "type_de_repas": "Dîner",
+    "cuisine": 5,
+    "service": 5,
+    "ambiance": 5,
+    "réservation": "Réservations recommandées",
+    "niveau_de_bruit": "Très peu élevé"
+   },
+   "likes": 1
+  },
+  {
+   "position": 8,
+   "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSUNqcHJEM21BRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CIHM0ogKEICAgICjprD3mAE%7C%7C?hl=fr",
+   "rating": 5.0,
+   "date": "il y a 2 ans",
+   "iso_date": "2024-04-20T22:21:38Z",
+   "iso_date_of_last_edit": "2024-04-20T22:21:38Z",
+   "source": "Google",
+   "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNqcHJEM21BRRAB",
+   "user": {
+    "name": "Lilou Cod.",
+    "link": "https://www.google.com/maps/contrib/109032744641851294042/reviews?hl=fr",
+    "contributor_id": "109032744641851294042",
+    "local_guide": true,
+    "reviews": 95
+   },
+   "snippet": "Avec si peu de restaurants géorgiens en Suisse, celui ci nous comble de bonheur!\nLa cuisine est excellente, les préparations sont toutes aussi bonnes les unes que les autres! Qualité et saveurs au rendez-vous!\nLe personnel est accueillant et le service est rapide.\nLa décoration est soignée et la musique est conviviale et appréciée.\n\nJ’y viens régulièrement et je continuerai à venir me régaler! N’hésitez à découvrir ou redécouvrir ce restaurant :)",
+   "extracted_snippet": {
+    "original": "Avec si peu de restaurants géorgiens en Suisse, celui ci nous comble de bonheur!\nLa cuisine est excellente, les préparations sont toutes aussi bonnes les unes que les autres! Qualité et saveurs au rendez-vous!\nLe personnel est accueillant et le service est rapide.\nLa décoration est soignée et la musique est conviviale et appréciée.\n\nJ’y viens régulièrement et je continuerai à venir me régaler! N’hésitez à découvrir ou redécouvrir ce restaurant :)"
+   },
+   "details": {
+    "cuisine": 5,
+    "service": 5,
+    "ambiance": 5
+   },
+   "likes": 1
+  },
+  {
+   "position": 9,
+   "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSUNDdWF2VGdRRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CIHM0ogKEICAgICCuavTgQE%7C%7C?hl=fr",
+   "rating": 5.0,
+   "date": "il y a 6 ans",
+   "iso_date": "2020-08-29T03:40:52Z",
+   "iso_date_of_last_edit": "2020-08-29T03:40:52Z",
+   "source": "Google",
+   "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNDdWF2VGdRRRAB",
+   "user": {
+    "name": "Al-Star (“Al-Star”)",
+    "link": "https://www.google.com/maps/contrib/116029253066461028734/reviews?hl=fr",
+    "contributor_id": "116029253066461028734",
+    "local_guide": true,
+    "reviews": 219
+   },
+   "snippet": "Testé pour la première fois, la cuisine géorgienne m’a surpris en bien.\n\nLa salle est très agréable, très jolie terrasse, bien modernisée et le personnel très chaleureux et accueillant.\n\nLe serveur d’une gentillesse, au top prend le temps de tout nous expliquer les plats, l’histoire du restaurant, de leur cuisine.\n\nPour la cuisine rien à dire si ce n'est qu'un seul mot : Bravo ! Les plats sont excellents, les viandes également, mention spéciale à la brochette d’agneau.\n\nÀ chaque bouchée vous aurez une émotion que ce soit par le goût, la texture et le visuel.\n\nEn bref une très bonne adresse proche du centre à découvrir ou à redécouvrir, j'y retournerai avec plaisir...",
+   "extracted_snippet": {
+    "original": "Testé pour la première fois, la cuisine géorgienne m’a surpris en bien.\n\nLa salle est très agréable, très jolie terrasse, bien modernisée et le personnel très chaleureux et accueillant.\n\nLe serveur d’une gentillesse, au top prend le temps de tout nous expliquer les plats, l’histoire du restaurant, de leur cuisine.\n\nPour la cuisine rien à dire si ce n'est qu'un seul mot : Bravo ! Les plats sont excellents, les viandes également, mention spéciale à la brochette d’agneau.\n\nÀ chaque bouchée vous aurez une émotion que ce soit par le goût, la texture et le visuel.\n\nEn bref une très bonne adresse proche du centre à découvrir ou à redécouvrir, j'y retournerai avec plaisir..."
+   },
+   "likes": 7
+  },
+  {
+   "position": 10,
+   "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tkUllsbHNWazAzWTI5NmVtbEhUemgwUlhScU9FRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOkdRYllsVk03Y296emlHTzh0RXRqOEE%7C%7C?hl=fr",
+   "rating": 5.0,
+   "date": "il y a 6 jours",
+   "iso_date": "2026-11-21T21:54:41Z",
+   "iso_date_of_last_edit": "2026-11-21T21:54:41Z",
+   "source": "Google",
+   "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2tkUllsbHNWazAzWTI5NmVtbEhUemgwUlhScU9FRRAB",
+   "user": {
+    "name": "jean-philippe Le Pennec",
+    "link": "https://www.google.com/maps/contrib/101844208903888249848/reviews?hl=fr",
+    "contributor_id": "101844208903888249848",
+    "local_guide": true,
+    "reviews": 67
+   },
+   "snippet": "Très belle expérience géorgienne. Ne pas hésiter à se laisser guider par les serveurs pour découvrir tant les plats typiques que la façon de les déguster.",
+   "extracted_snippet": {
+    "original": "Très belle expérience géorgienne. Ne pas hésiter à se laisser guider par les serveurs pour découvrir tant les plats typiques que la façon de les déguster."
+   },
+   "details": {
+    "type_de_repas": "Déjeuner",
+    "prix_par_personne": "50–60 fr.",
+    "cuisine": 5,
+    "service": 4,
+    "ambiance": 4,
+    "temps_d_attente": "Aucune attente",
+    "type_d_emplacement": "Espace repas intérieur"
+   },
+   "likes": 1
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "search_metadata": {
+  "id": "6b0b25af246a1cda37ea8652",
+  "status": "Success",
+  "created_at": "2026-11-28 19:04:15 UTC",
+  "processed_at": "2026-11-28 19:04:15 UTC",
+  "google_maps_url": "https://www.google.com/maps/place///data=!4m6!3m5!1s0x478c2fcdc4e096b3:0x53c9e9de0399e8ce!8m2!3d0!4d0!16s?hl=fr&gl=ch",
+  "total_time_taken": 0.25
+ },
+ "search_parameters": {
+  "engine": "google_maps",
+  "type": "place",
+  "data": "!4m5!3m4!1s0x478c2fcdc4e096b3:0x53c9e9de0399e8ce!8m2!3d46.512848!4d6.6299357",
+  "google_domain": "google.com",
+  "hl": "fr",
+  "gl": "ch"
+ },
+ "place_results": {
+  "title": "Le Pré-Fleuri",
+  "place_id": "ChIJs5bgxM0vjEcRzuiZA97pyVM",
+  "data_id": "0x478c2fcdc4e096b3:0x53c9e9de0399e8ce",
+  "data_cid": "6037613915219290318",
+  "gps_coordinates": {
+   "latitude": 46.512848,
+   "longitude": 6.6299357
+  },
+  "provider_id": "/g/11byx7q54c",
+  "rating_summary": [
+   {
+    "stars": 1,
+    "amount": 25
+   },
+   {
+    "stars": 2,
+    "amount": 17
+   },
+   {
+    "stars": 3,
+    "amount": 26
+   },
+   {
+    "stars": 4,
+    "amount": 81
+   },
+   {
+    "stars": 5,
+    "amount": 576
+   }
+  ],
+  "rating": 4.6,
+  "reviews": 725,
+  "type": [
+   "Restaurant géorgien"
+  ],
+  "extensions": [
+   {
+    "accessibility": [
+     "Entrée accessible en fauteuil roulant",
+     "Places assises accessibles en fauteuil roulant"
+    ]
+   }
+  ],
+  "address": "Av. d'Ouchy 22, 1006 Lausanne",
+  "country": "Suisse",
+  "phone": "021 616 63 67",
+  "open_state": "Ouvert · Ferme à 00:00",
+  "plus_code": "GJ7H+4X Lausanne",
+  "hours": [
+   {
+    "samedi": "12:30–15:00, 18:30–00:00"
+   },
+   {
+    "dimanche": "12:30–15:00, 18:30–23:00"
+   },
+   {
+    "lundi": "Fermé"
+   },
+   {
+    "mardi": "11:30–14:00, 18:30–23:00"
+   },
+   {
+    "mercredi": "11:30–14:00, 18:30–23:00"
+   },
+   {
+    "jeudi": "11:30–14:00, 18:30–23:00"
+   },
+   {
+    "vendredi": "11:30–14:00, 18:30–23:00"
+   }
+  ],
+  "user_reviews": {
+   "most_relevant": [
+    {
+     "username": "Theo",
+     "rating": 5,
+     "contributor_id": "106217301067080199672",
+     "user_review_count": 66,
+     "user_photo_count": 172,
+     "description": "10/10\nExpérience incroyable et inoubliable. C’était ma deuxième fois dans ce restaurant et j’en resort encore plus heureux que jamais. Les saveurs sont tellement délicieuses, les plats sont cuits à la perfection!!!\nIl y a beaucoup de choix et ça peut être difficile mais notre serveur (merciiiii a lui) nous a conseillé.\nTout les plats étaient absolument délicieux. C’est dommage que mon estomac n’est pas assez grand pour commander tout le menu.\n\n⚠️Il faut commander au moins 24 heures à l’avance si vous voulez un désesert fais maison.\nEt ça vaut la peine de réserver\n\nSuper endroit pour passer une soirée génial entre potes ou autres.\nJ’y retourne des que j’aurai l’occasion\n\nMerci encore pour l’accueil.",
+     "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2psdWVUWmtRMHN4TTI1cGRsRTRibVJKZDNGalExRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOjlueTZkQ0sxM25pdlE4bmRJd3FjQ1E%7C%7C?hl=fr",
+     "date": "il y a 5 mois",
+     "date_iso8601": "2026-06-13T11:27:53+00:00"
+    },
+    {
+     "username": "Luci Rodriguez",
+     "rating": 5,
+     "contributor_id": "100822437155946676740",
+     "user_review_count": 15,
+     "user_photo_count": 1,
+     "description": "Une très belle découverte ! Une cuisine excellente, pleine de saveurs. Nous avons passé un merveilleux moment. Une adresse à découvrir absolument !",
+     "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pGVVprcFdPWGRRU0UxNVRVSnJSbll0TkZOd1dGRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOjFUZkpWOXdQSE15TUJrRnYtNFNwWFE%7C%7C?hl=fr",
+     "date": "il y a une semaine",
+     "date_iso8601": "2026-11-21T14:34:58+00:00"
+    },
+    {
+     "username": "Kellyana F. Silva",
+     "rating": 5,
+     "contributor_id": "102331393127223720105",
+     "user_review_count": 2,
+     "user_photo_count": 0,
+     "description": "Cela faisait un petit moment que je n’avais pas eu l’occasion de revenir dans ce magnifique restaurant, malheureusement parce que j’habite un peu loin.\n\nMais quel bonheur d’y être retournée ! Qu’est-ce que ça m’avait manqué ! 😍 Toujours aussi délicieux, avec un accueil aussi chaleureux et attentionné que lors de mes précédentes visites.\n\nJe pense pouvoir l’affirmer sans hésiter : c’est définitivement mon restaurant préféré ! ❤️\n\nUn immense merci à toute l’équipe pour vos plats savoureux et votre accueil toujours aussi chaleureux. C’est un vrai plaisir de revenir chez vous à chaque fois !\n\nPS : Petit conseil aux nouveaux visiteurs. Evitez de mettre une ceinture… vous risquez bien de devoir la desserrer d’un cran après le repas !",
+     "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xvNFZrbGhlRlo2UTBscFptb3hTR0V0VW14aWNGRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOlo4VklheFZ6Q0lpZmoxSGEtUmxicFE%7C%7C?hl=fr",
+     "date": "il y a une semaine",
+     "date_iso8601": "2026-11-17T19:03:04+00:00"
+    },
+    {
+     "username": "Mariia",
+     "rating": 5,
+     "contributor_id": "108197896892059077490",
+     "user_review_count": 22,
+     "user_photo_count": 13,
+     "description": "Un repas inoubliable, merci pour tout !\nOn a passé une soirée absolument magique ! La cuisine géorgienne était authentique et délicieuse — les khinkali fondaient en bouche et le fromage du khachapuri était parfait 🤤\nMention spéciale aux serveurs qui nous ont accompagnés toute la soirée — adorables, souriants et tellement enthousiastes ! On sentait vraiment leur amour du métier et leur fierté de faire découvrir leur cuisine. Ça change tout à l'expérience !\nLe service était aux petits soins du début à la fin, attentionné et chaleureux. Vous avez rendu l'anniversaire de notre table vraiment spécial avec une attention touchante — on était très émus. Ces petits gestes font toute la différence !\nSans hésitation le meilleur restaurant géorgien, on reviendra très vite et on recommande chaudement à tout le monde😊",
+     "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25GS1luSnFRbGsyT0hneU9XaDVaREoxUmtWT2MxRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOnFKYnJqQlk2OHgyOWh5ZDJ1RkVOc1E%7C%7C?hl=fr",
+     "date": "il y a 7 mois",
+     "date_iso8601": "2026-04-26T07:27:34+00:00"
+    },
+    {
+     "username": "Jules Ferrari",
+     "rating": 5,
+     "contributor_id": "115402999512920849181",
+     "user_review_count": 6,
+     "user_photo_count": 0,
+     "description": "Une magnifique découverte au restaurant Pré Fleuri à Lausanne ! Au-delà d’une cuisine absolument délicieuse, c’est surtout la passion et la générosité de Muto (en espérant ne pas écorcher son prénom !) qui rendent l’expérience si particulière. On ressent sa véritable envie de partager sa cuisine, ses origines et son histoire.\n\nUne expérience aussi gourmande qu’authentique, portée par un accueil chaleureux et sincère.\n\nEt comme promis lors de notre toast, nous reviendrons avec grand plaisir !",
+     "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21jek1VcHRRVXhuVVhOdE5uaDJTSFp6WWpBMFlrRRAB!2m1!1s0x0:0x53c9e9de0399e8ce!3m1!1s2@1:CAIQACodChtycF9oOmczMUptQUxnUXNtNnh2SHZzYjA0YkE%7C%7C?hl=fr",
+     "date": "il y a 3 semaines",
+     "date_iso8601": "2026-11-03T20:37:44+00:00"
+    }
+   ]
+  }
+ }
+}

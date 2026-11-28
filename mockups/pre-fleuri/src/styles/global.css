@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/inter/index.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-wine: #5e1224;
+  --color-wine-deep: #2b0a12;
+  --color-cream: #f7f0e4;
+  --color-parchment: #ede2cf;
+  --color-gold: #c79a4b;
+  --color-sage: #55633a;
+  --color-gold-dark: #7d5d1f;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --background: #f7f0e4;
+  --foreground: #2b0a12;
+  --card: #fffaf0;
+  --card-foreground: #2b0a12;
+  --popover: #fffaf0;
+  --popover-foreground: #2b0a12;
+  --primary: #5e1224;
+  --primary-foreground: #f7f0e4;
+  --secondary: #ede2cf;
+  --secondary-foreground: #2b0a12;
+  --muted: #ede2cf;
+  --muted-foreground: #5c4a46;
+  --accent: #ede2cf;
+  --accent-foreground: #2b0a12;
+  --destructive: #b3261e;
+  --border: #d9c9ad;
+  --input: #d9c9ad;
+  --ring: #5e1224;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@utility ornament {
+  background-image:
+    linear-gradient(45deg, transparent 46%, var(--color-gold) 47% 53%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, var(--color-gold) 47% 53%, transparent 54%);
+  background-size: 18px 18px;
+  height: 18px;
+  opacity: 0.55;
+}
+
+@utility grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+html[data-motion][data-js-ready] .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[data-motion][data-js-ready] .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+html[data-motion][data-js-ready] [data-bar] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[data-motion][data-js-ready] [data-bar].is-in {
+  transform: scaleX(1);
+}
+html[data-motion]:not([data-js-ready]) [data-hero-line] {
+  opacity: 0;
+}
+html[data-motion]:not([data-js-ready]) [data-hero-fade] {
+  opacity: 0;
+}
+
+.voyage-frame {
+  aspect-ratio: 4 / 3;
+}
+/* Scrollytelling : pile superposée seulement si le mouvement est autorisé et JS actif */
+.voyage-step {
+  display: grid;
+  gap: 1.5rem;
+}
+html[data-motion] .voyage-stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+html[data-motion] .voyage-step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-motion] .voyage-frame {
+  aspect-ratio: auto;
+  height: 32svh;
+}
+@media (max-height: 700px) {
+  html[data-motion] .voyage-frame {
+    height: 28svh;
+  }
+}
+@media (min-width: 768px) {
+  html[data-motion] .voyage-frame {
+    height: 62svh;
+  }
+}
+html[data-motion] .voyage-step {
+  padding-top: 4.5rem;
+}
+html[data-motion] .voyage-step:first-child {
+  opacity: 1;
+  pointer-events: auto;
+}
+html[data-motion] .voyage-inner {
+  padding-bottom: 1rem;
+}
+@media (min-width: 768px) {
+  html[data-motion] .voyage-inner {
+    padding-bottom: 0;
+  }
+}
+.voyage-progress {
+  display: none;
+}
+@media (min-width: 768px) {
+  html[data-motion] .voyage-progress {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
