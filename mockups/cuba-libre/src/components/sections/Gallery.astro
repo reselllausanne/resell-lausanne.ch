@@ -1,0 +1,80 @@
+---
+import { getImage } from 'astro:assets'
+import { X, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import Photo from '@/components/Photo.astro'
+import { galleryPhotos } from '@/lib/photos'
+
+const order = [
+  'facade-neon', 'plat-haricots-noirs', 'fresque-voiture', 'cocktails-corona', 'empanadas-entrees', 'set-table-neon',
+  'boeuf-effiloche', 'salle-tableaux', 'assiette-copieuse', 'fresque-salle', 'poisson-frit', 'salle-feu'
+]
+const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length + galleryPhotos.findIndex(p => p.id === id))
+const sorted = [...galleryPhotos].sort((a, b) => rank(a.id) - rank(b.id))
+const INITIAL = 12
+
+const items = await Promise.all(
+  sorted.map(async (p, i) => {
+    const full = await getImage({ src: p.src, width: Math.min(p.src.width, 1800), format: 'webp', quality: 80 })
+    return { p, i, full: full.src, w: full.attributes.width, h: full.attributes.height }
+  })
+)
+const cats = [
+  { id: 'all', label: 'Tout' },
+  { id: 'salle', label: 'La salle' },
+  { id: 'plats', label: 'Les plats' },
+  { id: 'bar', label: 'Le bar' }
+]
+---
+
+<section id='galerie' class='bg-ink-2 py-24 sm:py-32'>
+  <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+    <div class='flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between'>
+      <div>
+        <p class='eyebrow reveal'>Galerie</p>
+        <h2 class='display reveal mt-4 text-4xl sm:text-6xl' style='--d:1'>En images.</h2>
+      </div>
+      <div class='chips flex gap-2 overflow-x-auto' role='group' aria-label='Filtrer les photos'>
+        {cats.map(c => (
+          <button type='button' data-gfilter={c.id} aria-pressed={c.id === 'all' ? 'true' : 'false'} class='shrink-0 rounded-full border border-cream/30 px-4 py-2.5 text-sm font-semibold transition-colors aria-pressed:border-cream aria-pressed:bg-cream aria-pressed:text-ink'>{c.label}</button>
+        ))}
+      </div>
+    </div>
+
+    <ul id='gallery' class='mt-10 columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4' style='column-fill:balance'>
+      {
+        items.map(({ p, i, full, w, h }) => (
+          <li class={`gallery-item mb-3 break-inside-avoid sm:mb-4 ${i >= INITIAL ? 'hidden' : ''}`} data-category={p.category} data-extra={i >= INITIAL ? 'true' : undefined}>
+            <button type='button' data-full={full} data-w={w} data-h={h} data-alt={p.alt} aria-label={`Agrandir : ${p.alt}`}>
+              <Photo photo={p} sizes='(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw' class='h-auto w-full' maxWidth={1000} />
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class='mt-10 flex flex-col items-center gap-4'>
+      <button id='gallery-more' type='button' class='inline-flex h-12 items-center gap-2 rounded-full border border-cream/40 px-6 font-semibold hover:bg-cream hover:text-ink'>
+        <Plus aria-hidden='true' className='size-4' /> Voir toutes les photos (<span id='gallery-total'>{items.length}</span>)
+      </button>
+      <p class='max-w-2xl text-center text-xs text-cream/60'>
+        Photos publiques de la fiche Google Maps et de la fiche TheFork, utilisées pour cette démonstration non officielle ; droits non validés (voir le pied de page).
+      </p>
+    </div>
+  </div>
+</section>
+
+<dialog id='lightbox' aria-label='Visionneuse de photos'>
+  <div class='relative flex min-h-0 items-center justify-center p-3 sm:p-8'>
+    <img id='lb-img' alt='' class='max-h-full max-w-full object-contain transition-[filter] duration-300' />
+    <button id='lb-close' type='button' class='absolute top-3 right-3 inline-flex size-12 items-center justify-center rounded-full bg-ink/80 hover:bg-cream hover:text-ink sm:top-6 sm:right-6' aria-label='Fermer la visionneuse'>
+      <X aria-hidden='true' />
+    </button>
+    <button id='lb-prev' type='button' class='absolute top-1/2 left-2 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-ink/80 hover:bg-cream hover:text-ink sm:left-6' aria-label='Photo précédente'>
+      <ChevronLeft aria-hidden='true' />
+    </button>
+    <button id='lb-next' type='button' class='absolute top-1/2 right-2 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-ink/80 hover:bg-cream hover:text-ink sm:right-6' aria-label='Photo suivante'>
+      <ChevronRight aria-hidden='true' />
+    </button>
+  </div>
+  <p id='lb-caption' class='px-6 pb-5 text-center text-sm text-cream/85' aria-live='polite'></p>
+</dialog>

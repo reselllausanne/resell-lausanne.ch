@@ -1,0 +1,17 @@
+---
+import { site } from '@/data/site'
+---
+
+<footer class='border-t border-cream/10 bg-ink py-14'>
+  <div class='mx-auto max-w-7xl space-y-6 px-4 text-sm leading-relaxed text-cream/75 sm:px-6 lg:px-8'>
+    <p class='text-2xl font-extrabold tracking-tight text-cream'>CUBA <span class='text-neon'>LIBRE</span></p>
+    <p>{site.address.full} · <a class='underline underline-offset-4' href={site.phoneHref}>{site.phone}</a></p>
+    <div class='max-w-3xl rounded-2xl border border-amber/40 bg-amber/10 p-5 text-cream'>
+      <p class='font-semibold text-amber'>Mockup de démonstration non officiel</p>
+      <p class='mt-2'>
+        Cette page a été réalisée par Resell Lausanne à titre de démonstration, sans lien avec CUBA LIBRE et sans contact avec le restaurant. Les informations (carte, prix, horaires, adresse) proviennent de sources publiques, relevées le 28 novembre 2026 : TheFork, Google Maps, Instagram. Les photos sont des contributions publiques (Google Maps, TheFork), utilisées sans validation des droits.
+      </p>
+    </div>
+    <p class='text-xs text-cream/55'>Texte d’origine de la carte conservé. Dernière mise à jour de la carte par le restaurant sur TheFork : 27 janvier 2026.</p>
+  </div>
+</footer>

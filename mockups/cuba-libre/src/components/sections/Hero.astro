@@ -1,0 +1,66 @@
+---
+import { getImage } from 'astro:assets'
+import { ArrowDown, Phone, Navigation } from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { photo } from '@/lib/photos'
+import { site } from '@/data/site'
+import OpenStatus from '@/components/OpenStatus.astro'
+
+const wide = photo('salle-neons')
+const tall = photo('fresque-voiture')
+
+const mk = async (p: typeof wide, widths: number[], sizes: string) => {
+  const cap = p.src.width
+  const w = [...new Set(widths.filter(x => x <= cap).concat(cap <= Math.max(...widths) ? [cap] : []))]
+  const img = await getImage({ src: p.src, widths: w, sizes, format: 'webp', quality: 74 })
+  return { img, srcset: img.srcSet.attribute }
+}
+const desktop = await mk(wide, [1280, 1600, 2000, 2400], '100vw')
+const mobile = await mk(tall, [480, 640, 800, 1000, 1280], '100vw')
+---
+
+<section id='top' class='relative isolate flex min-h-svh items-end overflow-hidden bg-ink'>
+  <div class='absolute inset-0 -z-10' data-parallax data-speed='0.18'>
+    <picture>
+      <source media='(min-width: 768px)' srcset={desktop.srcset} sizes='100vw' />
+      <img
+        src={mobile.img.src}
+        srcset={mobile.srcset}
+        sizes='100vw'
+        alt=''
+        width={mobile.img.attributes.width}
+        height={mobile.img.attributes.height}
+        loading='eager'
+        fetchpriority='high'
+        decoding='async'
+        class='hero-zoom h-[115%] w-full object-cover object-center md:object-[50%_55%]'
+      />
+    </picture>
+    <div class='absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/25'></div>
+    <div class='absolute inset-0 bg-gradient-to-r from-ink/70 via-transparent to-transparent'></div>
+  </div>
+
+  <div class='mx-auto w-full max-w-7xl px-4 pt-32 pb-14 sm:px-6 sm:pb-20 lg:px-8'>
+    <p class='eyebrow mb-5'>{site.tagline} · Lausanne</p>
+    <h1 class='display neon-text text-[clamp(3.4rem,13vw,10rem)]'>CUBA<br class='sm:hidden' /> LIBRE</h1>
+    <p class='mt-6 max-w-xl text-lg leading-relaxed text-cream/90 sm:text-xl'>
+      Cuisine latino-américaine, cocktails et rhums, Place du Tunnel&nbsp;5.
+    </p>
+    <div class='mt-8 flex flex-wrap items-center gap-3'>
+      <a href='#carte' class={cn(buttonVariants({ size: 'lg' }), 'h-12 bg-neon px-6 text-base text-ink hover:bg-neon/85')}>Voir la carte</a>
+      <a href={site.phoneHref} class={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-12 border-cream/60 bg-ink/40 px-6 text-base text-cream backdrop-blur hover:bg-cream hover:text-ink')} data-cta='call'>
+        <Phone aria-hidden='true' /> Appeler
+      </a>
+      <a href={site.links.mapsDirections} target='_blank' rel='noopener noreferrer' class={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-12 border-cream/60 bg-ink/40 px-6 text-base text-cream backdrop-blur hover:bg-cream hover:text-ink')} data-cta='directions'>
+        <Navigation aria-hidden='true' /> Itinéraire
+      </a>
+    </div>
+    <div class='mt-8 flex flex-wrap items-center gap-4'>
+      <OpenStatus />
+      <a href='#concept' class='inline-flex items-center gap-2 text-sm text-cream/80 hover:text-cream' aria-label='Défiler vers le contenu'>
+        <ArrowDown aria-hidden='true' className='size-4' /> Découvrir
+      </a>
+    </div>
+  </div>
+</section>

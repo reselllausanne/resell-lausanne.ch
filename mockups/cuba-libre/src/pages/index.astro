@@ -1,0 +1,38 @@
+---
+import { getImage } from 'astro:assets'
+import Layout from '@/layouts/Layout.astro'
+import { photo } from '@/lib/photos'
+import { site } from '@/data/site'
+import Header from '@/components/sections/Header.astro'
+import Hero from '@/components/sections/Hero.astro'
+import Concept from '@/components/sections/Concept.astro'
+import MenuSection from '@/components/sections/MenuSection.astro'
+import Gallery from '@/components/sections/Gallery.astro'
+import Visit from '@/components/sections/Visit.astro'
+import Footer from '@/components/sections/Footer.astro'
+
+const og = photo('salle-neons')
+const ogImg = await getImage({ src: og.src, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 })
+const ogUrl = new URL(ogImg.src, Astro.site).toString()
+---
+
+<Layout
+  title='CUBA LIBRE · Restaurant & bar latino, Place du Tunnel 5, Lausanne'
+  description='Cuisine latino-américaine, cocktails et rhums à Lausanne, Place du Tunnel 5. Toute la carte avec les prix, horaires, accès et réservation. Mockup de démonstration non officiel.'
+  ogImage={ogUrl}
+  ogImageAlt={og.alt}
+>
+  <a href='#carte' class='skip-link'>Aller à la carte</a>
+  <Header />
+  <main>
+    <Hero />
+    <Concept />
+    <MenuSection />
+    <Gallery />
+    <Visit />
+  </main>
+  <Footer />
+  <script>
+    import '@/scripts/main'
+  </script>
+</Layout>

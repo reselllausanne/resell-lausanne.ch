@@ -1,0 +1,61 @@
+---
+import { Martini, UtensilsCrossed, Wine, Star } from 'lucide-react'
+import Photo from '@/components/Photo.astro'
+import { photo } from '@/lib/photos'
+import { site } from '@/data/site'
+
+const mural = photo('fresque-salle')
+const bar = photo('cocktails-corona')
+const facts = [
+  { icon: UtensilsCrossed, value: String(site.counts.principaux), label: 'plats principaux à la carte', note: 'et 2 de plus le week-end, sur disponibilité' },
+  { icon: Martini, value: String(site.counts.cocktails), label: 'cocktails', note: 'du mojito au frozen daiquiri' },
+  { icon: Wine, value: String(site.counts.rhums), label: 'rhums au verre', note: 'servis en 4 cl' }
+]
+---
+
+<section id='concept' class='relative bg-ink py-24 sm:py-32'>
+  <div class='mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8'>
+    <div class='lg:col-span-6 lg:pr-6'>
+      <p class='eyebrow reveal'>Le lieu</p>
+      <h2 class='display reveal mt-4 text-4xl sm:text-6xl' style='--d:1'>Une table latino, <span class='text-neon'>place du Tunnel.</span></h2>
+      <div class='reveal mt-8 space-y-5 text-lg leading-relaxed text-cream/85' style='--d:2'>
+        <p>
+          CUBA LIBRE est un restaurant et bar de concept latino, installé Place du Tunnel&nbsp;5 à Lausanne. La carte parle espagnol&nbsp;: empanadas, maduros, arroz congrí et frijoles, plats de riz et de viande, grillades, poisson frit.
+        </p>
+        <p>
+          La salle assume la couleur&nbsp;: néons, plantes suspendues, tableaux, et une fresque de décapotable rouge sous les palmiers.
+        </p>
+        <p>
+          Au bar, {site.counts.cocktails} cocktails, {site.counts.rhums} rhums servis au verre, neuf bières, des jus naturels de mangue, maracuya ou guanábana. Notes publiques&nbsp;: {site.ratings.thefork.value}/{site.ratings.thefork.outOf} sur TheFork ({site.ratings.thefork.count} avis), {site.ratings.google.value}/{site.ratings.google.outOf} sur Google ({site.ratings.google.count} avis).
+        </p>
+      </div>
+      <p class='reveal mt-4 text-xs text-cream/60' style='--d:3'>Notes publiques relevées le {site.ratings.thefork.readOn}. Source&nbsp;: TheFork et Google Maps.</p>
+    </div>
+
+    <div class='relative lg:col-span-6'>
+      <div class='reveal relative overflow-hidden rounded-3xl' style='--d:1'>
+        <div data-parallax data-speed='0.06' class='-my-6'>
+          <Photo photo={mural} sizes='(min-width: 1024px) 560px, 92vw' class='aspect-[4/5] w-full object-cover' maxWidth={1600} />
+        </div>
+      </div>
+      <div class='reveal absolute -bottom-8 -left-2 hidden w-40 overflow-hidden rounded-2xl border-4 border-ink shadow-2xl sm:block lg:-left-10 lg:w-52' style='--d:3'>
+        <Photo photo={bar} sizes='208px' class='aspect-[3/4] w-full object-cover' maxWidth={640} />
+      </div>
+    </div>
+  </div>
+
+  <div class='mx-auto mt-24 max-w-7xl px-4 sm:px-6 lg:px-8'>
+    <ul class='grid gap-px overflow-hidden rounded-3xl border border-cream/15 bg-cream/15 sm:grid-cols-3'>
+      {
+        facts.map((f, i) => (
+          <li class='reveal bg-ink-2 p-8' style={`--d:${i}`}>
+            <f.icon aria-hidden='true' className='mb-5 size-7 text-amber' />
+            <p class='display text-6xl text-cream' data-count={f.value}>{f.value}</p>
+            <p class='mt-3 text-lg font-semibold'>{f.label}</p>
+            <p class='mt-1 text-sm text-cream/70'>{f.note}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
