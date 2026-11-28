@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/fraunces/index.css';
+@import '@fontsource-variable/inter/index.css';
+
+@theme inline {
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-bordeaux: var(--bordeaux);
+  --color-creme: var(--creme);
+  --color-brun: var(--brun);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+/* Palette : bordeaux des nappes de la salle, crème des murs, brun des boiseries */
+:root {
+  --bordeaux: #7a1e2c;
+  --creme: #f7f0e3;
+  --brun: #1f1713;
+
+  --radius: 0.5rem;
+  --background: var(--creme);
+  --foreground: var(--brun);
+  --card: #fffaf0;
+  --card-foreground: var(--brun);
+  --primary: var(--bordeaux);
+  --primary-foreground: var(--creme);
+  --secondary: var(--brun);
+  --secondary-foreground: var(--creme);
+  --muted: #efe4d0;
+  --muted-foreground: #5b4b41;
+  --accent: #efe4d0;
+  --accent-foreground: var(--brun);
+  --destructive: #a12222;
+  --border: #dccdb4;
+  --input: #dccdb4;
+  --ring: var(--bordeaux);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    font-optical-sizing: auto;
+  }
+  :focus-visible {
+    outline: 2px solid var(--bordeaux);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--creme);
+  }
+}
+
+@layer components {
+  .section-title {
+    @apply font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.22em] uppercase;
+  }
+}
+
+/* Micro-animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.js-off .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+.kenburns {
+  animation: kenburns 24s ease-out forwards;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 160% 0;
+  }
+  100% {
+    background-position: -60% 0;
+  }
+}
+.shimmer-btn {
+  background-image: linear-gradient(110deg, transparent 35%, rgb(247 240 227 / 0.28) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: shimmer 4.5s ease-in-out infinite;
+}
+
+.leader {
+  flex: 1;
+  border-bottom: 1.5px dotted currentColor;
+  opacity: 0.3;
+  transform: translateY(-0.35em);
+  min-width: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .kenburns,
+  .marquee-track,
+  .shimmer-btn {
+    animation: none;
+  }
+}
+
+dialog#lightbox::backdrop {
+  background: rgb(15 10 8 / 0.92);
+}

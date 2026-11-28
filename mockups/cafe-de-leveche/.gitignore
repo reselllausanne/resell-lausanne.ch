@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# Photos du restaurant (droits non validés) : récupérées via `npm run photos`
+src/assets/photos/
