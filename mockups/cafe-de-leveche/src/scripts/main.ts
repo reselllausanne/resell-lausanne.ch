@@ -34,7 +34,53 @@ const io = new IntersectionObserver(
   },
   { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
 )
-$$('.reveal').forEach(el => io.observe(el))
+$$('.reveal, .reveal-mask, .title-reveal').forEach(el => io.observe(el))
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/* Compteurs : la valeur finale est déjà dans le HTML (aucun décalage), on l'anime à l'apparition */
+if (!reduced) {
+  const cio = new IntersectionObserver(
+    entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        cio.unobserve(e.target)
+        const el = e.target as HTMLElement
+        const final = el.dataset.count!
+        const target = parseInt(final, 10)
+        const suffix = final.replace(/^\d+/, '')
+        if (Number.isNaN(target) || suffix.includes('/')) continue
+        const t0 = performance.now()
+        const tick = (t: number) => {
+          const k = Math.min(1, (t - t0) / 1100)
+          el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))) + suffix
+          if (k < 1) requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+      }
+    },
+    { threshold: 0.6 }
+  )
+  $$('[data-count]').forEach(el => cio.observe(el))
+}
+
+/* Résilience : une image qui échoue est rechargée une fois, sinon retirée proprement */
+document.addEventListener(
+  'error',
+  e => {
+    const el = e.target
+    if (!(el instanceof HTMLImageElement) || el.id === 'lb-img') return
+    if (!el.dataset.retried) {
+      el.dataset.retried = '1'
+      const src = el.currentSrc || el.src
+      el.removeAttribute('srcset')
+      el.src = src + (src.includes('?') ? '&' : '?') + 'r=1'
+    } else {
+      el.closest('.gallery-item')?.classList.add('hidden')
+    }
+  },
+  true
+)
 
 /* Statut ouvert / fermé (heure de Lausanne) et jour courant */
 const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date())
@@ -63,6 +109,7 @@ const cats = $$('.menu-cat')
 const search = $<HTMLInputElement>('#menu-search')!
 const empty = $('#menu-empty')!
 let filter = 'all'
+let initialised = false
 const foodIds = new Set(cats.map(c => c.dataset.cat).filter(id => id !== 'vins' && id !== 'midi'))
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -85,15 +132,26 @@ function applyMenu() {
   }
   empty.classList.toggle('hidden', visibleCats > 0)
 }
+function replay(nodes: Element[], cls: string) {
+  if (reduced) return
+  nodes.forEach((n, k) => {
+    ;(n as HTMLElement).style.setProperty('--k', String(k))
+    n.classList.remove(cls)
+  })
+  void document.body.offsetWidth
+  nodes.forEach(n => n.classList.add(cls))
+}
 function setFilter(f: string) {
   filter = f
   chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === f)))
   applyMenu()
+  if (initialised) replay(cats.filter(c => !c.classList.contains('hidden')), 'is-entering')
 }
 chips.forEach(c => c.addEventListener('click', () => setFilter(c.dataset.filter!)))
 search.addEventListener('input', applyMenu)
 $$<HTMLAnchorElement>('[data-open-cat]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.openCat!)))
 setFilter('all')
+initialised = true
 
 /* Galerie : filtre + visionneuse (dialog natif) */
 const gfilters = $$<HTMLButtonElement>('[data-gfilter]')
@@ -103,6 +161,7 @@ gfilters.forEach(b =>
     const f = b.dataset.gfilter!
     gfilters.forEach(x => x.setAttribute('aria-pressed', String(x === b)))
     gitems.forEach(i => i.classList.toggle('hidden', f !== 'all' && i.dataset.category !== f))
+    replay(gitems.filter(i => !i.classList.contains('hidden')), 'is-entering')
   })
 )
 
@@ -115,9 +174,26 @@ function show(i: number) {
   const list = visibleButtons()
   current = (i + list.length) % list.length
   const b = list[current]
-  img.src = b.dataset.full!
+  const thumb = b.querySelector('img')
+  img.width = Number(b.dataset.w) || 1600
+  img.height = Number(b.dataset.h) || 1200
   img.alt = b.dataset.alt!
   cap.textContent = `${b.dataset.alt} (${current + 1}/${list.length})`
+  // Flou progressif : la vignette (déjà en cache) s'affiche tout de suite, puis la version complète la remplace
+  const full = b.dataset.full!
+  img.style.filter = 'blur(8px)'
+  if (thumb?.currentSrc) img.src = thumb.currentSrc
+  const hi = new Image()
+  hi.onload = () => {
+    if (b !== visibleButtons()[current]) return
+    img.src = full
+    img.style.filter = 'none'
+  }
+  hi.onerror = () => {
+    img.style.filter = 'none'
+    cap.textContent = `${b.dataset.alt} (image indisponible)`
+  }
+  hi.src = full
 }
 $$<HTMLButtonElement>('.gallery-item button').forEach(b =>
   b.addEventListener('click', () => {

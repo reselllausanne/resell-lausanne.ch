@@ -1,31 +1,35 @@
 ---
-import { Image } from 'astro:assets'
 import { photo } from '@/lib/photos'
 import { menu } from '@/data/menu'
 import { badgeVariants } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
+import Photo from '@/components/Photo.astro'
+import Title from '@/components/Title.astro'
 
-const cave = photo('fromages-cave')
+const img = photo('fromages-olives')
 const fond = menu.find(c => c.id === 'fondues')!.groups[0].items
 const featured = [fond[0], fond[1], fond[2]]
 ---
 
 <section id='fondues' class='on-dark bg-brun text-creme'>
   <div class='mx-auto grid max-w-7xl items-stretch lg:grid-cols-2'>
-    <div class='relative min-h-[22rem] lg:min-h-[34rem]'>
-      <Image src={cave.src} alt={cave.alt} widths={[480, 800, 1200]} sizes='(min-width:1024px) 50vw, 100vw' class='absolute inset-0 h-full w-full object-cover' />
-      <div class='absolute inset-0 bg-gradient-to-t from-brun/60 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-brun/50'></div>
+    <div class='flex items-center px-4 pt-16 sm:px-10 lg:py-20 lg:pr-0 lg:pl-16'>
+      <figure class='reveal-mask relative aspect-[4/3] w-full overflow-hidden rounded-2xl'>
+        <div class='px-y absolute inset-x-0 -top-[7%] h-[114%]' style='--px:5%'>
+          <Photo photo={img} sizes='(min-width: 1024px) 760px, 640px' class='h-full w-full object-cover' />
+        </div>
+      </figure>
     </div>
-    <div class='reveal flex flex-col justify-center px-4 py-20 sm:px-10 lg:px-16'>
-      <p class='eyebrow text-creme/80'>La spécialité de la maison</p>
-      <h2 class='section-title mt-4'>L’incontournable : la fondue</h2>
-      <p class='text-creme/85 mt-6 max-w-xl text-lg leading-relaxed'>
-        Fromages d’alpage suisse, 14 recettes à la carte : moitié-moitié, chevrière, aux bolets, à la tomate, au poivre vert… Toutes servies au minimum pour 2 personnes.
+    <div class='flex flex-col justify-center px-4 py-20 sm:px-10 lg:px-16'>
+      <p class='eyebrow text-creme/80 reveal'>La signature de la maison</p>
+      <Title text='L’art de la fondue' class='section-title mt-4' />
+      <p class='text-creme/85 reveal mt-6 max-w-xl text-lg leading-relaxed' style='--i:2'>
+        Quatorze recettes préparées avec des fromages d’alpage suisse, de la classique moitié-moitié à la fondue Flora, relevée de morilles et de chanterelles. Chaque caquelon est servi pour deux personnes au minimum.
       </p>
-      <ul class='mt-8 max-w-xl divide-y divide-creme/15 border-y border-creme/15'>
+      <ul class='border-creme/15 divide-creme/15 mt-8 max-w-xl divide-y border-y'>
         {
-          featured.map(f => (
-            <li class='flex items-baseline gap-3 py-4'>
+          featured.map((f, i) => (
+            <li class='reveal flex items-baseline gap-3 py-4' style={`--i:${i + 3}`}>
               <div>
                 <p class='font-display text-xl font-semibold'>{f.name}</p>
                 {f.desc && <p class='text-creme/70 text-sm'>{f.desc}</p>}
@@ -38,9 +42,9 @@ const featured = [fond[0], fond[1], fond[2]]
           ))
         }
       </ul>
-      <div class='mt-8'>
+      <div class='reveal mt-8' style='--i:6'>
         <a href='#carte' data-open-cat='fondues' class={cn(badgeVariants({ variant: 'default' }), 'bg-creme text-bordeaux h-11 px-6 text-sm hover:bg-creme/90')}>
-          Voir les 14 fondues
+          Découvrir les 14 fondues
         </a>
       </div>
     </div>

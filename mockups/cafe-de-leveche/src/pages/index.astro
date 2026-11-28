@@ -9,12 +9,19 @@ import MenuSection from '@/components/sections/MenuSection.astro'
 import Gallery from '@/components/sections/Gallery.astro'
 import Visit from '@/components/sections/Visit.astro'
 import Footer from '@/components/sections/Footer.astro'
+import { getImage } from 'astro:assets'
+import { photo } from '@/lib/photos'
+
+const og = await getImage({ src: photo('terrasse-soir').src, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 80 })
+const ogImage = new URL(og.src, Astro.site).toString()
 ---
 
 <Layout
-  title="Café de l'Évêché, Lausanne | Fondues, terroir vaudois et cuisine de brasserie"
+  ogImage={ogImage}
+  title="Café de l'Évêché, Lausanne | Fondues, terroir vaudois et vins vaudois"
   description="Le Café de l'Évêché, sous la cathédrale de Lausanne : carte complète avec prix, fondues au fromage suisse, vins vaudois, horaires et accès. Maquette de démonstration."
 >
+  <div class='scroll-progress bg-bordeaux pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px]' aria-hidden='true'></div>
   <Header />
   <main>
     <Hero />

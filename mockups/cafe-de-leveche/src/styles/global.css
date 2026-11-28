@@ -95,33 +95,82 @@
   }
 }
 
-/* Micro-animations */
+/* Mouvement : transform/opacité uniquement (aucun décalage de mise en page) */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(26px);
   transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 90ms),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 90ms);
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
-.js-off .reveal {
+.js-off .reveal,
+.js-off .reveal-mask > *,
+.js-off .word > span {
   opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+
+/* Photos : révélation par masque */
+/* Le masque est posé sur l'enfant : un élément entièrement rogné ne déclencherait jamais l'IntersectionObserver */
+.reveal-mask > * {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.2s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--i, 0) * 120ms);
+}
+.reveal-mask.is-visible > * {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Titres : montée mot à mot */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.word > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--w, 0) * 70ms);
+}
+.is-visible .word > span {
   transform: none;
 }
 
-@keyframes kenburns {
+@keyframes intro-up {
   from {
-    transform: scale(1);
+    opacity: 0;
+    transform: translateY(24px);
   }
   to {
-    transform: scale(1.07);
+    opacity: 1;
+    transform: none;
   }
 }
-.kenburns {
-  animation: kenburns 24s ease-out forwards;
+.intro {
+  animation: intro-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 120ms + 150ms);
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-cat.is-entering .menu-item,
+.gallery-item.is-entering {
+  animation: item-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(min(var(--k, 0), 14) * 35ms);
 }
 
 @keyframes marquee {
@@ -132,7 +181,7 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 38s linear infinite;
+  animation: marquee 42s linear infinite;
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;
@@ -152,6 +201,58 @@
   animation: shimmer 4.5s ease-in-out infinite;
 }
 
+/* Parallaxe et progression : animations pilotées par le scroll (Chrome/Edge), statique ailleurs */
+@keyframes px-y {
+  from {
+    transform: translate3d(0, calc(var(--px, 6%) * -1), 0);
+  }
+  to {
+    transform: translate3d(0, var(--px, 6%), 0);
+  }
+}
+@keyframes hero-scroll {
+  to {
+    transform: translate3d(0, 14%, 0) scale(1.04);
+    opacity: 0.35;
+  }
+}
+@keyframes hero-copy {
+  to {
+    transform: translate3d(0, -40px, 0);
+    opacity: 0;
+  }
+}
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@supports (animation-timeline: view()) {
+  .px-y {
+    animation: px-y linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+  .hero-media {
+    animation: hero-scroll linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100svh;
+  }
+  .hero-copy {
+    animation: hero-copy linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 70svh;
+  }
+  .scroll-progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+.scroll-progress {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
 .leader {
   flex: 1;
   border-bottom: 1.5px dotted currentColor;
@@ -164,18 +265,38 @@
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .reveal,
+  .reveal-mask > *,
+  .word > span {
     opacity: 1;
     transform: none;
+    clip-path: none;
     transition: none;
   }
-  .kenburns,
+  .intro,
+  .menu-cat.is-entering .menu-item,
+  .gallery-item.is-entering,
   .marquee-track,
-  .shimmer-btn {
-    animation: none;
+  .shimmer-btn,
+  .px-y,
+  .hero-media,
+  .hero-copy,
+  .scroll-progress {
+    animation: none !important;
+  }
+  .scroll-progress {
+    display: none;
   }
 }
 
 dialog#lightbox::backdrop {
-  background: rgb(15 10 8 / 0.92);
+  background: rgb(15 10 8 / 0.94);
+}
+dialog#lightbox[open] #lb-img {
+  animation: item-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog#lightbox[open] #lb-img {
+    animation: none;
+  }
 }

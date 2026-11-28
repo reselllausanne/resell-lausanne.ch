@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets'
+import type { Photo } from '@/lib/photos'
+
+interface Props {
+  photo: Photo
+  /** Largeur CSS réellement nécessaire côté source (en tenant compte du recadrage « cover »). */
+  sizes: string
+  class?: string
+  loading?: 'eager' | 'lazy'
+  fetchpriority?: 'high' | 'low' | 'auto'
+  quality?: number
+  decorative?: boolean
+  maxWidth?: number
+}
+const { photo, sizes, class: cls, loading = 'lazy', fetchpriority, quality = 78, decorative = false, maxWidth } = Astro.props
+const natural = photo.src.width
+const cap = Math.min(natural, maxWidth ?? natural)
+// Jamais de variante plus large que le fichier source : pas d'agrandissement artificiel.
+const widths = [...new Set([320, 480, 640, 800, 1000, 1280, 1500, cap].filter(w => w <= cap))].sort((a, b) => a - b)
+---
+
+<Image
+  src={photo.src}
+  alt={decorative ? '' : photo.alt}
+  widths={widths}
+  sizes={sizes}
+  quality={quality}
+  loading={loading}
+  fetchpriority={fetchpriority}
+  decoding='async'
+  class={cls}
+/>

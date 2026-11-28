@@ -1,9 +1,9 @@
 ---
-const items = ['Fondues au fromage suisse', 'Terroir vaudois', 'Vins vaudois AOC', 'Terrasse & jardin', 'Ouvert 7 jours sur 7', 'Cuisine fait maison', 'Salles pour vos fêtes']
+const items = ['Fondues aux fromages d’alpage suisse', 'Terroir vaudois', 'Vins vaudois', 'Terrasse et jardin', 'Ouvert sept jours sur sept', 'Cuisine fait maison', 'Salles pour vos réceptions']
 const doubled = [...items, ...items]
 ---
 
-<div class='marquee on-dark overflow-hidden bg-bordeaux py-4 text-creme' aria-label='Points forts du Café de l’Évêché'>
+<div class='marquee on-dark overflow-hidden bg-bordeaux py-4 text-creme' role='region' aria-label='Points forts du Café de l’Évêché'>
   <div class='marquee-track' aria-hidden='true'>
     {
       doubled.map(i => (

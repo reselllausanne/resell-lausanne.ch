@@ -9,6 +9,5 @@ export default defineConfig({
   output: 'static',
   compressHTML: true,
   build: { inlineStylesheets: 'auto' },
-  image: { layout: 'constrained' },
   vite: { plugins: [tailwindcss()] }
 })

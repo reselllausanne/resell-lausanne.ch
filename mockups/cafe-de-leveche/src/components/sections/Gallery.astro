@@ -1,5 +1,7 @@
 ---
-import { Image, getImage } from 'astro:assets'
+import { getImage } from 'astro:assets'
+import Photo from '@/components/Photo.astro'
+import Title from '@/components/Title.astro'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { photos } from '@/lib/photos'
 
@@ -10,17 +12,22 @@ for (let i = 0; i < Math.max(plats.length, lieux.length); i++) {
   if (plats[i]) ordered.push(plats[i])
   if (lieux[i]) ordered.push(lieux[i])
 }
+// Visionneuse : jamais plus large que le fichier source (pas d'agrandissement artificiel)
 const items = await Promise.all(
-  ordered.map(async p => ({ ...p, full: (await getImage({ src: p.src, width: 1600, format: 'webp', quality: 80 })).src }))
+  ordered.map(async p => {
+    const w = Math.min(1600, p.src.width)
+    const full = await getImage({ src: p.src, width: w, format: 'webp', quality: 82 })
+    return { ...p, full: full.src, fullW: full.attributes.width as number, fullH: full.attributes.height as number }
+  })
 )
 ---
 
 <section id='galerie' class='bg-muted'>
   <div class='mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8'>
-    <div class='reveal flex flex-col justify-between gap-6 md:flex-row md:items-end'>
+    <div class='flex flex-col justify-between gap-6 md:flex-row md:items-end'>
       <div class='max-w-2xl'>
-        <p class='eyebrow text-bordeaux'>Galerie</p>
-        <h2 class='section-title mt-4'>Les assiettes et la maison</h2>
+        <p class='eyebrow text-bordeaux reveal'>Galerie</p>
+        <Title text='Dans l’assiette, dans la salle' class='section-title mt-4' />
       </div>
       <div class='flex gap-2' role='group' aria-label='Filtrer la galerie'>
         {
@@ -44,22 +51,23 @@ const items = await Promise.all(
 
     <ul id='gallery-grid' class='mt-12 columns-2 gap-3 sm:gap-4 lg:columns-3 xl:columns-4'>
       {
-        items.map(p => (
-          <li class='gallery-item mb-3 break-inside-avoid sm:mb-4' data-category={p.category}>
+        items.map((p, i) => (
+          <li class='gallery-item reveal mb-3 break-inside-avoid sm:mb-4' data-category={p.category} style={`--i:${i % 4}`}>
             <button
               type='button'
               class='group relative block w-full overflow-hidden rounded-xl'
               data-full={p.full}
+              data-w={p.fullW}
+              data-h={p.fullH}
               data-alt={p.alt}
               aria-label={`Agrandir : ${p.alt}`}
             >
-              <Image
-                src={p.src}
-                alt=''
-                widths={[320, 480, 640]}
-                sizes='(min-width:1280px) 25vw, (min-width:1024px) 33vw, 50vw'
-                loading='lazy'
-                decoding='async'
+              <Photo
+                photo={p}
+                decorative
+                sizes='(min-width: 1280px) 330px, (min-width: 1024px) 420px, 50vw'
+                maxWidth={1000}
+                quality={74}
                 class='h-auto w-full transition-transform duration-700 group-hover:scale-105'
               />
               <span class='bg-brun/0 group-hover:bg-brun/25 absolute inset-0 transition-colors'></span>
@@ -81,7 +89,7 @@ const items = await Promise.all(
       <button type='button' id='lb-next' class='absolute top-1/2 right-2 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-creme/10 hover:bg-creme/25 sm:right-6' aria-label='Photo suivante'>
         <ChevronRight aria-hidden='true' />
       </button>
-      <img id='lb-img' src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==' alt='' class='max-h-[78vh] max-w-full rounded-lg object-contain' />
+      <img id='lb-img' src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==' alt='' width='1600' height='1200' class='h-auto max-h-[78vh] w-auto max-w-full rounded-lg object-contain transition-[filter] duration-300' />
       <p id='lb-caption' class='max-w-2xl text-center text-sm text-creme/85' aria-live='polite'></p>
     </div>
   </dialog>

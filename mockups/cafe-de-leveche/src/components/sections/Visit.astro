@@ -4,6 +4,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
 import { site } from '@/data/site'
+import Title from '@/components/Title.astro'
 
 const { lat, lon } = site.geo
 const bbox = `${lon - 0.0035},${lat - 0.0016},${lon + 0.0035},${lat + 0.0016}`
@@ -13,13 +14,16 @@ const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${encodeURICom
 ---
 
 <section id='infos' class='mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8'>
-  <div class='reveal max-w-3xl'>
-    <p class='eyebrow text-bordeaux'>Infos pratiques</p>
-    <h2 class='section-title mt-4'>Venez nous retrouver</h2>
+  <div class='max-w-3xl'>
+    <p class='eyebrow text-bordeaux reveal'>Infos pratiques</p>
+    <Title text='Votre table vous attend' class='section-title mt-4' />
+    <p class='text-muted-foreground reveal mt-6 max-w-xl text-lg' style='--i:2'>
+      Ouvert sept jours sur sept, au pied de la cathédrale. Réservez par téléphone ou par e-mail.
+    </p>
   </div>
 
   <div class='mt-14 grid gap-10 lg:grid-cols-12'>
-    <div class='reveal lg:col-span-5'>
+    <div class='reveal lg:col-span-5' style='--i:1'>
       <div class='bg-card rounded-2xl border p-6 sm:p-8'>
         <h3 class='flex items-center gap-2 text-2xl font-semibold'><Clock className='text-bordeaux size-6' aria-hidden='true' />Horaires</h3>
         <table class='mt-5 w-full text-left' id='hours-table'>
@@ -56,13 +60,13 @@ const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${encodeURICom
           </a>
         </div>
         <p class='text-muted-foreground mt-4 text-sm'>
-          Réservation par téléphone au <a class='underline underline-offset-4' href={site.phoneHref}>{site.phone}</a> ou par e-mail à
+          Pour réserver, appelez le <a class='underline underline-offset-4' href={site.phoneHref}>{site.phone}</a> ou écrivez à
           <a class='underline underline-offset-4' href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
       </div>
     </div>
 
-    <div class='reveal lg:col-span-7'>
+    <div class='reveal lg:col-span-7' style='--i:2'>
       <div class='bg-muted h-full min-h-[22rem] overflow-hidden rounded-2xl border'>
         <iframe
           title='Carte OpenStreetMap : Café de l’Évêché, rue Louis-Curtat 4, Lausanne'
