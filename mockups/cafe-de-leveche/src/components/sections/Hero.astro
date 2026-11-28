@@ -1,0 +1,50 @@
+---
+import { ArrowDown, Phone } from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { photo } from '@/lib/photos'
+import { site } from '@/data/site'
+import OpenStatus from '@/components/OpenStatus.astro'
+import Photo from '@/components/Photo.astro'
+import Title from '@/components/Title.astro'
+
+const hero = photo('terrasse-soir')
+---
+
+<section id='top' class='on-dark bg-brun text-creme relative isolate flex min-h-[100svh] items-end overflow-hidden'>
+  <div class='absolute inset-x-0 top-0 -z-20 h-[62svh] overflow-hidden max-lg:[mask-image:linear-gradient(to_bottom,#000_55%,transparent)] lg:h-full'>
+    <div class='hero-media h-full w-full will-change-transform'>
+      <Photo
+        photo={hero}
+        sizes='(min-width: 1024px) 1500px, 520px'
+        loading='eager'
+        fetchpriority='high'
+        quality={62}
+        class='h-full w-full object-cover'
+      />
+    </div>
+  </div>
+  <div class='from-brun via-brun/70 to-brun/30 absolute inset-0 -z-10 bg-gradient-to-t via-45% lg:via-35%'></div>
+
+  <div class='hero-copy mx-auto w-full max-w-7xl px-4 pt-32 pb-14 will-change-transform sm:px-6 sm:pb-24 lg:px-8'>
+    <div class='intro mb-6 flex flex-wrap items-center gap-3' style='--d:0'>
+      <OpenStatus />
+      <span class='eyebrow text-creme/85'>Vieille ville de Lausanne · Sous la cathédrale</span>
+    </div>
+    <h1 class='intro max-w-4xl text-[2.9rem] leading-[0.98] font-semibold tracking-tight sm:text-7xl lg:text-[6.5rem]' style='--d:1'>
+      Café de l’Évêché
+    </h1>
+    <p class='intro mt-5 max-w-2xl text-lg text-creme/90 sm:text-xl' style='--d:2'>
+      Une adresse de caractère au bout du pont Bessières : fondues aux fromages d’alpage suisse, cuisine de brasserie et vins vaudois, sept jours sur sept.
+    </p>
+    <div class='intro mt-9 flex flex-col gap-3 sm:flex-row' style='--d:3'>
+      <a href='#carte' class={cn(buttonVariants({ size: 'lg' }), 'shimmer-btn h-12 bg-bordeaux px-7 text-base text-creme hover:bg-bordeaux/90')}>
+        Découvrir la carte <ArrowDown aria-hidden='true' />
+      </a>
+      <a href={site.phoneHref} class={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-12 border-creme/60 bg-transparent px-7 text-base text-creme hover:bg-creme hover:text-bordeaux')}>
+        <Phone aria-hidden='true' /> Réserver une table
+      </a>
+    </div>
+    <p class='intro text-creme/75 mt-4 text-sm' style='--d:4'>Réservation par téléphone : {site.phone}. Maquette de démonstration non officielle.</p>
+  </div>
+</section>

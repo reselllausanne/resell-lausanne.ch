@@ -1,0 +1,52 @@
+---
+import { photo } from '@/lib/photos'
+import { menu } from '@/data/menu'
+import { badgeVariants } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
+import Photo from '@/components/Photo.astro'
+import Title from '@/components/Title.astro'
+
+const img = photo('fromages-olives')
+const fond = menu.find(c => c.id === 'fondues')!.groups[0].items
+const featured = [fond[0], fond[1], fond[2]]
+---
+
+<section id='fondues' class='on-dark bg-brun text-creme'>
+  <div class='mx-auto grid max-w-7xl items-stretch lg:grid-cols-2'>
+    <div class='flex items-center px-4 pt-16 sm:px-10 lg:py-20 lg:pr-0 lg:pl-16'>
+      <figure class='reveal-mask relative aspect-[4/3] w-full overflow-hidden rounded-2xl'>
+        <div class='px-y absolute inset-x-0 -top-[7%] h-[114%]' style='--px:5%'>
+          <Photo photo={img} sizes='(min-width: 1024px) 760px, 640px' class='h-full w-full object-cover' />
+        </div>
+      </figure>
+    </div>
+    <div class='flex flex-col justify-center px-4 py-20 sm:px-10 lg:px-16'>
+      <p class='eyebrow text-creme/80 reveal'>La signature de la maison</p>
+      <Title text='L’art de la fondue' class='section-title mt-4' />
+      <p class='text-creme/85 reveal mt-6 max-w-xl text-lg leading-relaxed' style='--i:2'>
+        Quatorze recettes préparées avec des fromages d’alpage suisse, de la classique moitié-moitié à la fondue Flora, relevée de morilles et de chanterelles. Chaque caquelon est servi pour deux personnes au minimum.
+      </p>
+      <ul class='border-creme/15 divide-creme/15 mt-8 max-w-xl divide-y border-y'>
+        {
+          featured.map((f, i) => (
+            <li class='reveal flex items-baseline gap-3 py-4' style={`--i:${i + 3}`}>
+              <div>
+                <p class='font-display text-xl font-semibold'>{f.name}</p>
+                {f.desc && <p class='text-creme/70 text-sm'>{f.desc}</p>}
+              </div>
+              <span class='leader'></span>
+              <p class='font-display text-xl whitespace-nowrap'>
+                <span class='sr-only'>CHF </span>{f.price}<span class='text-creme/60 ml-1 text-xs'>/ pers.</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class='reveal mt-8' style='--i:6'>
+        <a href='#carte' data-open-cat='fondues' class={cn(badgeVariants({ variant: 'default' }), 'bg-creme text-bordeaux h-11 px-6 text-sm hover:bg-creme/90')}>
+          Découvrir les 14 fondues
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

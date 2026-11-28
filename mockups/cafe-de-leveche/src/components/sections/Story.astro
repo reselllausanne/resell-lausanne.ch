@@ -1,0 +1,77 @@
+---
+import { Landmark, Flame, Sun, Users } from 'lucide-react'
+import { photo } from '@/lib/photos'
+import Photo from '@/components/Photo.astro'
+import Title from '@/components/Title.astro'
+
+const a = photo('salle-lustre')
+const b = photo('facade-terrasse')
+const c = photo('salle-rouge')
+
+const facts = [
+  { icon: Landmark, title: 'Café historique', text: 'Au bout du pont Bessières, en contrebas de la cathédrale.' },
+  { icon: Flame, title: 'Fait maison', text: 'Produits frais et de saison, travaillés par le chef et son équipe.' },
+  { icon: Sun, title: 'Terrasse et jardin', text: 'Un lieu de rencontre pour tous les amoureux de la table.' },
+  { icon: Users, title: 'Réceptions', text: 'Fêtes de fin d’année, anniversaires, baptêmes, réunions de famille.' }
+]
+---
+
+<section id='histoire' class='mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8'>
+  <div class='grid items-center gap-14 lg:grid-cols-12'>
+    <div class='lg:col-span-6'>
+      <p class='eyebrow text-bordeaux reveal'>La maison</p>
+      <Title text='Une institution de la vieille ville' class='section-title mt-4' />
+      <div class='text-muted-foreground reveal mt-7 max-w-xl space-y-5 text-lg leading-relaxed' style='--i:2'>
+        <p>
+          En contrebas de la cathédrale, le Café de l’Évêché est l’une de ces adresses lausannoises qu’on dit incontournables : un café-restaurant au caractère affirmé, au cœur de la vieille ville.
+        </p>
+        <p>
+          Une équipe jeune et professionnelle y reçoit dans un cadre chaleureux et convivial. Fondues au fromage en spécialité, cuisine de brasserie, plats du terroir vaudois, viandes grillées, pâtes et risottos : tout est travaillé à partir de produits frais et de saison.
+        </p>
+      </div>
+      <ul class='mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2'>
+        {
+          facts.map((f, i) => (
+            <li class='reveal flex gap-4' style={`--i:${i + 3}`}>
+              <span class='bg-bordeaux text-creme flex size-11 shrink-0 items-center justify-center rounded-full'>
+                <f.icon className='size-5' aria-hidden='true' />
+              </span>
+              <div>
+                <h3 class='font-display text-xl font-semibold'>{f.title}</h3>
+                <p class='text-muted-foreground mt-1 text-sm leading-relaxed'>{f.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class='mx-auto grid w-full max-w-xl grid-cols-6 gap-4 lg:col-span-6 lg:max-w-none'>
+      <figure class='reveal-mask relative col-span-4 aspect-[4/3] overflow-hidden rounded-2xl' style='--i:0'>
+        <div class='px-y absolute inset-x-0 -top-[7%] h-[114%]'><Photo photo={a} sizes='(min-width: 1024px) 480px, 440px' class='h-full w-full object-cover' /></div>
+      </figure>
+      <figure class='reveal-mask relative col-span-2 mt-10 aspect-[4/5] lg:mt-16 overflow-hidden rounded-2xl' style='--i:1'>
+        <div class='px-y absolute inset-x-0 -top-[7%] h-[114%]'><Photo photo={b} sizes='(min-width: 1024px) 380px, 300px' class='h-full w-full object-cover' /></div>
+      </figure>
+      <figure class='reveal-mask relative col-span-6 aspect-[16/8] overflow-hidden rounded-2xl' style='--i:2'>
+        <div class='px-y absolute inset-x-0 -top-[7%] h-[114%]'><Photo photo={c} sizes='(min-width: 1024px) 600px, 100vw' class='h-full w-full object-cover' /></div>
+      </figure>
+    </div>
+  </div>
+
+  <dl class='border-border mt-20 grid grid-cols-2 gap-y-8 border-y py-10 lg:grid-cols-4' aria-label='La maison en chiffres'>
+    {
+      [
+        ['14', 'recettes de fondue'],
+        ['7/7', 'jours d’ouverture'],
+        ['5', 'menus de groupe'],
+        ['12+', 'personnes : formules de groupe']
+      ].map(([n, label], i) => (
+        <div class='reveal text-center' style={`--i:${i}`}>
+          <dt class='font-display text-bordeaux text-5xl font-semibold tabular-nums sm:text-6xl' data-count={n}>{n}</dt>
+          <dd class='text-muted-foreground mt-2 text-sm'>{label}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

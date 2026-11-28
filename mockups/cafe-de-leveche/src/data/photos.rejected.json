@@ -1,0 +1,37 @@
+[
+  {
+    "id": "fromages-cave",
+    "file": "img_12-1500.jpg",
+    "reasons": [
+      "floue (netteté 436 < 500)"
+    ]
+  },
+  {
+    "id": "fresque-anno-1525",
+    "file": "img_14-793.jpg",
+    "reasons": [
+      "floue (netteté 387 < 500)"
+    ]
+  },
+  {
+    "id": "fresque-cortege",
+    "file": "img_15-804.jpg",
+    "reasons": [
+      "floue (netteté 376 < 500)"
+    ]
+  },
+  {
+    "id": "fresque-ville",
+    "file": "img_16-804.jpg",
+    "reasons": [
+      "floue (netteté 452 < 500)"
+    ]
+  },
+  {
+    "id": "viande-sechee",
+    "file": "img-20210923-wa0024-1080.jpg",
+    "reasons": [
+      "floue (netteté 452 < 500)"
+    ]
+  }
+]

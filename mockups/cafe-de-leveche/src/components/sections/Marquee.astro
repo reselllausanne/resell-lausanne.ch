@@ -1,0 +1,20 @@
+---
+const items = ['Fondues aux fromages d’alpage suisse', 'Terroir vaudois', 'Vins vaudois', 'Terrasse et jardin', 'Ouvert sept jours sur sept', 'Cuisine fait maison', 'Salles pour vos réceptions']
+const doubled = [...items, ...items]
+---
+
+<div class='marquee on-dark overflow-hidden bg-bordeaux py-4 text-creme' role='region' aria-label='Points forts du Café de l’Évêché'>
+  <div class='marquee-track' aria-hidden='true'>
+    {
+      doubled.map(i => (
+        <span class='font-display flex shrink-0 items-center text-xl italic sm:text-2xl'>
+          {i}
+          <span class='mx-8 text-base not-italic opacity-60'>✦</span>
+        </span>
+      ))
+    }
+  </div>
+  <ul class='sr-only'>
+    {items.map(i => <li>{i}</li>)}
+  </ul>
+</div>
