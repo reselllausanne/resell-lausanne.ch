@@ -86,7 +86,9 @@ Le hook `commit-msg` du scanner de secrets bloque chaque commit (« Secret value
 |---|---|---|
 | `cde9110` feat(mockups): scaffold Astro du mockup CUBA LIBRE | 22:10 | exit 0 |
 | `fc40109` feat(mockups): tests Playwright, audit images, Lighthouse, vérification zéro site, documentation | 22:28 | exit 0 |
-| commits suivants (fin de travail) | voir `git log` | exit 0 avant chacun |
+| `5bc2fae` docs : rapport final | 22:4x | exit 0 |
+| `f79ebef` rédaction FR, section bar, notes, texte de Théo | 2026-11-29 00:5x | exit 0 |
+| commits suivants éventuels | voir `git log` | exit 0 avant chacun |
 
 Piste de correction (non appliquée) : exclure la ligne `Co-authored-by` du scan, ou ne pas déclarer comme « secret » l'e-mail/nom d'un co-auteur.
 
