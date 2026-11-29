@@ -48,7 +48,7 @@ const notFound = 'non trouvée'
 
         <div class='reveal' style='--d:2'>
           <h3 class='mb-3 flex items-center gap-2 text-sm font-semibold tracking-[0.18em] text-amber uppercase'><CalendarCheck aria-hidden='true' className='size-4' /> Réserver</h3>
-          <p class='text-cream/85'>Par téléphone, ou en ligne sur la fiche TheFork du restaurant.</p>
+          <p class='text-cream/85'>Réservez par téléphone ou en ligne, via la fiche TheFork du restaurant.</p>
           <div class='mt-4 flex flex-wrap gap-3'>
             <a href={site.links.thefork} target='_blank' rel='noopener noreferrer' class={cn(buttonVariants({ size: 'lg' }), 'h-12 bg-amber px-6 text-base text-ink hover:bg-amber/85')} data-cta='thefork'>Réserver sur TheFork <ExternalLink aria-hidden='true' /></a>
             <a href={site.links.instagram} target='_blank' rel='noopener noreferrer' class={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-12 border-cream/50 px-6 text-base text-cream hover:bg-cream hover:text-ink')} data-cta='instagram'>@cubalibre_lausanne <ExternalLink aria-hidden='true' /></a>
@@ -56,8 +56,8 @@ const notFound = 'non trouvée'
         </div>
 
         <dl class='reveal grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm text-cream/70' style='--d:3'>
-          <dt>E-mail</dt><dd>{notFound}</dd>
-          <dt>Site web</dt><dd>aucun (selon Google Maps)</dd>
+          <dt>E-mail</dt><dd>non trouvé</dd>
+          <dt>Site web</dt><dd>aucun, d’après Google Maps</dd>
           <dt>Terrasse</dt><dd>{notFound}</dd>
           <dt>Accessibilité</dt><dd>{notFound}</dd>
         </dl>

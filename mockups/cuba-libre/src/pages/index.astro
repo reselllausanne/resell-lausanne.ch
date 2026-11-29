@@ -2,10 +2,10 @@
 import { getImage } from 'astro:assets'
 import Layout from '@/layouts/Layout.astro'
 import { photo } from '@/lib/photos'
-import { site } from '@/data/site'
 import Header from '@/components/sections/Header.astro'
 import Hero from '@/components/sections/Hero.astro'
 import Concept from '@/components/sections/Concept.astro'
+import Bar from '@/components/sections/Bar.astro'
 import MenuSection from '@/components/sections/MenuSection.astro'
 import Gallery from '@/components/sections/Gallery.astro'
 import Visit from '@/components/sections/Visit.astro'
@@ -18,7 +18,7 @@ const ogUrl = new URL(ogImg.src, Astro.site).toString()
 
 <Layout
   title='CUBA LIBRE · Restaurant & bar latino, Place du Tunnel 5, Lausanne'
-  description='Cuisine latino-américaine, cocktails et rhums à Lausanne, Place du Tunnel 5. Toute la carte avec les prix, horaires, accès et réservation. Mockup de démonstration non officiel.'
+  description='Restaurant et bar latino Place du Tunnel 5, Lausanne : néons, carte en espagnol, cocktails et rhums. Carte et prix, horaires, accès. Mockup de démonstration non officiel.'
   ogImage={ogUrl}
   ogImageAlt={og.alt}
 >
@@ -27,6 +27,7 @@ const ogUrl = new URL(ogImg.src, Astro.site).toString()
   <main>
     <Hero />
     <Concept />
+    <Bar />
     <MenuSection />
     <Gallery />
     <Visit />

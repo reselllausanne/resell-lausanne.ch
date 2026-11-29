@@ -31,7 +31,7 @@ const cats = [
     <div class='flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between'>
       <div>
         <p class='eyebrow reveal'>Galerie</p>
-        <h2 class='display reveal mt-4 text-4xl sm:text-6xl' style='--d:1'>En images.</h2>
+        <h2 class='display reveal mt-4 text-4xl sm:text-6xl' style='--d:1'>La salle, les assiettes, le bar.</h2>
       </div>
       <div class='chips flex gap-2 overflow-x-auto' role='group' aria-label='Filtrer les photos'>
         {cats.map(c => (
@@ -54,10 +54,10 @@ const cats = [
 
     <div class='mt-10 flex flex-col items-center gap-4'>
       <button id='gallery-more' type='button' class='inline-flex h-12 items-center gap-2 rounded-full border border-cream/40 px-6 font-semibold hover:bg-cream hover:text-ink'>
-        <Plus aria-hidden='true' className='size-4' /> Voir toutes les photos (<span id='gallery-total'>{items.length}</span>)
+        <Plus aria-hidden='true' className='size-4' /> Afficher les <span id='gallery-total'>{items.length}</span> photos
       </button>
       <p class='max-w-2xl text-center text-xs text-cream/60'>
-        Photos publiques de la fiche Google Maps et de la fiche TheFork, utilisées pour cette démonstration non officielle ; droits non validés (voir le pied de page).
+        Photos publiques issues de Google Maps et de TheFork, utilisées pour cette démonstration non officielle. Droits non validés (voir le pied de page).
       </p>
     </div>
   </div>

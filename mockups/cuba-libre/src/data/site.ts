@@ -30,6 +30,7 @@ export const site = {
     osmEmbed: 'https://www.openstreetmap.org/export/embed.html?bbox=6.6324%2C46.5238%2C6.6378%2C46.5268&layer=mapnik&marker=46.5252874%2C6.63513',
     osmPlace: 'https://www.openstreetmap.org/?mlat=46.5252874&mlon=6.63513#map=18/46.5252874/6.63513'
   },
+  /** Notes publiques de tiers, relevées le 28 novembre 2026 (TheFork, Google Maps). */
   ratings: {
     thefork: { value: '9,2', outOf: '10', count: 539, readOn: '28 novembre 2026' },
     google: { value: '4,6', outOf: '5', count: 440, readOn: '28 novembre 2026' }
@@ -45,8 +46,8 @@ export const site = {
     { day: 'Samedi', slots: [['12:00', '24:00']] },
     { day: 'Dimanche', slots: [['12:00', '23:00']] }
   ] as { day: string; slots: [string, string][] }[],
-  hoursSource: 'Google, relevé le 28 novembre 2026 (samedi 12:00–00:00 confirmé sur la fiche Maps ; « du mercredi au dimanche » confirmé par Instagram). Tableau complet de la fiche Maps non lu (vue limitée).',
-  counts: { cocktails: 11, rhums: 12, principaux: 13, weekend: 2 }
+  hoursSource:
+    'Horaires relevés sur Google le 28 novembre 2026. Le samedi (12h–00h) est confirmé par la fiche Maps, la formule « du mercredi au dimanche » par Instagram. Le tableau complet de Maps n’a pas pu être lu : un appel au 021 218 89 75 lève le doute.'
 }
 
 export type Site = typeof site

@@ -1,6 +1,6 @@
 # Lighthouse
 
-Outil : Lighthouse 13 (module Node), Chrome 157 headless sur la VM, build de production servi par `astro preview` sur `127.0.0.1`. Date : 2026-11-28 (22:2x UTC). **3 passages** par configuration (scores identiques à chaque passage). Mobile = profil par défaut de Lighthouse (4G simulée, CPU ralenti x4) ; desktop = profil desktop (10 Mbit/s, pas de ralentissement CPU).
+Outil : Lighthouse 13 (module Node), Chrome 157 headless sur la VM, build de production servi par `astro preview` sur `127.0.0.1`. Date : 2026-11-28 (mesures refaites le 2026-11-29 à 00:4x UTC après la réécriture rédactionnelle ; mêmes scores). **3 passages** par configuration (scores identiques à chaque passage). Mobile = profil par défaut de Lighthouse (4G simulée, CPU ralenti x4) ; desktop = profil desktop (10 Mbit/s, pas de ralentissement CPU).
 
 Commandes : `npm run build && npm run preview` puis `npm run lighthouse` (noindex) ; `npm run build:indexable && npm run preview:indexable` puis `BASE_URL=http://127.0.0.1:4322/ LABEL=indexable npm run lighthouse`.
 
@@ -19,7 +19,7 @@ Commandes : `npm run build && npm run preview` puis `npm run lighthouse` (noinde
 
 | | FCP | LCP | TBT | CLS | Speed Index |
 |---|---|---|---|---|---|
-| Mobile | 0,9 s | 0,9 s | 0-20 ms | 0,001 | 0,9 s |
+| Mobile | 0,9 s | 0,9 s | 0-60 ms | 0,001 | 0,9 s |
 | Desktop | 0,2-0,3 s | 0,2-0,3 s | 0 ms | 0,002 | 0,2-0,3 s |
 
 Réserve honnête : mesures **locales** (serveur sur loopback, réseau simulé par Lighthouse). Sur un vrai hébergement, le LCP dépendra du CDN. Le LCP est l'image du hero (WebP, `fetchpriority=high`, `srcset` + `sizes` calculés pour ne jamais agrandir une image).

@@ -191,6 +191,7 @@ search.addEventListener('input', applyMenu)
 priceSel.addEventListener('change', applyMenu)
 resetBtn.addEventListener('click', resetMenu)
 $('#menu-empty-reset')?.addEventListener('click', resetMenu)
+$$<HTMLAnchorElement>('[data-open-cat]').forEach(a => a.addEventListener('click', () => { search.value = ''; priceSel.value = '0'; setFilter(a.dataset.openCat!) }))
 setFilter('all')
 initialised = true
 

@@ -1,6 +1,6 @@
 # RAPPORT : mockup CUBA LIBRE
 
-Date : 2026-11-28. Branche `cursor/mockup-site-cuba-libre-bfb6` (depuis `main`), PR **brouillon**, jamais fusionnée. Rien déployé, aucun domaine réservé, aucun contact avec le restaurant. La PR #14 (Café de l'Évêché) n'a pas été touchée et aucun contenu Évêché n'est réutilisé (seule la structure technique l'est).
+Dates : 2026-11-28 (livraison) ; 2026-11-29 (mise à jour rédactionnelle : texte de Théo, notes, bar, réécriture FR ; mesures de ce rapport refaites). Branche `cursor/mockup-site-cuba-libre-bfb6` (depuis `main`), PR **brouillon**, jamais fusionnée. Rien déployé, aucun domaine réservé, aucun contact avec le restaurant. La PR #14 (Café de l'Évêché) n'a pas été touchée et aucun contenu Évêché n'est réutilisé (seule la structure technique l'est).
 
 ## 1. Cible et preuve « zéro site »
 
@@ -15,13 +15,15 @@ Réserves à lever à la main, détail et procédure de 5 minutes dans [`VERIFIC
 
 ## 2. Ce qui a été livré
 
+Mise à jour du 2026-11-29 (même PR) : réécriture de toute la rédaction FR (vouvoiement, accroches courtes, boutons sobres, méta description, titres de section, légendes de galerie), intégration du texte fourni et vérifié par Théo (voir `SOURCES.md`), nouvelle section **Le bar** (11 cocktails, 12 rhums au verre, 9 bières, jus naturels), bandeau des notes publiques (TheFork 9,2/10 · 539 avis ; Google 4,6/5 · 440 avis ; relevées le 28 novembre 2026 ; sources TheFork et Google Maps). Aucun autre chiffre de note sur le site, `aggregateRating` absent du JSON-LD (raison dans `SOURCES.md`). Comptes du bar dérivés de la carte TheFork : **aucun écart** avec le texte de Théo. Prix, horaires, adresse, carte, images : inchangés.
+
 Site statique Astro 6 + Tailwind 4 + shadcn/ui + Lucide, sections : hero, le lieu, **carte complète à prix** (85 articles, filtrable et cherchable), galerie (33 photos, visionneuse), infos et accès (horaires avec jour courant, carte OSM, appel, itinéraire, TheFork). `noindex` par défaut, build indexable par variable d'environnement, JSON-LD `Restaurant` à champs vérifiés. Documentation : README, DESIGN, SOURCES, LIGHTHOUSE, VERIFICATION-ZERO-SITE, ce rapport.
 
 ## 3. Résultats mesurés (2026-11-28)
 
 | Contrôle | Résultat |
 |---|---|
-| Playwright (19 scénarios × 390 / 820 / 1440 px) | **54 réussis, 0 échec, 3 ignorés** (scénarios propres à une taille : burger sur desktop, ancres desktop sur mobile et tablette) |
+| Playwright (23 scénarios × 390 / 820 / 1440 px) | **66 réussis, 0 échec, 3 ignorés** (scénarios propres à une taille : burger sur desktop, ancres desktop sur mobile et tablette) |
 | Lighthouse mobile, build noindex | Perf **100** · A11y **100** · BP **100** · SEO **69** (uniquement `is-crawlable`, dû au `noindex` voulu) |
 | Lighthouse desktop, build noindex | **100** · **100** · **100** · **69** |
 | Lighthouse mobile, build indexable | **100** · **100** · **100** · **100** |

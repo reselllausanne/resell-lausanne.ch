@@ -69,7 +69,7 @@ npm run preview:indexable   # http://127.0.0.1:4322/
 
 ```bash
 npm run preview &              # le serveur doit tourner (ou BASE_URL=http://… npm test)
-npm test                       # Playwright : 19 scénarios x 3 tailles (390, 820, 1440)
+npm test                       # Playwright : 23 scénarios x 3 tailles (390, 820, 1440)
 npm run audit:images           # images : cassées, agrandies, lazy-load, visionneuse, og:image
 npm run screenshots            # captures de chaque section (non versionnées : photos de tiers)
 npm run lighthouse             # mobile + desktop (BASE_URL, LABEL, RUNS)
@@ -78,16 +78,17 @@ bash scripts/verify-dns.sh     # vérification zéro site : DNS + HTTP
 node scripts/verify-maps.mjs   # vérification zéro site : fiche Maps
 ```
 
-Les tests couvrent : chargement sans erreur console ni débordement, `noindex` + `robots.txt`, JSON-LD, liens (appel, itinéraire, TheFork, Instagram, OSM), filtres de carte (catégorie, recherche sans accents, prix max, combinaison, réinitialisation), galerie (« voir tout », filtre, visionneuse, navigation clavier, Échap), menu mobile, ancres, statut ouvert/fermé et jour courant à heures simulées, `prefers-reduced-motion`, parallaxe, absence d'images cassées.
+Les tests couvrent : notes publiques (chiffres, date, sources), comptes du bar cohérents avec la carte, absence de termes non sourcés, chargement sans erreur console ni débordement, `noindex` + `robots.txt`, JSON-LD, liens (appel, itinéraire, TheFork, Instagram, OSM), filtres de carte (catégorie, recherche sans accents, prix max, combinaison, réinitialisation), galerie (« voir tout », filtre, visionneuse, navigation clavier, Échap), menu mobile, ancres, statut ouvert/fermé et jour courant à heures simulées, `prefers-reduced-motion`, parallaxe, absence d'images cassées.
 
 ## Structure
 
 ```
 src/data/site.ts          faits vérifiés (adresse, téléphone, horaires, liens, notes datées)
 src/data/menu.ts          carte complète TheFork (85 articles, prix en CHF)
+src/data/stats.ts         comptes du bar et de la carte, dérivés de menu.ts
 src/data/photos.json      manifeste des photos (source, URL, alt, recadrage)
 src/data/photos.rejected.json  photos écartées et raisons
-src/components/sections/  Header, Hero, Concept, MenuSection, Gallery, Visit, Footer
+src/components/sections/  Header, Hero, Concept (lieu + notes), Bar, MenuSection, Gallery, Visit, Footer
 src/scripts/main.ts       interactions (filtres, visionneuse, statut, révélations, parallaxe)
 scripts/                  fetch-photos, check-images, audit-images-browser, screenshots, lighthouse, verify-*
 tests/site.spec.ts        Playwright

@@ -67,6 +67,48 @@ test.describe('page', () => {
   })
 })
 
+test.describe('contenu fourni et vérifié', () => {
+  test('notes publiques : chiffres exacts, date et sources', async ({ page }) => {
+    await page.goto('/')
+    const avis = page.locator('#avis')
+    await expect(avis).toContainText('9,2/10')
+    await expect(avis).toContainText('539 avis')
+    await expect(avis).toContainText('4,6/5')
+    await expect(avis).toContainText('440 avis')
+    await expect(avis).toContainText('Notes publiques relevées le 28 novembre 2026. Source : TheFork et Google Maps.')
+    const body = await page.locator('body').innerText()
+    expect(body).not.toMatch(/\b(9,[013-9]|4,[0-57-9])\s*\/\s*(10|5)\b/)
+  })
+
+  test('bar : 11 cocktails, 12 rhums, 9 bières, jus naturels, cohérents avec la carte', async ({ page }) => {
+    await page.goto('/')
+    const bar = page.locator('#bar')
+    await expect(bar).toContainText('11 cocktails, 12 rhums au verre, 9 bières')
+    await expect(bar).toContainText('mangue, maracuya ou guanábana')
+    const nb = (cat: string) => page.locator(`.menu-cat[data-cat="${cat}"] .menu-item`).count()
+    expect(await nb('cocktails')).toBe(11)
+    expect(await nb('rones')).toBe(12)
+    expect(await nb('bieres')).toBe(9)
+    expect(await nb('jugos')).toBe(6)
+    expect(await nb('principales')).toBe(13)
+    await expect(page.locator('.menu-cat[data-cat="jugos"]')).toContainText(/Mango[\s\S]*Maracuya[\s\S]*Guanábana/)
+  })
+
+  test('lien du bar : ouvre la carte filtrée sur la catégorie', async ({ page }) => {
+    await page.goto('/')
+    await page.locator('[data-open-cat="rones"]').click()
+    await expect(page.locator('.menu-cat:not(.hidden)')).toHaveCount(1)
+    await expect(page.locator('.menu-cat:not(.hidden) .menu-item:not(.hidden)')).toHaveCount(12)
+    await expect(page.locator('#carte')).toBeInViewport()
+  })
+
+  test('aucun terme non sourcé dans le texte', async ({ page }) => {
+    await page.goto('/')
+    const body = (await page.locator('body').innerText()).toLowerCase()
+    for (const w of ['authentique', 'artisanal', 'fait maison', 'chef ', 'depuis 20', 'meilleur', 'incontournable']) expect(body).not.toContain(w)
+  })
+})
+
 test.describe('menu', () => {
   test('filtre par catégorie', async ({ page }) => {
     await page.goto('/')

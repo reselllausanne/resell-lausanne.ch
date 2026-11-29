@@ -11,9 +11,9 @@ const prices = [10, 15, 20, 30, 40]
 <section id='carte' class='on-light relative bg-cream py-24 sm:py-32'>
   <div class='mx-auto max-w-5xl px-4 sm:px-6 lg:px-8'>
     <p class='eyebrow reveal'>La carte</p>
-    <h2 class='display reveal mt-4 text-4xl sm:text-6xl' style='--d:1'>Toute la carte, avec les prix.</h2>
+    <h2 class='display reveal mt-4 text-4xl sm:text-6xl' style='--d:1'>Toute la carte, prix compris.</h2>
     <p class='reveal mt-6 max-w-2xl text-lg leading-relaxed text-ink/80' style='--d:2'>
-      {total} articles, prix en CHF, tels que publiés par le restaurant sur TheFork (mise à jour du {menuMeta.updatedByRestaurant}, relus le {menuMeta.readOn}). Pour un plat ou un prix du jour, un coup de fil au <a href={site.phoneHref} class='font-semibold underline decoration-neon-deep underline-offset-4'>{site.phone}</a>.
+      Entrées, plats, desserts, cafés et boissons : {total} références, en francs suisses, telles que le restaurant les publie sur TheFork (mise à jour du {menuMeta.updatedByRestaurant}, relues le {menuMeta.readOn}). Pour confirmer un plat ou un prix, un appel au <a href={site.phoneHref} class='font-semibold underline decoration-neon-deep underline-offset-4'>{site.phone}</a> suffit.
     </p>
 
     <div class='sticky top-16 z-30 -mx-4 mt-10 border-y border-ink/10 bg-cream/95 px-4 py-4 backdrop-blur sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-2xl lg:border lg:px-5' id='menu-toolbar'>
@@ -21,10 +21,10 @@ const prices = [10, 15, 20, 30, 40]
         <label class='relative block flex-1'>
           <span class='sr-only'>Rechercher un plat ou une boisson</span>
           <Search aria-hidden='true' className='pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink/60' />
-          <input id='menu-search' type='search' inputmode='search' autocomplete='off' placeholder='Rechercher : mojito, empanadas, ron…' class='h-12 w-full rounded-full border border-ink/25 bg-white pr-5 pl-12 text-base text-ink placeholder:text-ink/55' />
+          <input id='menu-search' type='search' inputmode='search' autocomplete='off' placeholder='Un plat, une boisson : mojito, empanadas, ron…' class='h-12 w-full rounded-full border border-ink/25 bg-white pr-5 pl-12 text-base text-ink placeholder:text-ink/55' />
         </label>
         <label class='flex items-center gap-3 text-sm font-medium'>
-          <span class='whitespace-nowrap'>Prix max</span>
+          <span class='whitespace-nowrap'>Prix maximum</span>
           <select id='menu-price' class='h-12 rounded-full border border-ink/25 bg-white px-4 text-base text-ink'>
             <option value='0'>Tous les prix</option>
             {prices.map(p => <option value={p}>jusqu’à {p} CHF</option>)}
@@ -71,14 +71,14 @@ const prices = [10, 15, 20, 30, 40]
         </section>
       ))}
       <p id='menu-empty' class='hidden rounded-2xl border border-ink/20 bg-white p-8 text-center text-lg' role='status'>
-        Aucun résultat. Essayez un autre mot ou <button type='button' id='menu-empty-reset' class='font-semibold text-neon-deep underline underline-offset-4'>réinitialisez les filtres</button>.
+        Rien ne correspond. Essayez un autre mot ou <button type='button' id='menu-empty-reset' class='font-semibold text-neon-deep underline underline-offset-4'>réinitialisez les filtres</button>.
       </p>
     </div>
 
     <p class='mt-14 flex flex-wrap items-center gap-x-2 text-sm text-ink/70'>
-      Source de la carte&nbsp;:
+      Carte publiée par le restaurant sur
       <a href={menuMeta.url} target='_blank' rel='noopener noreferrer' class='inline-flex items-center gap-1 font-semibold text-ink underline underline-offset-4'>TheFork <ExternalLink aria-hidden='true' className='size-3.5' /></a>
-      · texte d’origine, mélange d’espagnol et de français.
+      · textes d’origine, entre espagnol et français.
     </p>
   </div>
 </section>

@@ -43,7 +43,8 @@ Conteneur 80 rem max, marges 16/24/32 px, sections espacées de 96-128 px (`py-2
 ## Composition de la page
 
 1. **Hero plein écran** : paysage sur desktop (salle, néon « CUBA LIBRE », bar « Bar »), portrait sur mobile et tablette verticale (fresque). Nom en néon, une phrase, trois boutons (carte, appel, itinéraire), statut « Ouvert · jusqu'à 00h » calculé à l'heure de Lausanne.
-2. **Le lieu** : titre, trois paragraphes sourcés, deux photos qui se chevauchent, bandeau de trois chiffres vérifiables.
+2. **Le lieu** : accroche, trois paragraphes (salle, carte), deux photos qui se chevauchent, bandeau des deux notes publiques (TheFork 9,2/10, Google 4,6/5) avec date et sources.
+2 bis. **Le bar** : quatre blocs (11 cocktails, 12 rhums au verre, 9 bières, jus naturels) qui ouvrent la carte filtrée sur la catégorie.
 3. **La carte** (page claire) : recherche, prix maximum, 13 catégories en puces défilantes, barre d'outils collante, prix alignés à droite, compteur d'articles, état « aucun résultat », bouton de réinitialisation.
 4. **Galerie** : maçonnerie en colonnes (2 / 3 / 4), 12 photos puis « Voir toutes les photos (33) », filtres Salle / Plats / Bar, visionneuse (clavier, glissement tactile, légende).
 5. **Infos et accès** : adresse, boutons appel et itinéraire, horaires avec **jour courant surligné**, réservation TheFork, carte OpenStreetMap, champs « non trouvé » assumés.
@@ -57,7 +58,7 @@ Un seul `h1`, titres hiérarchiques, `lang="fr-CH"`, focus visible ambre de 3 px
 
 ## Copywriting
 
-Français de Suisse romande, ton soigné mais chaleureux, phrases courtes, **uniquement des faits sourcés** (voir `SOURCES.md`). Pas de superlatif, pas d'anecdote, pas de nom de chef, pas d'année d'ouverture, pas de citation d'avis. Exemples : « Une table latino, place du Tunnel. » ; « La salle assume la couleur : néons, plantes suspendues, tableaux, et une fresque de décapotable rouge sous les palmiers. » ; « Toute la carte, avec les prix. »
+Français de Suisse romande, ton soigné et direct, **vouvoiement** (« vous reçoit », « réservez », « essayez »), accroches courtes, verbes concrets, rythme varié. **Uniquement des faits sourcés** (voir `SOURCES.md`) : pas de superlatif, d'anecdote, de nom de chef, d'année d'ouverture ni de citation d'avis ; pas d'adjectif factuel non sourcé (« authentique », « artisanal », « fait maison »), vérifié par test. Boutons sobres : « Parcourir la carte », « Appeler », « Itinéraire », « Réserver sur TheFork ». Exemples : « Place du Tunnel, cap sur l’Amérique latine. » ; « La salle donne le ton : des néons, des plantes suspendues, des tableaux aux couleurs vives et, au mur, une décapotable rouge lancée sous les palmiers. » ; « Au bar, du rhum et des fruits. » ; « Toute la carte, prix compris. »
 
 ## Références de principes (sans copie)
 
