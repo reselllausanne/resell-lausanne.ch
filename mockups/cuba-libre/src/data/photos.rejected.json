@@ -1,0 +1,175 @@
+[
+  {
+    "ref": "tf4",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/9b2d6e11-daf2-4085-9b61-b3184b47fd03.jpg",
+    "origin": "thefork",
+    "reason": "1050x591, netteté 269 < 500 (floue)",
+    "decision": "auto (check:images, mesuré lors de la présélection)"
+  },
+  {
+    "ref": "tf12",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/restaurant/cbdc55ba-b687-4997-ad4a-e693c6df0adf/8f882610-bfa7-4d6f-8629-bb9c94f51791.jpg",
+    "origin": "thefork",
+    "reason": "1170x658, netteté 430 < 500 (floue)",
+    "decision": "auto (check:images, mesuré lors de la présélection)"
+  },
+  {
+    "ref": "tf19",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/5b7fda3f-90a3-43e5-be85-a88f64007021.jpg",
+    "origin": "thefork",
+    "reason": "contenu non vérifiable (rue/façade non identifiable comme CUBA LIBRE)",
+    "decision": "sélection éditoriale"
+  },
+  {
+    "ref": "tf21",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/7a7bee39-7d3f-4148-ac7a-995c69104042.jpg",
+    "origin": "thefork",
+    "reason": "doublon thématique (plantains frites déjà couverts)",
+    "decision": "sélection éditoriale"
+  },
+  {
+    "ref": "tf25",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/5749c8f3-9bdc-4042-b593-21a6e7f7f8f0.jpg",
+    "origin": "thefork",
+    "reason": "convives visibles (vie privée), netteté 918 mais cadrage de table peu lisible",
+    "decision": "sélection éditoriale"
+  },
+  {
+    "ref": "tf26",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/c2418ba7-f36f-43b0-8a6b-ff9172dc20c3.jpg",
+    "origin": "thefork",
+    "reason": "netteté 409 < 500 (floue) et quasi-doublon de tf25",
+    "decision": "auto (check:images, mesuré lors de la présélection)"
+  },
+  {
+    "ref": "tf27",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/ab6af1dd-b6b1-4411-ad42-02bd4135ab40.jpg",
+    "origin": "thefork",
+    "reason": "convives visibles (vie privée), peu lisible",
+    "decision": "sélection éditoriale"
+  },
+  {
+    "ref": "tf30",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/3fa77078-aa87-4a56-8ae6-d76f9c5bca0e.jpg",
+    "origin": "thefork",
+    "reason": "1148x2040, netteté 76 < 500 (très floue)",
+    "decision": "auto (check:images, mesuré lors de la présélection)"
+  },
+  {
+    "ref": "tf31",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/f3879434-7247-4326-b4cb-8ddfecfe4262.jpg",
+    "origin": "thefork",
+    "reason": "1148x2040, netteté 483 < 500 (floue)",
+    "decision": "auto (check:images, mesuré lors de la présélection)"
+  },
+  {
+    "ref": "tf32",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/d52342d8-0ea5-471c-b8cb-97653fe15cc3.jpg",
+    "origin": "thefork",
+    "reason": "plat non identifiable",
+    "decision": "sélection éditoriale"
+  },
+  {
+    "ref": "tf33",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/b04d8d2d-3aae-4066-ab10-028be69487a2.jpg",
+    "origin": "thefork",
+    "reason": "plat non identifiable",
+    "decision": "sélection éditoriale"
+  },
+  {
+    "ref": "tf35",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/df85305b-29f0-49e8-a5f5-9c7a88402fec.jpg",
+    "origin": "thefork",
+    "reason": "doublon thématique (steak, œuf, frites déjà couverts)",
+    "decision": "sélection éditoriale"
+  },
+  {
+    "ref": "tf36",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/33146758-12cd-446d-970a-175c92babb0a.jpg",
+    "origin": "thefork",
+    "reason": "2160x2880, netteté 226 < 500 (floue)",
+    "decision": "auto (check:images, mesuré lors de la présélection)"
+  },
+  {
+    "ref": "tf37",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/88a9add7-0dd1-435d-8734-7e14e68ceaba.jpg",
+    "origin": "thefork",
+    "reason": "2160x2880, netteté 256 < 500 (floue)",
+    "decision": "auto (check:images, mesuré lors de la présélection)"
+  },
+  {
+    "ref": "tf39",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/65c365df-3cdf-481f-acbf-d3c03c43d58b.jpg",
+    "origin": "thefork",
+    "reason": "4080x3060, netteté 405 < 500 (floue)",
+    "decision": "auto (check:images, mesuré lors de la présélection)"
+  },
+  {
+    "ref": "tf40",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/97e904ca-3493-4a3a-8c91-26ada443c084.jpg",
+    "origin": "thefork",
+    "reason": "3000x4000, netteté 785 mais photo sombre/contre-jour, plat déjà couvert",
+    "decision": "sélection éditoriale"
+  },
+  {
+    "ref": "tf41",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/bef2d12d-8aa4-42a7-95e3-bf0c1c9052f1.jpg",
+    "origin": "thefork",
+    "reason": "3000x4000, netteté 326 < 500 (floue)",
+    "decision": "auto (check:images, mesuré lors de la présélection)"
+  },
+  {
+    "ref": "tf42",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/5c97e481-333a-4def-8685-87e0adb22765.jpg",
+    "origin": "thefork",
+    "reason": "3072x4096, netteté 596 (limite < 700) ; plat déjà couvert",
+    "decision": "sélection éditoriale"
+  },
+  {
+    "ref": "tf43",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/71590c1b-353d-4425-ba11-3f7370e8a06a.jpg",
+    "origin": "thefork",
+    "reason": "1242x2208, netteté 266 < 500 (floue)",
+    "decision": "auto (check:images, mesuré lors de la présélection)"
+  },
+  {
+    "ref": "tf46",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/97351b8e-af99-4bf8-b55f-25108414a24f.jpg",
+    "origin": "thefork",
+    "reason": "2160x2160, netteté 479 < 500 (floue)",
+    "decision": "auto (check:images, mesuré lors de la présélection)"
+  },
+  {
+    "ref": "maps01",
+    "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RUVl4lDg3tHa9ZB1z9sB3xhm4_7suGfVaewbAGHMThwteL3YxnnH-wiz9QGHKzCiGQg5cCpO4Lj82jtyXZpGB8mZMc-oBENUG_iUn3-_i0bze-oZWo_7VuJZMvmuTgecXRwWEgwg",
+    "origin": "google-maps",
+    "reason": "capture TikTok (bandeau d'interface), 720x1280 : sous le seuil de largeur galerie en plus",
+    "decision": "sélection éditoriale"
+  },
+  {
+    "ref": "maps07",
+    "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tvoh9L26EizfCVMGcv9D6zqBOpOoMvg478_wOYl8Fwh2NpuCiU754oF__OXgweEqqUoFsDh6Fg1mXhMv4nvvxlB6mUaJc1oFP4UYHvVIIGVeDvTvJree9CCpIplO-VLCl6f_TI_FSRT_0U",
+    "origin": "google-maps",
+    "reason": "capture TikTok avec texte incrusté, 540x960",
+    "decision": "sélection éditoriale"
+  },
+  {
+    "ref": "maps11",
+    "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S4ehJzcwfLQPwcRgKfC55uX2ues0mj4V-qiQ2JGkZKCmwsAuU8bVl6Iu8L4ijNt63JgCq6MaeCYSACq1kkpp9OqzT7E-C_6x0a8ZFeaxUs-rKnUrZ8Oz9lny0hChnyysBxCxeu",
+    "origin": "google-maps",
+    "reason": "720x1280 < 740 px de large (basse résolution)",
+    "decision": "sélection éditoriale"
+  },
+  {
+    "ref": "salle-lustres",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/4c070f6e-4495-445d-9dc3-f98056dac5a4.jpg",
+    "origin": "thefork",
+    "reason": "check:images : doublon de salle-tableaux (distance 0 bits, 1950x2600 conservée)"
+  },
+  {
+    "ref": "fresque-tables",
+    "url": "https://cdn.thefork.com/tf-lab/image/upload/customer/cbdc55ba-b687-4997-ad4a-e693c6df0adf/ffc42454-5b43-43da-869d-6f9a71730155.jpg",
+    "origin": "thefork",
+    "reason": "check:images : doublon de fresque-voiture (distance 0 bits, 1950x2600 conservée)"
+  }
+]

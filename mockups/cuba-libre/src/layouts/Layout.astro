@@ -1,0 +1,72 @@
+---
+import '@/styles/global.css'
+import { site } from '@/data/site'
+
+interface Props {
+  title: string
+  description: string
+  ogImage?: string
+  ogImageAlt?: string
+}
+const { title, description, ogImage, ogImageAlt } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === '1'
+
+// Uniquement des champs vérifiés (nom, adresse, tél., coordonnées, cuisine, carte, horaires, Instagram).
+const dayMap = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: site.name,
+  telephone: site.phone,
+  servesCuisine: 'Latino-américaine',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    postalCode: site.address.zip,
+    addressLocality: site.address.city,
+    addressCountry: site.address.country
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lon },
+  hasMenu: site.links.theforkMenu,
+  acceptsReservations: site.links.thefork,
+  sameAs: [site.links.instagram],
+  openingHoursSpecification: site.hours.flatMap((h, i) =>
+    h.slots.map(([opens, closes]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dayMap[i], opens, closes }))
+  ),
+  ...(ogImage ? { image: ogImage } : {})
+}
+---
+
+<!doctype html>
+<html lang='fr-CH' class='js-off'>
+  <head>
+    <meta charset='utf-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <title>{title}</title>
+    <meta name='description' content={description} />
+    <meta name='robots' content={allowIndex ? 'index, follow' : 'noindex, nofollow'} />
+    <meta name='theme-color' content='#140e1e' />
+    <link rel='canonical' href={canonical} />
+    <link rel='icon' href='/favicon.svg' type='image/svg+xml' />
+    <link rel='icon' href='/favicon-32.png' type='image/png' sizes='32x32' />
+    <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
+    <meta property='og:type' content='website' />
+    <meta property='og:title' content={title} />
+    <meta property='og:description' content={description} />
+    <meta property='og:locale' content='fr_CH' />
+    {ogImage && <meta property='og:image' content={ogImage} />}
+    {ogImage && <meta property='og:image:width' content='1200' />}
+    {ogImage && <meta property='og:image:height' content='630' />}
+    {ogImage && <meta property='og:image:alt' content={ogImageAlt} />}
+    <meta name='twitter:card' content={ogImage ? 'summary_large_image' : 'summary'} />
+    {ogImage && <meta name='twitter:image' content={ogImage} />}
+    <script is:inline>
+      document.documentElement.classList.remove('js-off')
+    </script>
+    <script type='application/ld+json' set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
