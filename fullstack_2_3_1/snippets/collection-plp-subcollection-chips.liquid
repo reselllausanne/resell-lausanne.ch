@@ -129,7 +129,17 @@
     <div
       class="collection-plp-brand-chips__scroller"
       role="region"
-      aria-label="{{ strip_settings.aria_label | default: 'Filtrer par collection' | escape }}"
+      {%- liquid
+        assign rl_subcol_chips_aria = 'Filtrer par collection'
+        if request.locale.iso_code contains 'de'
+          assign rl_subcol_chips_aria = 'Nach Kollektion filtern'
+        elsif request.locale.iso_code contains 'en'
+          assign rl_subcol_chips_aria = 'Filter by collection'
+        else
+          assign rl_subcol_chips_aria = strip_settings.aria_label | default: rl_subcol_chips_aria
+        endif
+      -%}
+      aria-label="{{ rl_subcol_chips_aria | escape }}"
       data-collection-plp-brand-scroller
       data-rl-subcollection-scroller
     >
