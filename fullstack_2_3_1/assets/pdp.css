@@ -1996,3 +1996,273 @@ cross-sell-component {
     color: var(--color-selected-variant-text);
     border-color: var(--color-selected-variant-border);
   }
+
+/* === PDP laptop polish: tight bordered tiles like the collection cards, 360 slider inside the tile === */
+@media (width > 750px) {
+  .product-section--pdp .product-media-gallery-stockx--rounded,
+  .product-section--pdp .product-media-gallery-stockx--rounded .product-media-gallery-stockx__image,
+  .product-section--pdp .product-media-gallery-stockx--rounded .product-media-gallery-stockx__subcard {
+    border-radius: 0;
+  }
+
+  .product-section--pdp .product-media-gallery-stockx__image,
+  .product-section--pdp .product-media-gallery-stockx__subcard {
+    border: 1px solid rgb(0 0 0 / 8%);
+    background: rgb(255 255 255);
+  }
+
+  .product-section--pdp .product-media-gallery-stockx__subgrid {
+    margin-top: 8px;
+    gap: 8px;
+  }
+
+  .product-section--pdp product-360-spin {
+    display: block;
+    position: relative;
+  }
+
+  .product-section--pdp .product-360-spin__slider-wrap {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    width: min(180px, 40%);
+    margin: 0;
+  }
+
+  .product-section--pdp .product-360-spin__hint {
+    left: 12px;
+    bottom: 10px;
+  }
+
+  .product-section--pdp .product-section__product-info .commerce-breadcrumbs {
+    margin-bottom: 40px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .product-section--pdp .product-section__product-info .commerce-breadcrumbs a {
+    color: rgb(0 0 0 / 55%);
+    text-decoration: none;
+  }
+
+  .product-section--pdp .product-section__product-info .commerce-breadcrumbs a:hover {
+    color: rgb(0 0 0);
+    text-decoration: underline;
+  }
+}
+
+/* === PDP: bigger gallery (7 of 12 cols, starts near the left edge like the reference) === */
+@media (width >= 768px) {
+  .product-section--pdp .product-section__medias {
+    grid-column: 1 / 9 !important;
+    margin-left: clamp(16px, 2.5vw, 32px) !important;
+    margin-right: clamp(24px, 3.5vw, 56px) !important;
+  }
+}
+
+/* === PDP tiles = reference geometry (measured on their PDP) ===
+   main tile 475x319 (1.489:1) with padding 35px 66px -> 7.37% / 13.89% of tile width,
+   inner picture 343x249 = 245x178 = 1.376:1 (same ratio we already use).
+   Secondary tiles are square with the picture centred. */
+@media (width > 750px) {
+  .product-section--pdp product-360-spin,
+  .product-section--pdp .product-media-gallery-stockx > .pdp-lightbox-trigger {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 7.37% 13.89%;
+    border: 1px solid rgb(0 0 0 / 8%);
+    background: rgb(255 255 255);
+  }
+
+  .product-section--pdp product-360-spin .product-media-gallery-stockx__image,
+  .product-section--pdp .product-media-gallery-stockx > .pdp-lightbox-trigger .product-media-gallery-stockx__image {
+    border: 0;
+    padding: 0;
+  }
+
+  .product-section--pdp .product-media-gallery-stockx__subcard {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 13.89%;
+  }
+
+  .product-section--pdp .product-media-gallery-stockx__subcard .pdp-lightbox-trigger {
+    display: block;
+    width: 100%;
+  }
+
+  .product-section--pdp .product-media-gallery-stockx__subimage {
+    border: 0;
+  }
+}
+
+/* === PDP final geometry: gallery flush left, exactly half the grid, picture ratio locked to 1.376:1 === */
+@media (width >= 768px) {
+  .product-section--pdp .product-section__medias {
+    grid-column: 1 / 8 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 880px;
+  }
+}
+
+@media (width > 750px) {
+  .product-section--pdp .product-media-gallery-stockx__image,
+  .product-section--pdp .product-media-gallery-stockx__subimage {
+    aspect-ratio: 1.376 / 1 !important;
+    object-fit: contain;
+  }
+}
+
+/* === PDP info column: compact like the reference (no blue fit box, tighter vertical stack) === */
+@media (width >= 768px) {
+  .product-section--pdp .product-section__product-info .commerce-breadcrumbs {
+    margin-bottom: 28px;
+  }
+
+  .product-section--pdp .product-section__product-info {
+    gap: 4px;
+  }
+
+  .product-section--pdp .product-section__product-info h1,
+  .product-section--pdp .product-section__product-info .text-block.h3,
+  .product-section--pdp .product-section__product-info .text-block.h3 p {
+    margin-bottom: 4px;
+  }
+
+  .product-section--pdp .product-section__product-info .product-price-container,
+  .product-section--pdp .product-section__product-info .price-container {
+    margin-bottom: 8px;
+  }
+}
+
+.product-section--pdp .product-section__product-info .rs-size-modal__fit-note-box {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 0;
+  background: rgb(245 245 245);
+  gap: 10px;
+}
+
+.product-section--pdp .product-section__product-info .rs-size-modal__fit-note-inline,
+.product-section--pdp .product-section__product-info .rs-size-modal__fit-note-link {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* === PDP lower rails = landing/collection rules: 80px between blocks, white square bordered tiles === */
+.shopify-section .rl-image-tag-slider.rl-pdp-product-slider,
+.shopify-section .rl-image-tag-slider.rl-pdp-product-slider--first {
+  margin-block: 80px 0 !important;
+  padding-top: 0 !important;
+}
+
+.shopify-section .rl-image-tag-slider.rl-pdp-product-slider .rl-image-tag-slider__media {
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 0;
+}
+
+.shopify-section .rl-image-tag-slider.rl-pdp-product-slider .rl-image-tag-slider__media img.rl-deferred-img {
+  width: 82%;
+  height: 82%;
+  max-width: 82%;
+  max-height: 82%;
+  object-fit: contain;
+  filter: none;
+}
+
+.rl-pdp-recommendations {
+  margin-top: 80px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.rl-pdp-recommendations .product-recommendations__inner {
+  --rl-lower-gutter: var(--page-x);
+  padding-inline: var(--page-x) !important;
+}
+
+.rl-pdp-recommendations .product-card-media-gallery__media {
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rl-pdp-recommendations .product-card-media-gallery__media .product-media {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  --ratio: 1 / 1;
+}
+
+.rl-pdp-recommendations .product-card-media-gallery__media .product-media img {
+  width: 82% !important;
+  height: 82% !important;
+  max-width: 82% !important;
+  max-height: 82% !important;
+  aspect-ratio: unset !important;
+  object-fit: contain !important;
+  background: transparent !important;
+}
+
+/* EXPRESS badge: bolt + text only, no pill border / shadow */
+.product-card-promotional-pictos__picto--express {
+  filter: none !important;
+}
+
+/* === PDP lower rails: exactly 80px between blocks. No hidden section padding / min-height / inner padding === */
+.shopify-section.section-image-tag-slider:has(.rl-pdp-product-slider) {
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.shopify-section .rl-image-tag-slider.rl-pdp-product-slider,
+.shopify-section .rl-image-tag-slider.rl-pdp-product-slider--first {
+  margin-block: 80px 0 !important;
+  padding: 0 !important;
+}
+
+.rl-image-tag-slider.rl-pdp-product-slider .rl-image-tag-slider__base,
+.rl-image-tag-slider.rl-pdp-product-slider .rl-image-tag-slider__inner,
+.rl-image-tag-slider.rl-pdp-product-slider .rl-image-tag-slider__scroller {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Empty "Sélectionné pour toi" (no recommendations): collapse to 0 so the next rail's 80px is the only gap */
+.shopify-section:has(> product-recommendations.rl-pdp-recommendations:not(:has(.product-recommendations__grid))) {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+product-recommendations.rl-pdp-recommendations:not(:has(.product-recommendations__grid)) {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+product-recommendations.rl-pdp-recommendations:not(:has(.product-recommendations__grid)) .product-recommendations__inner {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  min-height: 0 !important;
+}

@@ -2788,14 +2788,12 @@
       {
         "type": "text",
         "id": "facebook_url",
-        "label": "Facebook",
-        "default": "https://www.facebook.com/themefullstack/"
+        "label": "Facebook"
       },
       {
         "type": "text",
         "id": "instagram_url",
-        "label": "Instagram",
-        "default": "https://www.instagram.com/themefullstack/"
+        "label": "Instagram"
       },
       {
         "type": "text",
@@ -2805,8 +2803,7 @@
       {
         "type": "text",
         "id": "youtube_url",
-        "label": "Youtube",
-        "default": "https://www.youtube.com/@themefullstack"
+        "label": "Youtube"
       },
       {
         "type": "text",
@@ -2821,8 +2818,7 @@
       {
         "type": "text",
         "id": "linkedin_url",
-        "label": "LinkedIn",
-        "default": "https://www.linkedin.com/company/themefullstack/"
+        "label": "LinkedIn"
       },
       {
         "type": "text",
@@ -2848,6 +2844,22 @@
         "type": "text",
         "id": "snapchat_url",
         "label": "Snapchat"
+      }
+    ]
+  },
+  {
+    "name": "Resell UX experiments",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Baymard mobile UX v1 — applied filter chips on PLP/search + explicit search submit. Also toggle via ?rl_baymard=1 / ?rl_baymard=0."
+      },
+      {
+        "type": "checkbox",
+        "id": "rl_baymard_ux_v1",
+        "label": "Enable Baymard UX v1 (applied filter chips)",
+        "default": true,
+        "info": "ON = filter chips on PLP/search. Mobile search submit is always on. Force off: ?rl_baymard=0"
       }
     ]
   },

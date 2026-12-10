@@ -252,11 +252,20 @@
                 else
                   assign rl_blog_url = routes.root_url | append: 'blogs/news'
                 endif
+                capture bfcm_cfg
+                  render 'bfcm-config'
+                endcapture
+                assign bfcm_p = bfcm_cfg | strip | split: '|'
+                assign rl_bfcm_url = '/pages/bfcm-acces'
+                if bfcm_p[0] == '1'
+                  assign rl_bfcm_url = '/collections/black-friday'
+                endif
               %}
               <div class="rl-desktop-header__links">
                 <a href="{{ rl_sneakers_url }}" class="rl-desktop-header__link" data-rl-fast-collection-link data-no-locale-lock>{{ premium_sneakers_label }}</a>
                 <a href="{{ rl_streetwear_url }}" class="rl-desktop-header__link" data-rl-fast-collection-link data-no-locale-lock>{{ premium_streetwear_label }}</a>
                 <a href="{{ rl_blog_url }}" class="rl-desktop-header__link">{{ premium_blog_label }}</a>
+                <a href="{{ rl_bfcm_url }}" class="rl-desktop-header__link" data-rl-fast-collection-link data-no-locale-lock>Black Friday</a>
               </div>
             </div>
 

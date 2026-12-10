@@ -2,7 +2,7 @@
 
 > Resell Lausanne is the Swiss online reseller for limited-edition sneakers, premium streetwear and collectibles — 20,000+ authenticated products, based in Lausanne since 2020, shipping Switzerland and Europe with free delivery.
 
-Resell Lausanne helps customers in Switzerland and across Europe buy hard-to-find pairs and streetwear with confidence. Every item is manually authenticated by our Lausanne team before shipment. Standard delivery takes 5–10 business days; selected products offer express delivery in 2–5 business days. Free shipping in Switzerland on orders over 50 CHF, 10 CHF flat rate to Europe. Prices in CHF (Swiss VAT included for domestic orders). Also present on Galaxus (CH) and Decathlon marketplace.
+Resell Lausanne helps customers in Switzerland and across Europe buy hard-to-find pairs and streetwear with confidence. Every item is manually authenticated by our Lausanne team before shipment. Express delivery takes 2–5 business days. Free shipping in Switzerland on orders over 50 CHF, 10 CHF flat rate to Europe. Prices in CHF (Swiss VAT included for domestic orders). Also present on Galaxus (CH) and Decathlon marketplace.
 
 ## Core catalog
 
@@ -60,9 +60,8 @@ Each brand has a dedicated collection page. Use search or brand pages to narrow 
 
 ### Ordering & fulfillment
 - Most products are sourced on demand from a network of professional resellers and partners (Switzerland, Europe, international).
-- Standard delivery: 5–10 business days (Switzerland and Europe).
-- Express delivery: 2–5 business days on selected products only.
-- Free shipping in Switzerland on orders over 50 CHF (flat fee below threshold). Flat fee of 10 CHF to Europe. Carriers: La Poste Suisse, DHL, FedEx or equivalent depending on destination.
+- Express delivery: 2–5 business days in Switzerland (about 2 more days in Europe) on selected products, with a surcharge.
+- Free shipping in Switzerland on orders over 50 CHF (7 CHF below). Europe: 30 CHF (France: 10 EUR), free from 250 CHF. Carriers: La Poste Suisse, DHL, FedEx or equivalent depending on destination.
 - Orders outside Switzerland: local VAT, customs or import fees may apply and are borne by the customer.
 
 ### Payment
@@ -73,9 +72,8 @@ Each brand has a dedicated collection page. Use search or brand pages to narrow 
 ### Returns & exchanges
 - Return or size-exchange requests accepted within 14 calendar days of receipt.
 - Item must be unworn, with original box, tags and accessories.
-- Returns for convenience (wrong size, change of mind) are refunded as store credit, not to the original payment method.
-- Sale, Soldes 48h, clearance, archive and promotional (compare-at) purchases: no voluntary return, exchange or store credit.
-- A 10% fee applies on accepted exchanges and store-credit returns (except Resell Lausanne error or proven defect).
+- Returns for convenience (wrong size, change of mind), footwear and eligible clothing, within 14 calendar days of receipt: refund to the original payment method with a 5% fee, or store credit for the item amount + 5% with no fee. Return label paid by the customer. EU customers: full refund (14-day right of withdrawal), without the 5% fee.
+- Not eligible for voluntary return: sale items (Soldes, Soldes 48h), clearance / warehouse items, items over CHF 650, and the other exclusions of the return policy.
 - No shipment without prior approval — use https://www.resell-lausanne.ch/pages/demande-retour
 
 ### Promotions

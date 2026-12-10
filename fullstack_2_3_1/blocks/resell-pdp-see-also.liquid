@@ -5,18 +5,19 @@
 
 {% stylesheet %}
   .rl-pdp-explore {
-    margin-top: 8px;
-    padding-top: 20px;
-    border-top: 1px solid rgb(0 0 0 / 8%);
+    margin-top: 80px;
+    padding-top: 0;
+    border-top: 0;
+    max-width: 100%;
   }
 
   .rl-pdp-explore__label {
-    margin: 0 0 10px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgb(0 0 0 / 55%);
+    margin: 0 0 20px;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    color: rgb(8 8 8);
   }
 
   .rl-pdp-explore__list {
@@ -32,9 +33,9 @@
     display: inline-flex;
     align-items: center;
     min-height: 32px;
-    padding: 6px 12px;
+    padding: 8px 14px;
     border: 1px solid rgb(0 0 0 / 12%);
-    border-radius: 999px;
+    border-radius: 2px;
     color: inherit;
     font-size: 0.8125rem;
     line-height: 1.2;
@@ -49,8 +50,9 @@
 
   .rl-pdp-explore__link--cta {
     border-color: rgb(0 0 0 / 85%);
-    font-weight: 600;
+    font-weight: 500;
   }
+
 {% endstylesheet %}
 
 {% schema %}

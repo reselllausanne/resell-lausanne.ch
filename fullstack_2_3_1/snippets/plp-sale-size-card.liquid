@@ -1,0 +1,56 @@
+{%- doc -%}
+  Compact PLP card for ?view=plp-sale-size-cards fill cache.
+  Mirrors main grid structure enough for base-plp.css (media + title + price).
+
+  @param {product} product
+  @param {string} [offer_sizes] - CSV from plp-sale-offer-sizes
+{%- enddoc -%}
+{%- liquid
+  assign plp_card_product = product
+  assign plp_card_sizes = offer_sizes | default: '' | strip
+-%}
+{%- capture rs_has_real_media -%}
+  {%- render 'rs-product-has-real-media', product: plp_card_product -%}
+{%- endcapture -%}
+{%- if plp_card_product != blank and rs_has_real_media != blank -%}
+  <div
+    class="plp-card-slot"
+    data-plp-card-slot
+    data-plp-offer-sizes="{{ plp_card_sizes | escape }}"
+    data-product-handle="{{ plp_card_product.handle | escape }}"
+  >
+    <product-card
+      class="product-card"
+      style="--gap: 15px;"
+      data-product-url="{{ plp_card_product.url }}"
+    >
+      <product-card-media-gallery class="product-card-media-gallery-block">
+        <a
+          href="{{ plp_card_product.url }}"
+          class="product-card-media-gallery__link product-card-media-gallery__media product-card-media-gallery__media--rounded"
+          aria-label="{{ plp_card_product.title | escape }}"
+        >
+          {%- assign featured_media = plp_card_product.featured_media -%}
+          {%- if featured_media != blank -%}
+            {%- render 'product-media',
+              alt_fallback: plp_card_product.title,
+              media: featured_media,
+              show_video: false,
+              ratio: '1 / 1',
+              loading: 'lazy',
+              fetchpriority: 'low',
+              preload: false,
+              decoding: 'async',
+              image_width: 600,
+              widths: '240,360,500,700',
+              sizes: '(min-width: 1000px) 20vw, (min-width: 750px) 30vw, 48vw'
+            -%}
+          {%- endif -%}
+        </a>
+        {% render 'product-card-promotional-pictos', product: plp_card_product %}
+      </product-card-media-gallery>
+      {% render 'product-card-plp-brand', product: plp_card_product %}
+      {% render 'product-card-plp-price', product: plp_card_product %}
+    </product-card>
+  </div>
+{%- endif -%}

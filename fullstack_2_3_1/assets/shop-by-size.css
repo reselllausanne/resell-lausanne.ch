@@ -1,0 +1,281 @@
+/* Shop by Size — Express 48H rail markup + size overlay.
+   Reuses .rl-image-tag-slider brand_rail CSS when that section is on-page;
+   self-contained fallbacks below keep the rail usable alone. */
+
+.rl-shop-size-rail {
+  margin-top: var(--rl-shop-size-pad-top, 16px);
+  margin-bottom: var(--rl-shop-size-pad-bottom, 28px);
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__base {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  padding-left: clamp(24px, 6vw, 128px);
+  padding-right: clamp(24px, 6vw, 128px);
+}
+
+@media screen and (min-width: 768px) {
+  .rl-shop-size-rail .rl-image-tag-slider__base {
+    padding-left: clamp(48px, 8vw, 128px);
+    padding-right: clamp(48px, 8vw, 128px);
+  }
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__inner {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__head,
+.rl-shop-size-rail .rl-shop-size-rail__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.rl-shop-size-rail__headCopy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.rl-shop-size-rail__eyebrow {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #080808;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__heading {
+  margin: 0;
+  min-width: 0;
+  font-size: clamp(1.65rem, 4vw, 2.15rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.rl-shop-size-rail__subheading {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  font-weight: 400;
+  color: #555;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__headActions {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__voir-plus {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__railArrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__railBtn {
+  box-sizing: border-box;
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  min-height: 45px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #080808;
+  cursor: pointer;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__railBtn .icon {
+  font-size: 20px;
+  font-weight: 300;
+  color: #080808;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__railBtn:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__railBtn:disabled .icon {
+  color: #666;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+  container-type: inline-size;
+  container-name: rl-shop-size-rail;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--rl-rail-gap, 16px);
+  min-width: unset;
+  width: max-content;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__item {
+  flex: 0 0 calc((100cqi - var(--rl-rail-gap, 16px)) * 0.66);
+  max-width: calc((100cqi - var(--rl-rail-gap, 16px)) * 0.66);
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 750px) {
+  .rl-shop-size-rail .rl-image-tag-slider__item {
+    flex: 0 0
+      calc(
+        (100cqi - (var(--rl-desktop-cols, 4) - 1) * var(--rl-rail-gap, 16px)) /
+          var(--rl-desktop-cols, 4)
+      );
+    max-width: calc(
+      (100cqi - (var(--rl-desktop-cols, 4) - 1) * var(--rl-rail-gap, 16px)) /
+        var(--rl-desktop-cols, 4)
+    );
+  }
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__card,
+.rl-shop-size-rail .rl-shop-size-rail__card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: 8%;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 0;
+  background: #fff;
+}
+
+/* Corner deal badge — matches rl-picto-sales black chip language */
+.rl-shop-size-rail__deal-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: #080808;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 12%));
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__media img.rl-deferred-img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.rl-shop-size-rail .rl-image-tag-slider__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(140deg, #f2f2f2 0%, #e7e7e7 100%);
+}
+
+/* Large EU size number centered on product image */
+.rl-shop-size-rail__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-size: clamp(2.75rem, 9vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  color: #080808;
+  text-shadow:
+    0 0 12px rgb(255 255 255 / 85%),
+    0 1px 0 rgb(255 255 255 / 70%);
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-shop-size-rail .rl-image-tag-slider__scroller {
+    scroll-snap-type: none;
+  }
+}

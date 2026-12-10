@@ -6,8 +6,8 @@
   Skips merchandising / catch-all buckets so a more specific collection wins.
 {% endcomment %}
 {% liquid
-  assign best_depth = 0
   assign best_handle = ''
+  assign rl_breadcrumb_candidates = ''
   assign skip_merch = 'all,frontpage,express-delivery,nouveautes,soldes,soldes-48h,liquidation,archive' | split: ','
 
   for coll in product.collections
@@ -38,20 +38,18 @@
         assign lookup_handle = 'vetement-travis'
     endcase
 
+    assign rl_breadcrumb_candidates = rl_breadcrumb_candidates | append: lookup_handle | append: '|'
+  endfor
+
+  if rl_breadcrumb_candidates != blank
     capture taxonomy_payload
-      render 'breadcrumb-taxonomy-map', primary_collection_handle: lookup_handle
+      render 'breadcrumb-taxonomy-map', candidate_handles: rl_breadcrumb_candidates
     endcapture
     assign taxonomy_payload = taxonomy_payload | strip
-
     if taxonomy_payload contains '###'
-      assign taxonomy_labels_path = taxonomy_payload | split: '###' | first | strip
-      assign taxonomy_depth = taxonomy_labels_path | split: '|' | size
-      if taxonomy_depth > best_depth
-        assign best_depth = taxonomy_depth
-        assign best_handle = lookup_handle
-      endif
+      assign best_handle = taxonomy_payload | split: '###' | last | split: '|' | last | strip
     endif
-  endfor
+  endif
 
   if best_handle == blank
     assign infer_vendor_handle = product.vendor | handleize

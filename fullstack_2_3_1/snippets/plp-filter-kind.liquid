@@ -1,0 +1,22 @@
+{%- doc -%}
+  Classify a storefront filter for sale PLP allowlisting.
+  Output: size | brand | gender | other
+
+  @param {object} filter
+{%- enddoc -%}
+{%- liquid
+  assign plp_fk = 'other'
+  assign plp_pn = filter.param_name | default: '' | downcase
+  assign plp_lbl = filter.label | default: '' | downcase
+
+  if filter.type == 'price_range' or plp_lbl == 'prix' or plp_lbl == 'price' or plp_lbl == 'preis'
+    assign plp_fk = 'other'
+  elsif plp_pn contains 'option.size' or plp_pn contains 'option.taille' or plp_lbl == 'size' or plp_lbl == 'taille' or plp_lbl == 'größe' or plp_lbl == 'grosse' or plp_lbl == 'taglia' or plp_lbl == 'rozmiar'
+    assign plp_fk = 'size'
+  elsif plp_pn contains 'vendor' or plp_lbl == 'marque' or plp_lbl == 'brand' or plp_lbl == 'vendor' or plp_lbl == 'marke' or plp_lbl == 'marca'
+    assign plp_fk = 'brand'
+  elsif plp_pn contains 'gender' or plp_pn contains 'sexe' or plp_pn contains 'audience' or plp_lbl == 'genre' or plp_lbl == 'gender' or plp_lbl == 'sexe' or plp_lbl == 'audience' or plp_lbl contains 'femme' or plp_lbl contains 'homme' or plp_lbl contains 'woman' or plp_lbl contains 'women' or plp_lbl == 'men' or plp_lbl == 'man'
+    assign plp_fk = 'gender'
+  endif
+-%}
+{{- plp_fk -}}

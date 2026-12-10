@@ -596,11 +596,10 @@
                 </div>
               {% endif %}
 
-              <p class="rs-cart__alma-mention rs-cart__checkout-alma">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-                {{ cart_alma_label }}
+              <p class="rs-cart__alma-mention rs-cart__checkout-alma" style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;text-align:center">
+                <span>{%- case locale_base -%}{%- when 'fr' -%}Paiement en 3 fois sans frais avec{%- when 'de' -%}Zahlung in 3 Raten ohne Zinsen mit{%- when 'it' -%}Pagamento in 3 rate senza interessi con{%- when 'pl' -%}Płatność w 3 ratach bez odsetek z{%- else -%}Pay in 3 installments, interest-free, with{%- endcase -%}</span>
+                <img src="{{ 'cembra-pay-logo.svg' | asset_url }}" alt="Cembra Pay" width="86" height="16" loading="lazy" style="height:16px;width:auto;display:block">
               </p>
-              {% render 'resell-powerpay-cgv-link' %}
             </div>
 
             <div class="rs-cart__reinsurance">
@@ -624,7 +623,7 @@
                   {{ cart_reassurance_authentic }}
                 </li>
               </ul>
-              {% render 'rs-trust-badge', size: 'small', sub_format: 'compact', link: false, class: 'rs-cart__trust-badge' %}
+              {% render 'rs-trust-badge', size: 'small', sub_format: 'compact', rating: 4.5, count: 1200, link: false, class: 'rs-cart__trust-badge' %}
             </div>
 
             {% content_for 'block', type: '_cart-footer-blocks', id: 'cart_footer_blocks' %}

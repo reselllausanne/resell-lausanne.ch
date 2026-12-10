@@ -114,12 +114,17 @@
     }
 
     .main-search .main-search__search-bar--mobile-only {
-      --rl-mobile-search-sticky-height: 110px;
+      /* logo 32 + gap 6 + field 44 + pad 6 ≈ 88; JS syncs exact */
+      --rl-mobile-search-sticky-height: 88px;
+      border-bottom: 0;
     }
 
     .main-search .main-collection__toolbar-sheet {
-      top: var(--rl-mobile-search-sticky-height, 110px);
+      top: var(--rl-mobile-search-sticky-height, 88px);
       z-index: 40;
+      border-top: 1px solid #ebebeb;
+      margin-top: 0 !important;
+      padding-top: 0 !important;
     }
 
     .main-search__search-input-shell,
@@ -127,8 +132,9 @@
       width: 100% !important;
       max-width: none !important;
       margin: 0 !important;
-      min-height: 117px;
-      padding: 16px 24px 20px !important;
+      min-height: 0;
+      padding: 6px 16px 0 !important;
+      gap: 6px;
       box-sizing: border-box;
     }
 
@@ -141,25 +147,45 @@
     }
 
     .main-search__input-wrap {
-      height: 47px;
+      height: 44px;
     }
 
     .main-search__input {
       font-size: 0.8125rem;
-      padding-top: 14px;
-      padding-bottom: 14px;
+      padding: 0 72px 0 14px;
+      height: 100%;
+      box-sizing: border-box;
     }
 
-    /* Results: keep logo (wethenew-style), slightly tighter chrome below it. */
+    /* Results: flush search → toolbar (no white seam) */
     .main-search--has-results .main-search__search-input-shell,
     .main-search--has-results .main-search__search-block {
       min-height: 0;
-      gap: 12px;
-      padding: 10px var(--page-x, 24px) 12px !important;
+      gap: 6px;
+      padding: 6px 16px 0 !important;
+    }
+
+    .main-search--has-results .main-search__mobile-logo {
+      height: 32px;
+    }
+
+    .main-search--has-results .main-search__mobile-logo-text {
+      font-size: 1.375rem;
     }
 
     .main-search--has-results .main-search__input-wrap {
       height: 44px;
+      margin: 0 !important;
+    }
+
+    /* Single hairline under field = toolbar border-top only */
+    .main-search--has-results .main-search__search-bar--mobile-only {
+      padding-bottom: 0;
+    }
+
+    .main-search--has-results .main-collection__results-root {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
     }
   }
 
@@ -192,64 +218,6 @@
     }
   }
 
-  /* Card image: 1:1 ratio box, contain (not zoom/crop) */
-  .main-search__products-grid .product-card-media-gallery-block,
-  .main-search__products-grid product-card-media-gallery.product-card-media-gallery-block {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .main-search__products-grid .product-card-media-gallery__media {
-    aspect-ratio: 1 / 1;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    background: #f5f5f5;
-    border: 0;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .main-search__products-grid .product-card-media-gallery__media .product-media {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    --ratio: 1 / 1;
-    aspect-ratio: unset;
-    background: transparent;
-  }
-
-  .main-search__products-grid .product-card-media-gallery__media .product-media img {
-    aspect-ratio: unset !important;
-    width: 82% !important;
-    height: 82% !important;
-    max-width: 82% !important;
-    max-height: 82% !important;
-    object-fit: contain !important;
-    display: block;
-  }
-
-  .main-search__products-grid .product-card-media-gallery .splide__slide {
-    height: auto;
-  }
-
-  .main-search__products-grid .product-card-media-gallery .splide__arrows {
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
-  .main-search__products-grid .product-card:hover .product-card-media-gallery .splide__arrows {
-    opacity: 1;
-  }
-
   @media (max-width: 767.98px) {
     body.template-search .main-search:not(.main-search--has-results) .main-search__content.main-collection__inner {
       padding-top: 0 !important;
@@ -273,28 +241,27 @@
     display: flex;
     align-items: center;
     width: 100%;
-    border: 1px solid #e0e0e0;
+    height: 44px;
+    border: 1px solid #ccc;
     border-radius: 4px;
     background: #fff;
     color-scheme: light;
-    transition: border-color 0.15s ease;
+    box-sizing: border-box;
   }
 
   .main-search__input-wrap:focus-within {
     border-color: #080808;
   }
 
+  /* Legacy left icon — unused after Baymard icon-submit */
   .main-search__input-icon {
-    position: absolute;
-    left: 12px;
-    font-size: 20px;
-    color: #666;
-    pointer-events: none;
+    display: none !important;
   }
 
   .main-search__input {
     width: 100%;
-    padding: 13px 16px 13px 40px;
+    height: 100%;
+    padding: 0 72px 0 14px;
     border: 0;
     border-radius: 4px;
     background: #fff;
@@ -305,6 +272,88 @@
     color-scheme: light;
     outline: none;
     -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+  }
+
+  /* Kill native clear — custom × left of ghost submit (no overlap) */
+  .main-search__input::-webkit-search-decoration,
+  .main-search__input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+
+  .main-search__clear {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #999;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .main-search__clear[hidden] {
+    display: none !important;
+  }
+
+  .main-search__clear:hover,
+  .main-search__clear:focus-visible {
+    color: #080808;
+  }
+
+  .main-search__clear:focus-visible {
+    outline: 2px solid #080808;
+    outline-offset: 1px;
+  }
+
+  /* Ghost submit — Baymard adjacent, header-pattern, no fat CTA */
+  .main-search__submit {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
+    z-index: 2;
+    pointer-events: auto;
+  }
+
+  .main-search__submit svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  .main-search__submit:hover,
+  .main-search__submit:focus-visible {
+    color: #080808;
+    background: transparent;
+  }
+
+  .main-search__submit:focus-visible {
+    outline: 2px solid #080808;
+    outline-offset: 1px;
   }
 
   .main-search__input::placeholder {

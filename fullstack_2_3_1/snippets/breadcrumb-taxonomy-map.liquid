@@ -1,7 +1,20 @@
 {%- liquid
-  assign h = primary_collection_handle | default: '' | strip | handleize
-  assign breadcrumb_labels = ''
-  assign breadcrumb_handles = ''
+  assign rl_input_candidates = candidate_handles | default: '' | strip
+  if rl_input_candidates == blank
+    assign rl_input_candidates = primary_collection_handle | default: '' | strip
+  endif
+  assign rl_candidate_items = rl_input_candidates | split: '|'
+  assign rl_best_labels = ''
+  assign rl_best_handles = ''
+  assign rl_best_depth = 0
+
+  for rl_candidate in rl_candidate_items
+    assign h = rl_candidate | strip | handleize
+    if h == blank
+      continue
+    endif
+    assign breadcrumb_labels = ''
+    assign breadcrumb_handles = ''
 
   case h
     when 'nike'
@@ -528,7 +541,11 @@
     assign breadcrumb_handles = 'active|performance-basket|performance-basketball-bags|' | append: h
   endif
 
-  if breadcrumb_labels == blank and h contains 'basketball-' and h != 'performance-basket' and h != 'retro-basket' and h != 'chaussure-de-basket' and h != 'performance-basketball-bags' and h contains '-performance-basketball-bags' == false
+  assign perf_bk_skip = false
+  if h contains '-performance-basketball-bags'
+    assign perf_bk_skip = true
+  endif
+  if breadcrumb_labels == blank and h contains 'basketball-' and h != 'performance-basket' and h != 'retro-basket' and h != 'chaussure-de-basket' and h != 'performance-basketball-bags' and perf_bk_skip == false
     assign perf_bk_brand_slug = h | remove: 'basketball-'
     capture perf_bk_brand_map_raw
       render 'perf-basketball-brand-map'
@@ -548,5 +565,18 @@
     assign breadcrumb_labels = 'Active|Performance Basketball|' | append: perf_bk_brand_label
     assign breadcrumb_handles = 'active|performance-basket|' | append: h
   endif
+
+    if breadcrumb_labels != blank
+      assign rl_depth = breadcrumb_labels | split: '|' | size
+      if rl_depth > rl_best_depth
+        assign rl_best_depth = rl_depth
+        assign rl_best_labels = breadcrumb_labels
+        assign rl_best_handles = breadcrumb_handles
+      endif
+    endif
+  endfor
+
+  assign breadcrumb_labels = rl_best_labels
+  assign breadcrumb_handles = rl_best_handles
 -%}
 {%- if breadcrumb_labels != blank -%}{{ breadcrumb_labels }}###{{ breadcrumb_handles }}{%- endif -%}

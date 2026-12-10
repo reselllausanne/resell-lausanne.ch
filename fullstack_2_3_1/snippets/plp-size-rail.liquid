@@ -1,0 +1,224 @@
+{%- comment -%}
+  Size chips on PLP (rail — mobile / when no desktop sidebar).
+  Non-sale: core EU 36–46 (+ active) visible; numeric remainder behind “show more”.
+  Sale/BFCM: visibility = offer map > 0, no EU range hardcode.
+    Before map → active only + sparse pending.
+    After JS hydrate (?view=plp-sale-size-map) → ONLY sizes with available
+    48h/compare-at variants (map[size] > 0). Creates chips for map keys
+    missing from Shopify facets. No Voir plus. Bucket junk-label reject only.
+  @param {object} filters_source - collection
+  @param {string} [sale_size_counts] - optional precomputed map
+{%- endcomment -%}
+{%- liquid
+  assign plp_size_filter = nil
+  for filter in filters_source.filters
+    assign plp_pn = filter.param_name | default: '' | downcase
+    assign plp_lbl = filter.label | default: '' | downcase
+    if plp_pn contains 'option.size' or plp_pn contains 'option.taille' or plp_lbl == 'size' or plp_lbl == 'taille' or plp_lbl == 'größe' or plp_lbl == 'grosse' or plp_lbl == 'taglia' or plp_lbl == 'rozmiar'
+      assign plp_size_filter = filter
+      break
+    endif
+  endfor
+
+  assign sale_size_counts = sale_size_counts | default: plp_sale_size_counts | default: '' | strip
+  assign plp_h = filters_source.handle | default: collection.handle | default: '' | downcase
+  assign is_sale_size_rail = false
+  if plp_h == 'soldes' or plp_h == 'soldes-48h' or plp_h == 'express-delivery' or plp_h == 'black-friday' or plp_h == 'bfcm'
+    assign is_sale_size_rail = true
+  endif
+  assign use_gated_size_map = false
+  if is_sale_size_rail and sale_size_counts != blank
+    assign use_gated_size_map = true
+  endif
+-%}
+{%- if plp_size_filter != blank -%}
+  {%- liquid
+    assign plp_size_more_count = 0
+    for value in plp_size_filter.values
+      assign display_count = value.count
+      assign hide_size = false
+      if use_gated_size_map
+        capture gated_raw
+          render 'plp-sale-size-count-get', map: sale_size_counts, value: value.value, label: value.label
+        endcapture
+        assign gated_raw = gated_raw | strip
+        assign gated_n = 0
+        if gated_raw != blank
+          assign gated_n = gated_raw | plus: 0
+        endif
+        if gated_n == 0 and value.active == false
+          assign hide_size = true
+        endif
+        assign display_count = gated_n
+      elsif is_sale_size_rail
+        # Pre-map: hide all except active. JS builds from offer map.
+        assign display_count = blank
+        if value.active == false
+          assign hide_size = true
+        endif
+      endif
+      if hide_size == false and is_sale_size_rail == false and display_count == 0 and value.active == false
+        assign hide_size = true
+      endif
+      if hide_size
+        continue
+      endif
+      capture plp_bucket
+        render 'plp-size-bucket', label: value.label, active: value.active
+      endcapture
+      assign plp_bucket = plp_bucket | strip
+      if plp_bucket == 'junk' and value.active == false
+        continue
+      endif
+      if plp_bucket == 'more' and is_sale_size_rail == false
+        assign plp_size_more_count = plp_size_more_count | plus: 1
+      endif
+    endfor
+
+    assign plp_size_show_more = false
+    if is_sale_size_rail == false and plp_size_more_count >= 2
+      assign plp_size_show_more = true
+    endif
+  -%}
+  <div
+    class="plp-size-rail"
+    data-ref="plp-size-rail"
+    data-plp-size-rail
+    {% if is_sale_size_rail %}
+      data-plp-sale-size-rail="true"
+      data-plp-size-param="{{ plp_size_filter.param_name | escape }}"
+      {% if use_gated_size_map == false %}data-plp-sale-map-pending="true"{% endif %}
+    {% endif %}
+  >
+    <span class="plp-size-rail__label">{{ plp_size_filter.label }}</span>
+    <ul class="plp-size-rail__list">
+      {%- for value in plp_size_filter.values -%}
+        {%- liquid
+          assign display_count = value.count
+          assign hide_size = false
+          if use_gated_size_map
+            capture gated_raw
+              render 'plp-sale-size-count-get', map: sale_size_counts, value: value.value, label: value.label
+            endcapture
+            assign gated_raw = gated_raw | strip
+            assign gated_n = 0
+            if gated_raw != blank
+              assign gated_n = gated_raw | plus: 0
+            endif
+            if gated_n == 0 and value.active == false
+              assign hide_size = true
+            endif
+            assign display_count = gated_n
+          elsif is_sale_size_rail
+            assign display_count = blank
+            if value.active == false
+              assign hide_size = true
+            endif
+          endif
+          if hide_size == false and is_sale_size_rail == false and display_count == 0 and value.active == false
+            assign hide_size = true
+          endif
+        -%}
+        {%- if hide_size -%}{%- continue -%}{%- endif -%}
+        {%- capture plp_bucket -%}
+          {%- render 'plp-size-bucket', label: value.label, active: value.active -%}
+        {%- endcapture -%}
+        {%- assign plp_bucket = plp_bucket | strip -%}
+        {%- if plp_bucket == 'junk' and value.active == false -%}{%- continue -%}{%- endif -%}
+        {%- if plp_bucket == 'more' and plp_size_show_more -%}{%- continue -%}{%- endif -%}
+        {%- if is_sale_size_rail -%}
+          {%- assign plp_bucket = 'offer' -%}
+        {%- endif -%}
+        <li
+          data-plp-size-chip
+          data-size-value="{{ value.value | escape }}"
+          data-size-label="{{ value.label | escape }}"
+          data-plp-size-bucket="{{ plp_bucket }}"
+          {% if is_sale_size_rail %}data-plp-sale-size="true"{% endif %}
+        >
+          <a
+            class="plp-size-rail__chip{% if value.active %} is-active{% endif %}"
+            href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}"
+            {% if value.active %}aria-pressed="true"{% else %}aria-pressed="false"{% endif %}
+          >
+            {{ value.label }}
+            {%- if display_count != blank -%}
+              <span class="plp-size-rail__count" data-plp-size-count>({{ display_count }})</span>
+            {%- elsif is_sale_size_rail -%}
+              <span class="plp-size-rail__count" data-plp-size-count hidden></span>
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+      {%- if is_sale_size_rail and use_gated_size_map == false -%}
+        <li class="plp-size-rail__pending" data-plp-sale-size-pending aria-hidden="true"></li>
+        <li class="plp-size-rail__pending" data-plp-sale-size-pending aria-hidden="true"></li>
+        <li class="plp-size-rail__pending" data-plp-sale-size-pending aria-hidden="true"></li>
+      {%- endif -%}
+    </ul>
+    {%- if plp_size_show_more -%}
+      <details class="plp-size-rail__more" data-plp-size-more>
+        <summary class="plp-size-rail__more-toggle">
+          <span class="plp-size-rail__more-label plp-size-rail__more-label--closed" data-plp-size-more-count="{{ plp_size_more_count }}">
+            {{ 'collections.filters.show_more_sizes' | t: count: plp_size_more_count }}
+          </span>
+          <span class="plp-size-rail__more-label plp-size-rail__more-label--open">
+            {{ 'collections.filters.show_less_sizes' | t }}
+          </span>
+        </summary>
+        <ul class="plp-size-rail__list plp-size-rail__list--more">
+          {%- for value in plp_size_filter.values -%}
+            {%- liquid
+              assign display_count = value.count
+              assign hide_size = false
+              if display_count == 0 and value.active == false
+                assign hide_size = true
+              endif
+            -%}
+            {%- if hide_size -%}{%- continue -%}{%- endif -%}
+            {%- capture plp_bucket -%}
+              {%- render 'plp-size-bucket', label: value.label, active: value.active -%}
+            {%- endcapture -%}
+            {%- assign plp_bucket = plp_bucket | strip -%}
+            {%- if plp_bucket == 'junk' -%}{%- assign plp_bucket = 'more' -%}{%- endif -%}
+            {%- if plp_bucket != 'more' -%}{%- continue -%}{%- endif -%}
+            <li
+              data-plp-size-chip
+              data-size-value="{{ value.value | escape }}"
+              data-size-label="{{ value.label | escape }}"
+              data-plp-size-bucket="{{ plp_bucket }}"
+            >
+              <a
+                class="plp-size-rail__chip{% if value.active %} is-active{% endif %}"
+                href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}"
+                {% if value.active %}aria-pressed="true"{% else %}aria-pressed="false"{% endif %}
+              >
+                {{ value.label }}
+                {%- if display_count != blank -%}
+                  <span class="plp-size-rail__count" data-plp-size-count>({{ display_count }})</span>
+                {%- endif -%}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </details>
+    {%- endif -%}
+  </div>
+{%- elsif is_sale_size_rail -%}
+  {%- comment -%} No Shopify Size facet yet — JS still hydrates from offer map. {%- endcomment -%}
+  <div
+    class="plp-size-rail"
+    data-ref="plp-size-rail"
+    data-plp-size-rail
+    data-plp-sale-size-rail="true"
+    data-plp-size-param="filter.v.option.size"
+    data-plp-sale-map-pending="true"
+  >
+    <span class="plp-size-rail__label">Size</span>
+    <ul class="plp-size-rail__list">
+      <li class="plp-size-rail__pending" data-plp-sale-size-pending aria-hidden="true"></li>
+      <li class="plp-size-rail__pending" data-plp-sale-size-pending aria-hidden="true"></li>
+      <li class="plp-size-rail__pending" data-plp-sale-size-pending aria-hidden="true"></li>
+    </ul>
+  </div>
+{%- endif -%}

@@ -1,0 +1,44 @@
+{%- doc -%}
+  Precompute sale gate params once per page.
+  Output: `mode===sizes===genders`
+  sizes/genders = `|value|value|` (downcase). Empty sizes/genders = no facet constraint.
+
+  @param {collection} collection
+{%- enddoc -%}
+{%- liquid
+  assign plp_p_handle = collection.handle | default: '' | downcase
+  assign plp_p_mode = ''
+  if plp_p_handle == 'soldes' or plp_p_handle == 'soldes-48h' or plp_p_handle == 'express-delivery'
+    assign plp_p_mode = 'delivery_48h'
+  elsif plp_p_handle == 'black-friday' or plp_p_handle == 'bfcm'
+    assign plp_p_mode = 'compare_at'
+  endif
+
+  assign plp_p_sizes = ''
+  assign plp_p_genders = ''
+  if plp_p_mode != blank and collection != blank
+    for filter in collection.filters
+      capture plp_kind
+        render 'plp-filter-kind', filter: filter
+      endcapture
+      assign plp_kind = plp_kind | strip
+      if plp_kind == 'size' and filter.active_values.size > 0
+        for active in filter.active_values
+          assign want = active.value | default: active.label | append: '' | strip
+          if want != blank
+            assign plp_p_sizes = plp_p_sizes | append: '|' | append: want | append: '|'
+          endif
+        endfor
+      endif
+      if plp_kind == 'gender' and filter.active_values.size > 0
+        for active in filter.active_values
+          assign want = active.value | default: active.label | append: '' | strip | downcase
+          if want != blank
+            assign plp_p_genders = plp_p_genders | append: '|' | append: want | append: '|'
+          endif
+        endfor
+      endif
+    endfor
+  endif
+-%}
+{{- plp_p_mode -}}==={{- plp_p_sizes -}}==={{- plp_p_genders -}}

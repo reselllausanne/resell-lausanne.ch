@@ -35,18 +35,14 @@
             {%- continue -%}
           {%- endif -%}
           {%- liquid
-            capture list_price_snapshot
-              render 'rs-product-price-snapshot', product: product
-            endcapture
-            assign list_price_parts = list_price_snapshot | strip | split: '|'
-            if list_price_parts[8] != '1'
+            assign list_offer_price = product.price | default: 0
+            if list_offer_price <= 0
               continue
             endif
             assign schema_item_index = schema_item_index | plus: 1
             assign list_position = paginate.current_offset | plus: schema_item_index
             assign list_product_url = request.origin | append: product.url
             assign list_image = product.featured_media.preview_image | image_url: width: 1200 | prepend: 'https:'
-            assign list_offer_price = list_price_parts[2] | plus: 0
           -%}
           {%- unless schema_item_index == 1 -%},{%- endunless -%}
           {

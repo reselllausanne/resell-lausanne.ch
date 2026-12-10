@@ -5,8 +5,28 @@
 {%- if template.name == 'collection' or template.name == 'search' -%}
   <script src="{{ 'rl-search-grid-perf.js' | asset_url }}" defer></script>
 {%- endif -%}
-{%- if template.name == 'collection' or template.name == 'index' -%}
+{%- if template.name == 'collection' -%}
   <script src="{{ 'rl-collection-chip-nav.js' | asset_url }}" defer></script>
+{%- elsif template.name == 'index' -%}
+  <script>
+    (function () {
+      if (window.__rlChipNavQueued) return;
+      window.__rlChipNavQueued = true;
+      var src = {{ 'rl-collection-chip-nav.js' | asset_url | json }};
+      function load() {
+        if (window.__rlChipNavLoaded) return;
+        window.__rlChipNavLoaded = true;
+        var s = document.createElement('script');
+        s.src = src;
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+      document.addEventListener('pointerdown', load, { once: true, passive: true });
+      window.addEventListener('scroll', load, { once: true, passive: true });
+      if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 2500 });
+      else setTimeout(load, 2500);
+    })();
+  </script>
 {%- endif -%}
 
 <script type="importmap">
@@ -46,22 +66,33 @@
 {%- elsif template.name == 'product' -%}
   <script type="module">
     (function () {
-      var loaded = false;
+      var loadedCard = false;
+      var loadedPrice = false;
       function loadPdpCardModule() {
-        if (loaded) return;
-        loaded = true;
+        if (loadedCard) return;
+        loadedCard = true;
         import({{ 'product-card.js' | asset_url | json }});
       }
-      document.addEventListener('pointerdown', loadPdpCardModule, { once: true, passive: true });
+      function loadPdpPriceModule() {
+        if (loadedPrice) return;
+        loadedPrice = true;
+        import({{ 'product-price.js' | asset_url | json }});
+      }
+      function loadOnScrollOrPointer() {
+        loadPdpCardModule();
+        loadPdpPriceModule();
+      }
+      document.addEventListener('pointerdown', loadOnScrollOrPointer, { once: true, passive: true });
       window.addEventListener('scroll', loadPdpCardModule, { once: true, passive: true });
       if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadPdpPriceModule, { timeout: 1200 });
         requestIdleCallback(loadPdpCardModule, { timeout: 5000 });
       } else {
+        setTimeout(loadPdpPriceModule, 900);
         setTimeout(loadPdpCardModule, 3000);
       }
     })();
   </script>
-  <script type="module" src="{{ 'product-price.js' | asset_url }}"></script>
 {%- elsif template.name == 'collection' or template.name == 'search' -%}
   <script type="module">
     (function () {

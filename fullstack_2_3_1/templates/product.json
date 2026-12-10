@@ -56,6 +56,7 @@
         },
         "resell_judgeme_badge_G3a8mN": {
           "type": "resell-product-judgeme-badge",
+      "disabled": true,
           "name": "Avis produit (Judge.me)",
           "settings": {
             "show_on_display": "desktop_and_mobile",
@@ -434,6 +435,7 @@
         },
         "store_rating_pdp": {
           "type": "resell-store-rating",
+      "disabled": true,
           "name": "Avis boutique (PDP)",
           "settings": {
             "show_on_display": "desktop_and_mobile",

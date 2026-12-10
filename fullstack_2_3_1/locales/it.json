@@ -8,6 +8,9 @@
  * ------------------------------------------------------------
  */
 {
+  "recommendations": {
+    "related_products": "Potrebbe piacerti anche"
+  },
   "404": {
     "back_to_shopping": "Torna allo shopping",
     "not_found": "Pagina non trovata.",
@@ -53,7 +56,16 @@
     "product_added_to_cart": "Prodotto aggiunto al carrello",
     "remove": "Rimuovi",
     "title": "Carrello",
-    "update": "Aggiorna"
+    "update": "Aggiorna",
+    "complete_rail": {
+      "title": "Completa il tuo carrello",
+      "select_size": "Seleziona la taglia",
+      "add": "Aggiungi al carrello",
+      "prev": "Prodotti precedenti",
+      "next": "Prodotti successivi"
+    },
+    "protection_tip": "Rimborsato se il pacco va perso — zero rischi.",
+    "protection_learn_more": "Scopri di più sulla protezione del pacco"
   },
   "collections": {
     "collections_empty": "Nessuna collezione trovata",
@@ -61,16 +73,25 @@
     "quick_links_nav_label": "Categorie popolari",
     "results_count": "{{ count }} risultati",
     "filters": {
+      "applied": "Filtri applicati",
       "clear": "Reimposta",
       "filter": "Filtri",
       "filter_and_sort": "Filtri e ordina",
       "from": "Da",
-      "to": "a"
+      "to": "a",
+      "empty_with_filters": "Nessun risultato per questi filtri.",
+      "empty_try_remove": "Prova a rimuovere un filtro:",
+      "empty_sale_size": "Nessuna offerta saldi / 48h disponibile in questa taglia.",
+      "empty_sale_size_hint": "Prova un’altra taglia o rimuovi il filtro:",
+      "empty_sale_size_next_page": "Vedi pagina successiva",
+      "show_more_sizes": "Mostra di più (+{{ count }})",
+      "show_less_sizes": "Mostra di meno"
     },
     "sorting": {
       "sort_by": "Ordina per"
     },
-    "title": "Collezioni"
+    "title": "Collezioni",
+    "bfcm_intro": "Sconti Black Friday su sneakers autentiche. Offerte limitate — scegli la taglia per vedere i deal disponibili."
   },
   "contact": {
     "email": "Email",
@@ -321,7 +342,32 @@
     "reviews": "recensioni",
     "sales": "In saldo",
     "save": "Risparmia",
-    "sold_out": "Esaurito"
+    "sold_out": "Esaurito",
+    "pdp": {
+      "size_modal": {
+        "free_shipping_ch": "Spedizione gratuita in Svizzera sopra 50 CHF",
+        "size_guide": "Guida alle taglie",
+        "sizes_aria": "Taglie",
+        "unit_aria": "Unità di misura",
+        "show_all_sizes": "Mostra tutte le taglie",
+        "fit_note_default": "Questo modello veste regolare",
+        "lego_fit_note": "Sigillato in fabbrica, nuovo",
+        "hero_sub_range": "da 5 a 10 giorni lavorativi",
+        "express_promise_default": "da 2 a 5 giorni lavorativi",
+        "promo_powerpay": "Paga in 3 rate senza interessi con Cembra Pay.",
+        "promo_free": "Spedizione gratuita.",
+        "promo_fast": " Opzione rapida disponibile entro 72h.",
+        "cart_added": "Prodotto aggiunto al carrello",
+        "delivery_option": "Opzione di consegna",
+        "continue_checkout": "Acquista in 1 clic ✨",
+        "view_cart": "Vai al carrello",
+        "close_aria": "Chiudi",
+        "select_size_desktop": "Seleziona la tua taglia",
+        "select_size_mobile": "Seleziona la tua taglia",
+        "express_shipping": "Consegna express",
+        "single_size_label": "Taglia"
+      }
+    }
   },
   "search": {
     "collections": "Collezioni",
@@ -338,6 +384,7 @@
     "landing_recent": "Ricerche recenti",
     "landing_popular": "Ricerche popolari",
     "submit": "Cerca",
+    "clear": "Cancella",
     "title": "Cerca"
   },
   "theme": {
@@ -361,5 +408,45 @@
     "product_added_to_wishlist": "Prodotto aggiunto alla lista dei desideri",
     "product_removed_from_wishlist": "Prodotto rimosso dalla lista dei desideri",
     "title": "Lista dei desideri"
+  },
+  "bfcm_landing": {
+    "merci_title": "Grazie, registrato",
+    "merci_body": "Sei iscritto all'accesso anticipato Black Friday. Ti avviseremo via email prima dell'apertura.",
+    "merci_cta": "Torna alla home",
+    "eyebrow": "Black Friday",
+    "thanks_title": "Grazie",
+    "thanks_body": "Abbiamo salvato la tua selezione — ",
+    "wait": "Apre ",
+    "gate_title": "Accesso in arrivo",
+    "gate_lead": "I tuoi deal sono pronti. Countdown attivo — iscriviti all’early access.",
+    "early_title": "Early access",
+    "early_cta": "Iscrivimi",
+    "early_placeholder": "La tua email",
+    "early_success": "Fatto. Ti avvisiamo.",
+    "countdown_label": "Countdown Black Friday",
+    "open_deals": "Vedi i deal Black Friday",
+    "select_prompt": "La tua taglia?",
+    "empty": "Niente in stock in questa taglia. Prova un’altra.",
+    "stock_error": "Esaurito in questa taglia.",
+    "confirm_error": "Salvataggio fallito. Riprova.",
+    "blocked_error": "Account non idoneo.",
+    "size_nav": "Taglia"
+  },
+  "home": {
+    "shop_by_size": {
+      "eyebrow": "Offerta Black Friday",
+      "heading": "Scegli la tua taglia",
+      "subheading": "Scegli la taglia — offerte Black Friday filtrate.",
+      "cta": "Vedi di più",
+      "grid_label": "Acquista per taglia EU",
+      "card_label": "Taglia EU {{ size }} — offerte Black Friday",
+      "deal_badge": "-50%"
+    },
+    "rails": {
+      "bfcm": "Black Friday",
+      "soldes": "Saldi 48H",
+      "express_48h": "Express 48H",
+      "bape_tees": "Bape"
+    }
   }
 }

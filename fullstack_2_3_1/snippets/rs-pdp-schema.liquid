@@ -1,0 +1,613 @@
+{%- doc -%}
+  PDP structured data (JSON-LD @graph): ItemPage, ProductGroup (+ hasVariant per size),
+  ImageObject, VideoObject (real videos only), ImageGallery (360 spin), FAQPage.
+
+  Rules:
+  - Every optional property is emitted only when the data exists.
+  - Ratings come from Judge.me's own `reviews.rating*` metafields (never invented).
+  - isRelatedTo uses untyped-Product `Thing` refs so Google never sees extra Product items.
+  - FAQPage mirrors the visible PDP accordions (schema == visible content).
+
+  @param {product} product
+  @param {string} canonical_href
+  @param {string} schema_root
+  @param {string} schema_org_id
+  @param {string} schema_website_id
+  @param {string} schema_return_policy_id
+  @param {string} schema_condition
+  @param {string} schema_price_valid_until
+  @param {string} [page_title]
+  @param {string} [page_description]
+  @param {string} [description_override]
+{%- enddoc -%}
+
+{%- if product != blank -%}
+  {%- liquid
+    assign sg_group_id = canonical_href | append: '#product'
+    assign sg_page_id = canonical_href | append: '#webpage'
+    assign sg_breadcrumb_id = canonical_href | append: '#breadcrumb'
+    assign sg_locale = request.locale.iso_code
+    assign sg_locale_base = sg_locale | split: '-' | first
+    assign sg_selected = product.selected_or_first_available_variant | default: product.variants.first
+
+    assign sg_style_code = product.metafields.custom.style_code.value | append: '' | strip
+    assign sg_group_key = sg_style_code | default: product.handle
+
+    assign sg_description = description_override | default: product.description | strip_html | strip
+    assign sg_description = sg_description | replace: 'Prix de vente :', 'Prix retail à la sortie :' | replace: 'Prix de détail :', 'Prix retail à la sortie :'
+    if sg_description == blank
+      assign sg_description = page_description
+    endif
+
+    comment
+      Category + footwear detection (drives size system).
+    endcomment
+    assign sg_category = product.category.name | default: product.type | append: '' | strip
+    assign sg_cat_probe = sg_category | append: ' ' | append: product.type | downcase
+    assign sg_is_shoe = false
+    assign sg_shoe_words = 'sneaker,shoe,chaussure,footwear,boot,sandal,slipper,slide,basket,schuh' | split: ','
+    for w in sg_shoe_words
+      if sg_cat_probe contains w
+        assign sg_is_shoe = true
+        break
+      endif
+    endfor
+
+    comment
+      Colorway: exact value in description HTML (`<strong>Coloris :</strong> ...`), else shopify.color-pattern labels.
+    endcomment
+    assign sg_colorway = ''
+    assign sg_desc_html = product.description | append: ''
+    assign sg_color_labels_list = 'Coloris :</strong>,Coloris:</strong>,Colorway:</strong>,Colorway :</strong>,Farbvariante:</strong>,Farbvariante :</strong>' | split: ','
+    for lbl in sg_color_labels_list
+      if sg_colorway == '' and sg_desc_html contains lbl
+        assign sg_chunks = sg_desc_html | split: lbl
+        assign sg_colorway = sg_chunks[1] | split: '<' | first | strip | strip_newlines
+      endif
+    endfor
+    assign sg_color_labels = ''
+    for mo in product.metafields.shopify['color-pattern'].value
+      assign mo_label = mo.label.value | default: mo.label | append: ''
+      if mo_label != blank
+        if sg_color_labels == ''
+          assign sg_color_labels = mo_label
+        else
+          assign sg_color_labels = sg_color_labels | append: '/' | append: mo_label
+        endif
+      endif
+    endfor
+    assign sg_color = sg_colorway | default: sg_color_labels
+
+    comment
+      Material (category metafields; omitted when unknown).
+    endcomment
+    assign sg_material = ''
+    assign sg_material_lists = product.metafields.shopify['footwear-material'].value
+    if sg_material_lists == blank
+      assign sg_material_lists = product.metafields.shopify.material.value
+    endif
+    if sg_material_lists == blank
+      assign sg_material_lists = product.metafields.shopify.fabric.value
+    endif
+    for mo in sg_material_lists
+      assign mo_label = mo.label.value | default: mo.label | append: ''
+      if mo_label != blank
+        if sg_material == ''
+          assign sg_material = mo_label
+        else
+          assign sg_material = sg_material | append: ', ' | append: mo_label
+        endif
+      endif
+    endfor
+
+    comment
+      Audience: gender + age group from shopify.target-gender / shopify.age-group (match on stable handles).
+    endcomment
+    assign sg_has_f = false
+    assign sg_has_m = false
+    assign sg_has_u = false
+    for mo in product.metafields.shopify['target-gender'].value
+      assign h = mo.system.handle | downcase
+      if h contains 'fem' or h contains 'wom' or h contains 'damen' or h contains 'femme'
+        assign sg_has_f = true
+      elsif h contains 'mascul' or h contains 'men' or h contains 'male' or h contains 'herren' or h contains 'homme'
+        assign sg_has_m = true
+      elsif h contains 'uni'
+        assign sg_has_u = true
+      endif
+    endfor
+    assign sg_gender = ''
+    if sg_has_u or sg_has_f and sg_has_m
+      assign sg_gender = 'unisex'
+    elsif sg_has_f
+      assign sg_gender = 'female'
+    elsif sg_has_m
+      assign sg_gender = 'male'
+    endif
+    assign sg_age = ''
+    for mo in product.metafields.shopify['age-group'].value
+      assign h = mo.system.handle | downcase
+      if sg_age == ''
+        if h contains 'enfant' or h contains 'kid' or h contains 'child' or h contains 'kinder'
+          assign sg_age = 'kids'
+        elsif h contains 'ado' or h contains 'teen' or h contains 'jugend'
+          assign sg_age = 'teens'
+        elsif h contains 'bebe' or h contains 'baby' or h contains 'infant' or h contains 'nourrisson' or h contains 'saugling'
+          assign sg_age = 'infants'
+        elsif h contains 'tout-petit' or h contains 'toddler' or h contains 'kleinkind'
+          assign sg_age = 'toddlers'
+        elsif h contains 'adult' or h contains 'erwachsene'
+          assign sg_age = 'adult'
+        endif
+      endif
+    endfor
+
+    assign sg_release = product.metafields.custom.release_date.value
+    if sg_release != blank
+      assign sg_release = sg_release | date: '%Y-%m-%d'
+    endif
+
+    comment
+      Real fit advice only: admin note (custom.fit_note) unless it is the legacy generic text, else size-guide rules.
+    endcomment
+    assign sg_fit_text = product.metafields.custom.fit_note.value | append: '' | strip
+    assign sg_fit_probe = sg_fit_text | downcase
+    if sg_fit_probe == 'take your usual size.' or sg_fit_probe == 'take your usual size' or sg_fit_probe contains 'prenez votre taille normal'
+      assign sg_fit_text = ''
+    endif
+    if sg_fit_text == ''
+      capture sg_fit_text
+        render 'rs-fit-rules', product: product
+      endcapture
+      assign sg_fit_text = sg_fit_text | strip
+    endif
+
+    comment
+      Judge.me rating metafields (reviews.rating / reviews.rating_count).
+    endcomment
+    assign sg_rating = product.metafields.reviews.rating.value
+    assign sg_rating_count = product.metafields.reviews.rating_count.value | plus: 0
+    assign sg_rating_value = sg_rating.value | default: sg_rating | append: ''
+    assign sg_has_rating = false
+    if sg_rating_count > 0 and sg_rating_value != blank and sg_rating_value != '0.0'
+      assign sg_has_rating = true
+    endif
+
+    capture sg_price_snapshot
+      render 'rs-product-price-snapshot', product: product
+    endcapture
+    assign sg_price_parts = sg_price_snapshot | strip | split: '|'
+    assign sg_genuine_free = false
+    if sg_price_parts[6] == '1'
+      assign sg_genuine_free = true
+    endif
+
+    comment
+      Localised property names.
+    endcomment
+    if sg_locale_base == 'de'
+      assign sg_n_style = 'Stil'
+      assign sg_n_fit = 'Passform'
+      assign sg_n_spin = '360°-Ansicht'
+      assign sg_t_spin = 'Interaktive 360°-Ansicht'
+    elsif sg_locale_base == 'en'
+      assign sg_n_style = 'Style'
+      assign sg_n_fit = 'Fit'
+      assign sg_n_spin = '360° view'
+      assign sg_t_spin = 'Interactive 360° view'
+    else
+      assign sg_n_style = 'Style'
+      assign sg_n_fit = 'Coupe'
+      assign sg_n_spin = 'Vue 360°'
+      assign sg_t_spin = 'Vue interactive à 360°'
+    endif
+    assign sg_n_code = 'products.pdp.spec_style_code' | t
+    assign sg_n_colorway = 'products.pdp.spec_colorway' | t
+    assign sg_n_release = 'products.pdp.spec_release_date' | t
+  -%}
+
+  {%- comment -%} ---------- Media: ImageObject + image URLs + video + 360 ---------- {%- endcomment -%}
+  {%- liquid
+    assign sg_img_count = 0
+    assign sg_img_total = 0
+    assign sg_vid_count = 0
+    assign sg_first_img = ''
+    assign sg_gallery_urls = ''
+    for media in product.media
+      if media.media_type == 'image'
+        assign sg_img_total = sg_img_total | plus: 1
+      endif
+    endfor
+    assign sg_spin_frames = product.metafields.custom.spin_360_frames.value
+    assign sg_spin_enabled = product.metafields.custom.spin_360_enabled.value
+    assign sg_has_spin = false
+    if sg_spin_frames != blank and sg_spin_frames.size > 1
+      assign sg_has_spin = true
+    elsif sg_spin_frames == blank
+      if sg_spin_enabled == true and sg_img_total > 1
+        assign sg_has_spin = true
+      elsif sg_img_total >= 24
+        assign sg_has_spin = true
+      endif
+    endif
+    assign sg_spin_alt = product.metafields.custom.spin_360_alt.value | append: ''
+    if sg_spin_alt == ''
+      assign sg_spin_alt = product.title | append: ' - ' | append: sg_n_spin
+    endif
+  -%}
+  {%- capture sg_image_urls -%}
+    {%- for media in product.media limit: 40 -%}
+      {%- if media.media_type == 'image' and media.preview_image != blank and sg_img_count < 10 -%}
+        {%- assign sg_u = media.preview_image | image_url: width: 2048 -%}
+        {%- unless sg_u contains 'http' -%}{%- assign sg_u = sg_u | prepend: 'https:' -%}{%- endunless -%}
+        {%- assign sg_img_count = sg_img_count | plus: 1 -%}
+        {%- if sg_img_count > 1 -%},{%- endif -%}{{ sg_u | json }}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign sg_img_count = 0 -%}
+  {%- capture sg_image_objects -%}
+    {%- for media in product.media limit: 40 -%}
+      {%- if media.media_type == 'image' and media.preview_image != blank and sg_img_count < 10 -%}
+        {%- assign sg_u = media.preview_image | image_url: width: 2048 -%}
+        {%- unless sg_u contains 'http' -%}{%- assign sg_u = sg_u | prepend: 'https:' -%}{%- endunless -%}
+        {%- assign sg_img_count = sg_img_count | plus: 1 -%}
+        {%- if sg_img_count == 1 -%}{%- assign sg_first_img = sg_u -%}{%- endif -%}
+        {%- if sg_img_count <= 3 -%}
+          {%- assign sg_u_json = sg_u | json -%}
+          {%- if sg_gallery_urls == '' -%}{%- assign sg_gallery_urls = sg_u_json -%}{%- else -%}{%- assign sg_gallery_urls = sg_gallery_urls | append: ',' | append: sg_u_json -%}{%- endif -%}
+        {%- endif -%}
+        ,{"@type":"ImageObject","@id":{{ canonical_href | append: '#image-' | append: sg_img_count | json }},"url":{{ sg_u | json }},"contentUrl":{{ sg_u | json }},"width":{{ media.preview_image.width | default: 2048 }},"height":{{ media.preview_image.height | default: 2048 }},"caption":{{ media.alt | default: product.title | json }}{%- if sg_img_count == 1 -%},"representativeOfPage":true{%- endif -%}}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- capture sg_video_objects -%}
+    {%- for media in product.media -%}
+      {%- if media.media_type == 'video' and media.sources.size > 0 and media.preview_image != blank -%}
+        {%- assign sg_vid_count = sg_vid_count | plus: 1 -%}
+        {%- assign sg_vthumb = media.preview_image | image_url: width: 1200 -%}
+        {%- unless sg_vthumb contains 'http' -%}{%- assign sg_vthumb = sg_vthumb | prepend: 'https:' -%}{%- endunless -%}
+        {%- assign sg_vsrc = media.sources | where: 'mime_type', 'video/mp4' | first | default: media.sources.first -%}
+        ,{"@type":"VideoObject","@id":{{ canonical_href | append: '#video-' | append: sg_vid_count | json }},"name":{{ media.alt | default: product.title | json }},"description":{{ media.alt | default: product.title | json }},"thumbnailUrl":{{ sg_vthumb | json }},"uploadDate":{{ product.published_at | date: '%Y-%m-%d' | json }},"contentUrl":{{ sg_vsrc.url | json }}}
+      {%- elsif media.media_type == 'external_video' and media.preview_image != blank -%}
+        {%- assign sg_vid_count = sg_vid_count | plus: 1 -%}
+        {%- assign sg_vthumb = media.preview_image | image_url: width: 1200 -%}
+        {%- unless sg_vthumb contains 'http' -%}{%- assign sg_vthumb = sg_vthumb | prepend: 'https:' -%}{%- endunless -%}
+        {%- if media.host == 'youtube' -%}{%- assign sg_embed = 'https://www.youtube.com/embed/' | append: media.external_id -%}{%- else -%}{%- assign sg_embed = 'https://player.vimeo.com/video/' | append: media.external_id -%}{%- endif -%}
+        ,{"@type":"VideoObject","@id":{{ canonical_href | append: '#video-' | append: sg_vid_count | json }},"name":{{ media.alt | default: product.title | json }},"description":{{ media.alt | default: product.title | json }},"thumbnailUrl":{{ sg_vthumb | json }},"uploadDate":{{ product.published_at | date: '%Y-%m-%d' | json }},"embedUrl":{{ sg_embed | json }}}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- comment -%} ---------- Shipping blocks (built once, reused per offer) ---------- {%- endcomment -%}
+  {%- capture sg_dt_std -%}
+
+  {%- endcapture -%}
+  {%- capture sg_dt_exp_eu -%}
+    "deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":4,"maxValue":6,"unitCode":"DAY"}}
+  {%- endcapture -%}
+  {%- capture sg_dt_exp -%}
+    "deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":2,"maxValue":4,"unitCode":"DAY"}}
+  {%- endcapture -%}
+
+  {%- comment -%}
+    Standard shipping defined once in @graph. Each offer points at those nodes by @id
+    (same rates and countries as before).
+  {%- endcomment -%}
+  {%- capture sg_ship_refs_a -%}
+    {"@id":{{ canonical_href | append: '#ship-std-a-ch' | json }}},{"@id":{{ canonical_href | append: '#ship-std-a-fr' | json }}},{"@id":{{ canonical_href | append: '#ship-std-a-eu' | json }}}
+  {%- endcapture -%}
+  {%- capture sg_ship_refs_b -%}
+    {"@id":{{ canonical_href | append: '#ship-std-b-ch' | json }}},{"@id":{{ canonical_href | append: '#ship-std-b-fr' | json }}},{"@id":{{ canonical_href | append: '#ship-std-b-eu' | json }}}
+  {%- endcapture -%}
+  {%- capture sg_ship_refs_c -%}
+    {"@id":{{ canonical_href | append: '#ship-std-c-ch' | json }}},{"@id":{{ canonical_href | append: '#ship-std-c-fr' | json }}},{"@id":{{ canonical_href | append: '#ship-std-c-eu' | json }}}
+  {%- endcapture -%}
+  {%- capture sg_ship_nodes -%}
+    ,{"@type":"OfferShippingDetails","@id":{{ canonical_href | append: '#ship-std-a-ch' | json }},"name":"Livraison standard Suisse","shippingDestination":{"@type":"DefinedRegion","addressCountry":"CH"},"shippingRate":{"@type":"MonetaryAmount","value":"7","currency":"CHF"}}
+    ,{"@type":"OfferShippingDetails","@id":{{ canonical_href | append: '#ship-std-a-fr' | json }},"name":"Livraison standard France","shippingDestination":{"@type":"DefinedRegion","addressCountry":"FR"},"shippingRate":{"@type":"MonetaryAmount","value":"10","currency":"EUR"}}
+    ,{"@type":"OfferShippingDetails","@id":{{ canonical_href | append: '#ship-std-a-eu' | json }},"name":"Livraison standard Europe","shippingDestination":{"@type":"DefinedRegion","addressCountry":["DE","AT","IT","ES","NL"]},"shippingRate":{"@type":"MonetaryAmount","value":"30","currency":"CHF"}}
+    ,{"@type":"OfferShippingDetails","@id":{{ canonical_href | append: '#ship-std-b-ch' | json }},"name":"Livraison standard Suisse","shippingDestination":{"@type":"DefinedRegion","addressCountry":"CH"},"shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"CHF"}}
+    ,{"@type":"OfferShippingDetails","@id":{{ canonical_href | append: '#ship-std-b-fr' | json }},"name":"Livraison standard France","shippingDestination":{"@type":"DefinedRegion","addressCountry":"FR"},"shippingRate":{"@type":"MonetaryAmount","value":"10","currency":"EUR"}}
+    ,{"@type":"OfferShippingDetails","@id":{{ canonical_href | append: '#ship-std-b-eu' | json }},"name":"Livraison standard Europe","shippingDestination":{"@type":"DefinedRegion","addressCountry":["DE","AT","IT","ES","NL"]},"shippingRate":{"@type":"MonetaryAmount","value":"30","currency":"CHF"}}
+    ,{"@type":"OfferShippingDetails","@id":{{ canonical_href | append: '#ship-std-c-ch' | json }},"name":"Livraison standard Suisse","shippingDestination":{"@type":"DefinedRegion","addressCountry":"CH"},"shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"CHF"}}
+    ,{"@type":"OfferShippingDetails","@id":{{ canonical_href | append: '#ship-std-c-fr' | json }},"name":"Livraison standard France","shippingDestination":{"@type":"DefinedRegion","addressCountry":"FR"},"shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"EUR"}}
+    ,{"@type":"OfferShippingDetails","@id":{{ canonical_href | append: '#ship-std-c-eu' | json }},"name":"Livraison standard Europe","shippingDestination":{"@type":"DefinedRegion","addressCountry":["DE","AT","IT","ES","NL"]},"shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"CHF"}}
+  {%- endcapture -%}
+
+  {%- comment -%} ---------- Variants (one Product per size, each with a single Offer) ---------- {%- endcomment -%}
+  {%- assign sg_variant_count = 0 -%}
+  {%- assign sg_in_stock_count = 0 -%}
+  {%- capture sg_variants -%}
+    {%- for v in product.variants -%}
+      {%- liquid
+        capture sg_eff_raw
+          render 'rs-variant-effective-price', variant: v
+        endcapture
+        assign sg_eff = sg_eff_raw | strip | plus: 0
+        assign sg_valid = false
+        if sg_genuine_free and sg_eff == 0
+          assign sg_valid = true
+        elsif sg_eff > 0
+          assign sg_valid = true
+        endif
+      -%}
+      {%- unless sg_valid -%}{%- continue -%}{%- endunless -%}
+      {%- unless v.available -%}{%- continue -%}{%- endunless -%}
+      {%- liquid
+        assign sg_variant_count = sg_variant_count | plus: 1
+        assign sg_avail = 'https://schema.org/InStock'
+        assign sg_in_stock_count = sg_in_stock_count | plus: 1
+        assign sg_exp_cents = 0
+        if v.metafields.custom.express_price != blank
+          assign sg_exp_mv = v.metafields.custom.express_price.value
+          if sg_exp_mv.amount != blank
+            assign sg_exp_cents = sg_exp_mv.amount | times: 100 | round
+          else
+            assign sg_exp_str = sg_exp_mv | append: '' | strip
+            if sg_exp_str contains '.'
+              assign sg_exp_cents = sg_exp_str | times: 100 | round
+            else
+              assign sg_exp_cents = sg_exp_str | plus: 0
+            endif
+          endif
+        endif
+        assign sg_has_express = false
+        assign sg_express_only = false
+        assign sg_exp_surcharge = 0
+        if sg_exp_cents > 0
+          assign sg_has_express = true
+          if sg_exp_cents <= v.price
+            assign sg_express_only = true
+          else
+            assign sg_exp_surcharge = sg_exp_cents | minus: v.price | divided_by: 100.0
+          endif
+        endif
+        assign sg_gtin = v.barcode | append: '' | strip
+        if sg_gtin == '' and product.variants.size == 1
+          assign sg_gtin = product.metafields.custom.gtin.value | append: '' | strip
+        endif
+        assign sg_gtin_ok = false
+        assign sg_gtin_up = sg_gtin | upcase
+        assign sg_gtin_low = sg_gtin | downcase
+        if sg_gtin.size == 8 or sg_gtin.size == 12 or sg_gtin.size == 13 or sg_gtin.size == 14
+          if sg_gtin_up == sg_gtin_low
+            assign sg_gtin_ok = true
+          endif
+        endif
+        assign sg_mpn = product.metafields.custom.mpn.value | default: sg_style_code
+        if sg_mpn contains '/'
+          assign sg_mpn = ''
+        endif
+        assign sg_size_title = v.title
+        assign sg_size_numeric = false
+        assign sg_first_char = sg_size_title | slice: 0, 1
+        if sg_first_char >= '0' and sg_first_char <= '9'
+          assign sg_size_numeric = true
+        endif
+      -%}
+      {%- liquid
+        if sg_eff >= 25000
+          assign sg_ship_std_pick = sg_ship_refs_c
+        elsif sg_eff >= 5000
+          assign sg_ship_std_pick = sg_ship_refs_b
+        else
+          assign sg_ship_std_pick = sg_ship_refs_a
+        endif
+        assign sg_rate_ch = 7
+        if sg_eff >= 5000
+          assign sg_rate_ch = 0
+        endif
+        assign sg_rate_fr = 10
+        assign sg_rate_eu = 30
+        if sg_eff >= 25000
+          assign sg_rate_fr = 0
+          assign sg_rate_eu = 0
+        endif
+        assign sg_xrate_ch = sg_rate_ch | plus: sg_exp_surcharge
+        assign sg_xrate_fr = sg_rate_fr | plus: sg_exp_surcharge
+        assign sg_xrate_eu = sg_rate_eu | plus: sg_exp_surcharge
+      -%}
+      {%- if sg_variant_count > 1 -%},{%- endif -%}
+      {
+        "@type":"Product",
+        "@id":{{ canonical_href | append: '#variant-' | append: v.id | json }},
+        "name":{{ product.title | append: ' - ' | append: v.title | json }},
+        "url":{{ schema_root | append: product.url | append: '?variant=' | append: v.id | json }},
+        {%- if v.sku != blank -%}"sku":{{ v.sku | json }},{%- endif -%}
+        {%- if sg_gtin_ok -%}"gtin":{{ sg_gtin | json }},{%- endif -%}
+        "size":{"@type":"SizeSpecification","name":{{ sg_size_title | json }}{%- if sg_is_shoe and sg_size_numeric -%},"sizeSystem":"https://schema.org/WearableSizeSystemEurope"{%- endif -%}},
+        "inProductGroupWithID":{{ sg_group_key | json }},
+        "isVariantOf":{"@id":{{ sg_group_id | json }}},
+        "offers":{
+          "@type":"Offer",
+          "url":{{ schema_root | append: product.url | append: '?variant=' | append: v.id | json }},
+          {%- if v.sku != blank -%}"sku":{{ v.sku | json }},{%- endif -%}
+          "price":"{{ sg_eff | divided_by: 100.0 }}",
+          "priceCurrency":"CHF",
+          "priceValidUntil":{{ schema_price_valid_until | json }},
+          "availability":{{ sg_avail | json }},
+          "itemCondition":{{ schema_condition | json }},
+          "seller":{"@id":{{ schema_org_id | json }}},
+          "hasMerchantReturnPolicy":{"@id":{{ schema_return_policy_id | json }}},
+          "shippingDetails":[{%- unless sg_express_only -%}{{ sg_ship_std_pick }}{%- endunless -%}{%- if sg_has_express -%}{%- unless sg_express_only -%},{%- endunless -%}{"@type":"OfferShippingDetails","name":"Livraison express Suisse","shippingDestination":{"@type":"DefinedRegion","addressCountry":"CH"},"shippingRate":{"@type":"MonetaryAmount","value":"{{ sg_xrate_ch }}","currency":"CHF"},{{ sg_dt_exp }}},{"@type":"OfferShippingDetails","name":"Livraison express France","shippingDestination":{"@type":"DefinedRegion","addressCountry":"FR"},"shippingRate":{"@type":"MonetaryAmount","value":"{{ sg_xrate_fr }}","currency":"EUR"},{{ sg_dt_exp_eu }}},{"@type":"OfferShippingDetails","name":"Livraison express Europe","shippingDestination":{"@type":"DefinedRegion","addressCountry":["DE","AT","IT","ES","NL"]},"shippingRate":{"@type":"MonetaryAmount","value":"{{ sg_xrate_eu }}","currency":"CHF"},{{ sg_dt_exp_eu }}}{%- endif -%}]
+        }
+      }
+    {%- endfor -%}
+    {%- comment -%}
+      No valid priced variant at all: keep the group valid with one OutOfStock offer.
+    {%- endcomment -%}
+    {%- if sg_variant_count == 0 -%}
+      {%- liquid
+        assign sg_fb_price = product.price | default: sg_selected.price | default: 0
+      -%}
+      {
+        "@type":"Product",
+        "@id":{{ canonical_href | append: '#variant-' | append: sg_selected.id | json }},
+        "name":{{ product.title | json }},
+        "url":{{ canonical_href | json }},
+        {%- if sg_selected.sku != blank -%}"sku":{{ sg_selected.sku | json }},{%- endif -%}
+        {%- if sg_first_img != blank -%}"image":{{ sg_first_img | json }},{%- endif -%}
+        "brand":{"@type":"Brand","name":{{ product.vendor | json }}},
+        "inProductGroupWithID":{{ sg_group_key | json }},
+        "isVariantOf":{"@id":{{ sg_group_id | json }}},
+        "offers":{
+          "@type":"Offer",
+          "url":{{ canonical_href | json }},
+          "price":"{{ sg_fb_price | divided_by: 100.0 }}",
+          "priceCurrency":"CHF",
+          "priceValidUntil":{{ schema_price_valid_until | json }},
+          "availability":"https://schema.org/OutOfStock",
+          "itemCondition":{{ schema_condition | json }},
+          "seller":{"@id":{{ schema_org_id | json }}},
+          "hasMerchantReturnPolicy":{"@id":{{ schema_return_policy_id | json }}}
+        }
+      }
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- comment -%} ---------- isRelatedTo (same model / primary collection) ---------- {%- endcomment -%}
+  {%- liquid
+    assign sg_rel_handle = product.metafields.custom.model_collection_handle.value | default: product.metafields.custom.primary_collection_handle.value | default: product.metafields.custom.brand_collection_handle.value | append: '' | strip
+    assign sg_rel_count = 0
+    assign sg_root_prefix = ''
+    if routes.root_url != '/'
+      assign sg_root_prefix = routes.root_url
+    endif
+  -%}
+  {%- capture sg_related -%}
+    {%- if sg_rel_handle != blank and collections[sg_rel_handle] != blank -%}
+      {%- for rp in collections[sg_rel_handle].products limit: 16 -%}
+        {%- if rp.id != product.id and rp.available and sg_rel_count < 8 -%}
+          {%- assign sg_rel_count = sg_rel_count | plus: 1 -%}
+          {%- assign sg_rel_url = schema_root | append: sg_root_prefix | append: '/products/' | append: rp.handle -%}
+          {%- if sg_rel_count > 1 -%},{%- endif -%}
+          {"@type":"Thing","@id":{{ sg_rel_url | append: '#product' | json }},"name":{{ rp.title | json }},"url":{{ sg_rel_url | json }}}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- comment -%} ---------- additionalProperty ---------- {%- endcomment -%}
+  {%- assign sg_ap_count = 0 -%}
+  {%- capture sg_additional -%}
+    {%- if sg_style_code != blank -%}
+      {%- assign sg_ap_count = sg_ap_count | plus: 1 -%}
+      {"@type":"PropertyValue","name":{{ sg_n_code | json }},"value":{{ sg_style_code | json }}}
+    {%- endif -%}
+    {%- if sg_colorway != blank -%}
+      {%- assign sg_ap_count = sg_ap_count | plus: 1 -%}
+      {%- if sg_ap_count > 1 -%},{%- endif -%}
+      {"@type":"PropertyValue","name":{{ sg_n_colorway | json }},"value":{{ sg_colorway | json }}}
+    {%- endif -%}
+    {%- if sg_release != blank -%}
+      {%- assign sg_ap_count = sg_ap_count | plus: 1 -%}
+      {%- if sg_ap_count > 1 -%},{%- endif -%}
+      {"@type":"PropertyValue","name":{{ sg_n_release | json }},"value":{{ sg_release | json }}}
+    {%- endif -%}
+    {%- assign sg_style_mfs = product.metafields.shopify['sneaker-style'].value -%}
+    {%- if sg_style_mfs != blank -%}
+      {%- capture sg_style_labels -%}{%- for mo in sg_style_mfs -%}{{ mo.label.value | default: mo.label }}{%- unless forloop.last -%}, {%- endunless -%}{%- endfor -%}{%- endcapture -%}
+      {%- if sg_style_labels != blank -%}
+        {%- assign sg_ap_count = sg_ap_count | plus: 1 -%}
+        {%- if sg_ap_count > 1 -%},{%- endif -%}
+        {"@type":"PropertyValue","name":{{ sg_n_style | json }},"value":{{ sg_style_labels | json }}}
+      {%- endif -%}
+    {%- endif -%}
+    {%- assign sg_fit_mfs = product.metafields.shopify['shoe-fit'].value -%}
+    {%- if sg_fit_text != blank or sg_fit_mfs != blank -%}
+      {%- capture sg_fit_labels -%}{%- if sg_fit_text != blank -%}{{ sg_fit_text }}{%- else -%}{%- for mo in sg_fit_mfs -%}{{ mo.label.value | default: mo.label }}{%- unless forloop.last -%}, {%- endunless -%}{%- endfor -%}{%- endif -%}{%- endcapture -%}
+      {%- if sg_fit_labels != blank -%}
+        {%- assign sg_ap_count = sg_ap_count | plus: 1 -%}
+        {%- if sg_ap_count > 1 -%},{%- endif -%}
+        {"@type":"PropertyValue","name":{{ sg_n_fit | json }},"value":{{ sg_fit_labels | json }}}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if sg_has_spin -%}
+      {%- assign sg_ap_count = sg_ap_count | plus: 1 -%}
+      {%- if sg_ap_count > 1 -%},{%- endif -%}
+      {"@type":"PropertyValue","name":{{ sg_n_spin | json }},"value":"true"}
+    {%- endif -%}
+  {%- endcapture -%}
+
+  <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@graph":[
+        {
+          "@type":"ItemPage",
+          "@id":{{ sg_page_id | json }},
+          "url":{{ canonical_href | json }},
+          "name":{{ page_title | default: product.title | json }},
+          {%- if page_description != blank -%}"description":{{ page_description | json }},{%- endif -%}
+          "inLanguage":{{ sg_locale | json }},
+          "isPartOf":{"@id":{{ schema_website_id | json }}},
+          "publisher":{"@id":{{ schema_org_id | json }}},
+          "about":{"@id":{{ sg_group_id | json }}},
+          "mainEntity":{"@id":{{ sg_group_id | json }}},
+          "breadcrumb":{"@id":{{ sg_breadcrumb_id | json }}},
+          {%- if sg_first_img != blank -%}"primaryImageOfPage":{"@id":{{ canonical_href | append: '#image-1' | json }}},"image":{{ sg_first_img | json }},{%- endif -%}
+          {%- if product.published_at != blank -%}"datePublished":{{ product.published_at | date: '%Y-%m-%d' | json }},{%- endif -%}
+          "isAccessibleForFree":true
+        },
+        {
+          "@type":"ProductGroup",
+          "@id":{{ sg_group_id | json }},
+          "name":{{ product.title | json }},
+          "url":{{ canonical_href | json }},
+          "description":{{ sg_description | json }},
+          "mainEntityOfPage":{"@id":{{ sg_page_id | json }}},
+          "image":[{{ sg_image_urls }}],
+          "brand":{"@type":"Brand","name":{{ product.vendor | json }}},
+          "productGroupID":{{ sg_group_key | json }},
+          "variesBy":["https://schema.org/size"],
+          {%- if sg_category != blank -%}"category":{{ sg_category | json }},{%- endif -%}
+          {%- if sg_color != blank -%}"color":{{ sg_color | json }},{%- endif -%}
+          {%- if sg_material != blank -%}"material":{{ sg_material | json }},{%- endif -%}
+          {%- if sg_release != blank -%}"releaseDate":{{ sg_release | json }},{%- endif -%}
+          {%- if sg_gender != blank or sg_age != blank -%}
+            "audience":{"@type":"PeopleAudience"{%- if sg_gender != blank -%},"suggestedGender":{{ sg_gender | json }}{%- endif -%}{%- if sg_age != blank -%},"suggestedAgeGroup":{{ sg_age | json }}{%- endif -%}},
+          {%- endif -%}
+          {%- if sg_style_code != blank -%}"mpn":{{ sg_style_code | json }},{%- endif -%}
+          {%- if sg_ap_count > 0 -%}"additionalProperty":[{{ sg_additional }}],{%- endif -%}
+          {%- if sg_has_rating -%}
+            "aggregateRating":{"@type":"AggregateRating","ratingValue":{{ sg_rating_value }},"reviewCount":{{ sg_rating_count }},"bestRating":{{ sg_rating.scale_max | default: '5.0' }},"worstRating":{{ sg_rating.scale_min | default: '1.0' }}},
+          {%- endif -%}
+          {%- if sg_has_spin -%}"subjectOf":{"@id":{{ canonical_href | append: '#gallery-360' | json }}},{%- endif -%}
+          {%- if sg_rel_count > 0 -%}"isRelatedTo":[{{ sg_related }}],{%- endif -%}
+          "hasVariant":[{{ sg_variants }}]
+        }
+        {{ sg_image_objects }}
+        {{ sg_ship_nodes }}
+        {{ sg_video_objects }}
+        {%- if sg_has_spin and sg_gallery_urls != blank -%}
+        ,{"@type":"ImageGallery","@id":{{ canonical_href | append: '#gallery-360' | json }},"name":{{ sg_spin_alt | json }},"description":{{ sg_t_spin | append: ' - ' | append: product.title | json }},"about":{"@id":{{ sg_group_id | json }}},"image":[{{ sg_gallery_urls }}]}
+        {%- endif -%}
+      ]
+    }
+  </script>
+
+  {%- comment -%} ---------- FAQPage: mirrors visible accordions (skip if metaobject FAQ exists) ---------- {%- endcomment -%}
+  {%- if product.metafields.custom.product_faq_items.value == blank -%}
+    {%- liquid
+      assign sg_a_auth = 'products.pdp.auth_html' | t | strip_html | strip | normalize_whitespace
+      assign sg_a_delivery = 'products.pdp.delivery_html' | t | strip_html | strip | normalize_whitespace
+      assign sg_a_payment = 'products.pdp.payment_html' | t | strip_html | strip | normalize_whitespace
+    -%}
+    <script type="application/ld+json">
+      {
+        "@context":"https://schema.org",
+        "@type":"FAQPage",
+        "@id":{{ canonical_href | append: '#faq' | json }},
+        "mainEntity":[
+          {"@type":"Question","name":{{ 'products.pdp.faq_q_authenticity' | t: title: product.title | json }},"acceptedAnswer":{"@type":"Answer","text":{{ sg_a_auth | json }}}},
+          {"@type":"Question","name":{{ 'products.pdp.faq_q_delivery' | t: title: product.title | json }},"acceptedAnswer":{"@type":"Answer","text":{{ sg_a_delivery | json }}}},
+          {"@type":"Question","name":{{ 'products.pdp.faq_q_payment' | t: title: product.title | json }},"acceptedAnswer":{"@type":"Answer","text":{{ sg_a_payment | json }}}}
+          {%- if sg_fit_text != blank -%}
+          ,{"@type":"Question","name":{{ 'products.pdp.faq_q_size' | t: title: product.title | json }},"acceptedAnswer":{"@type":"Answer","text":{{ sg_fit_text | json }}}}
+          {%- endif -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+{%- endif -%}

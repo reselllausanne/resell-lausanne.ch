@@ -1,6 +1,64 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}">
+<html
+  lang="{{ request.locale.iso_code }}"
+  {% unless settings.rl_baymard_ux_v1 == false %}
+    class="rl-baymard-on"
+    data-rl-baymard="on"
+  {% endunless %}
+>
   <head>
+    <meta charset="utf-8">
+    {%- comment -%}
+      AI crawlers miss the browser page cache and used to wait for the full Liquid
+      render because content_for_header was captured. Emit it raw, before meta and
+      sections, so the first byte flushes here.
+    {%- endcomment -%}
+    {%- liquid
+      assign rl_stream_header = false
+      if template.name == 'product' or template.name == 'collection' or template.name == 'search' or template.name == 'page' or template.name == 'blog' or template.name == 'article'
+        assign rl_stream_header = true
+      endif
+    -%}
+    {%- if rl_stream_header -%}
+      {{ content_for_header }}
+    {%- endif -%}
+    {%- comment -%}
+      A/B gate for Baymard mobile UX v1 (applied filter chips + search submit).
+      Control: default / ?rl_baymard=0
+      Treatment: theme setting ON, or ?rl_baymard=1 (persists in localStorage)
+      Uses data-rl-baymard so later classList mutations cannot wipe the flag.
+    {%- endcomment -%}
+    <script>
+      (function () {
+        var root = document.documentElement;
+        function apply(on) {
+          if (on) {
+            root.classList.add('rl-baymard-on');
+            root.setAttribute('data-rl-baymard', 'on');
+          } else {
+            root.classList.remove('rl-baymard-on');
+            root.removeAttribute('data-rl-baymard');
+          }
+        }
+        try {
+          var key = 'rl_baymard';
+          var q = new URLSearchParams(window.location.search).get(key);
+          var settingOn = root.getAttribute('data-rl-baymard') === 'on';
+          if (q === '1') {
+            localStorage.setItem(key, '1');
+            apply(true);
+          } else if (q === '0') {
+            localStorage.setItem(key, '0');
+            apply(false);
+          } else if (settingOn) {
+            /* Theme setting ON wins over stale localStorage=0 from earlier A/B tests */
+            apply(true);
+          } else if (localStorage.getItem(key) === '1') {
+            apply(true);
+          }
+        } catch (e) {}
+      })();
+    </script>
     {%- comment -%} LCP image preload first — before CSS/JS {%- endcomment -%}
     {%- if template.name == 'index' -%}
       {% render 'lcp-preload-home' %}
@@ -10,7 +68,8 @@
       {% render 'lcp-preload-plp' %}
     {%- endif -%}
 
-    {% render 'rl-defer-non-critical', template_name: template.name, template_suffix: template.suffix | default: '' %}
+    {%- assign rl_template_suffix = template.suffix | default: '' -%}
+    {% render 'rl-defer-non-critical', template_name: template.name, template_suffix: rl_template_suffix %}
 
     {% render 'meta-tags' %}
 
@@ -31,12 +90,10 @@
     {%- endif -%}
     {%- if template.name == 'collection' or template.name == 'search' -%}
       {{ 'base-plp.css' | asset_url | stylesheet_tag: preload: true }}
+      <script src="{{ 'plp-sticky-offset.js' | asset_url }}" defer></script>
     {%- endif -%}
     {%- if template.name == 'product' -%}
       {{ 'pdp.css' | asset_url | stylesheet_tag: preload: true }}
-      <script src="{{ 'rs-upsell-carousel-tracking.js' | asset_url }}" defer></script>
-      <script src="{{ 'product-size-selection-modal.js' | asset_url }}" defer></script>
-      <script src="{{ 'ultimate-bundle-pdp.js' | asset_url }}" defer></script>
     {%- endif -%}
     {%- if template.name == 'cart' -%}
       {{ 'cart.css' | asset_url | stylesheet_tag: preload: true }}
@@ -73,8 +130,10 @@
     {% render 'css-variables' %}
     {% render 'color-schemes' %}
 
-    {%- capture shopify_header -%}{{ content_for_header }}{%- endcapture -%}
-    {% render 'content-for-header', shopify_header: shopify_header, template_name: template.name %}
+    {%- unless rl_stream_header -%}
+      {%- capture shopify_header -%}{{ content_for_header }}{%- endcapture -%}
+      {% render 'content-for-header', shopify_header: shopify_header, template_name: template.name %}
+    {%- endunless -%}
 
     {% render 'head-favicon' %}
 
@@ -136,6 +195,9 @@
     {% render 'hreflang-crawlable-links' %}
 
     {% render 'mobile-floating-nav' %}
+    {%- if template.name == 'product' -%}
+      {% render 'rl-pdp-secondary-scripts' %}
+    {%- endif -%}
     {%- if template.name == 'index' -%}
       {% render 'rl-home-idle-css' %}
     {%- endif -%}
