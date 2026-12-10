@@ -40,15 +40,26 @@
   {% if panel_hero != blank or panel_hero_src != blank %}
     <div class="header__mobile-menu-panel-hero" data-panel-hero>
       {% if panel_hero != blank %}
-        {{ panel_hero | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high', alt: panel_title, class: 'header__mobile-menu-panel-hero-image' }}
+        {%- comment -%} Drawer is closed on load: never compete with the page LCP image. {%- endcomment -%}
+        {{ panel_hero | image_url: width: 560 | image_tag: loading: 'lazy', fetchpriority: 'low', decoding: 'async', alt: panel_title, class: 'header__mobile-menu-panel-hero-image' }}
       {% else %}
+        {%- liquid
+          comment
+            file_url returns the original upload (250 KB+). The CDN resizes it with &width=.
+          endcomment
+          assign panel_hero_src_sized = panel_hero_src
+          if panel_hero_src contains '?'
+            assign panel_hero_src_sized = panel_hero_src | append: '&width=560'
+          endif
+        -%}
         <img
-          src="{{ panel_hero_src }}"
+          src="{{ panel_hero_src_sized }}"
           alt="{{ panel_title | escape }}"
           width="900"
           height="675"
-          loading="eager"
-          fetchpriority="high"
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
           class="header__mobile-menu-panel-hero-image"
         >
       {% endif %}

@@ -113,8 +113,12 @@
   "merchantReturnDays": 14,
   "merchantReturnLink": {{ schema_returns_policy_url | json }},
   "returnMethod": "https://schema.org/ReturnByMail",
-  "returnFees": "https://schema.org/FreeReturn",
-  "refundType": "https://schema.org/StoreCreditRefund",
+  "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+  "restockingFee": 5,
+  "refundType": [
+    "https://schema.org/FullRefund",
+    "https://schema.org/StoreCreditRefund"
+  ],
   "itemCondition": "https://schema.org/NewCondition"
 }
 </script>
