@@ -430,6 +430,68 @@
       endcase
     endif
 
+    comment
+      Search Console striking distance (2026-11-12 → 2026-12-09): these pages sit at
+      position 5-10 on high-volume queries with a weak CTR. The title leads with the exact
+      query people type ("essentials", "tn", "jordan 4", "asics kayano 14", "alo yoga"…),
+      then a reason to click based on what is really in stock. Overrides the Admin SEO
+      fields (FR) and the generic EN generator on purpose. DE keeps its block above.
+    endcomment
+    if locale_base != 'de' and locale_base != 'en'
+      case _rl_handle
+        when 'essentials', 'fear-of-god-essentials'
+          assign seo_page_title = 'Essentials Fear of God Suisse – Pull, hoodie, ensemble'
+          assign seo_page_description = 'Pull, hoodie, short et t-shirt Essentials Fear of God, neufs et authentifiés. Livraison rapide en Suisse, paiement en 3 fois.'
+        when 'nike-air-max-plus-tn', 'air-max-plus', 'tn', 'nike-tn'
+          assign seo_page_title = 'Nike TN Suisse – Air Max Plus TN noir, bleu, blanc'
+          assign seo_page_description = 'Nike TN Air Max Plus neuves et authentifiées : TN noir, Hyper Blue, blanc et éditions rares. Livraison rapide en Suisse, paiement en 3 fois.'
+        when 'alo-yoga', 'alo'
+          assign seo_page_title = 'Alo Yoga Suisse – Sneakers et hoodies Alo authentiques'
+          assign seo_page_description = 'Alo Yoga en Suisse : sneakers, hoodies et sweats Alo neufs et authentiques. Livraison rapide, paiement en 3 fois, certificat inclus.'
+        when 'asics-gel-kayano-14', 'gel-kayano-14', 'kayano-14'
+          assign seo_page_title = 'Asics Kayano 14 Suisse – Gel-Kayano 14 authentiques'
+          assign seo_page_description = 'Asics Gel-Kayano 14 neuves et authentifiées, homme et femme : Cream Black, White Midnight, Pink Glo et collabs. Livraison rapide, paiement en 3 fois.'
+        when 'air-jordan-4', 'jordan-4'
+          assign seo_page_title = 'Jordan 4 Suisse – Air Jordan 4 Retro authentiques'
+          assign seo_page_description = 'Air Jordan 4 Retro neuves et authentifiées : Black Cat, Bred, White Cement, Military Black et collabs. Livraison rapide en Suisse, paiement en 3 fois.'
+        when 'dunk', 'dunk-low', 'nike-dunk'
+          assign seo_page_title = 'Nike Dunk Low Suisse – Panda, Retro et éditions rares'
+          assign seo_page_description = 'Nike Dunk Low neuves et authentifiées : Panda, Grey Fog et éditions rares, homme et femme. Livraison rapide en Suisse, paiement en 3 fois.'
+        when 'onitsuka-tiger', 'onitsuka', 'onitsuka-tokuten'
+          assign seo_page_title = 'Onitsuka Tiger Suisse – Mexico 66 authentiques'
+          assign seo_page_description = 'Onitsuka Tiger Mexico 66, Tokuten et Serrano neuves et authentiques. Livraison rapide en Suisse, paiement en 3 fois, certificat inclus.'
+        when 'nike-air-max-95', 'air-max-95'
+          assign seo_page_title = 'Nike Air Max 95 Suisse – Neon OG et coloris rares'
+          assign seo_page_description = 'Nike Air Max 95 neuves et authentifiées, homme et femme : Neon OG, Triple Black, Grey Fog. Livraison rapide en Suisse, paiement en 3 fois.'
+        when 'chrome-hearts'
+          assign seo_page_title = 'Chrome Hearts Suisse – Pull, t-shirt et hoodie authentiques'
+          assign seo_page_description = 'Chrome Hearts authentique en Suisse : pull, hoodie, t-shirt Cross et accessoires. Authentification multi-points, livraison rapide, paiement en 3 fois.'
+        when 'nike-x-nocta', 'nocta'
+          assign seo_page_title = 'Nike NOCTA Suisse – Hot Step et sneakers NOCTA'
+          assign seo_page_description = 'Nike NOCTA by Drake en Suisse : Hot Step Air Terra et sneakers NOCTA neuves et authentiques. Livraison rapide, paiement en 3 fois.'
+      endcase
+    elsif locale_base == 'en'
+      case _rl_handle
+        when 'essentials', 'fear-of-god-essentials'
+          assign seo_page_title = 'Fear of God Essentials Switzerland – Hoodies & Sweats'
+          assign seo_page_description = 'Fear of God Essentials hoodies, sweatpants, shorts and tees, brand new and verified authentic. Fast delivery in Switzerland.'
+        when 'nike-air-max-plus-tn', 'air-max-plus', 'tn', 'nike-tn'
+          assign seo_page_title = 'Nike TN Air Max Plus – Buy in Switzerland'
+          assign seo_page_description = 'Nike TN Air Max Plus, brand new and verified authentic: black, Hyper Blue, white and rare editions. Fast delivery in Switzerland.'
+        when 'alo-yoga', 'alo'
+          assign seo_page_title = 'Alo Yoga Switzerland – Authentic Alo Sneakers & Hoodies'
+          assign seo_page_description = 'Alo Yoga in Switzerland: Alo sneakers, hoodies and sweats, brand new and verified authentic. Fast delivery in Switzerland.'
+        when 'chrome-hearts'
+          assign seo_page_title = 'Chrome Hearts Switzerland – Hoodies, Tees & Cross'
+          assign seo_page_description = 'Authentic Chrome Hearts in Switzerland: hoodies, Cross tees and accessories, multi-point authentication. Fast delivery in Switzerland.'
+        when 'adidas-samba', 'samba', 'samba-og'
+          assign seo_page_title = 'Adidas Samba – Buy in Switzerland'
+        when 'nike-x-nocta', 'nocta'
+          assign seo_page_title = 'Nike NOCTA – Buy in Switzerland'
+          assign seo_page_description = 'Nike NOCTA by Drake in Switzerland: Hot Step Air Terra and NOCTA sneakers, brand new and verified authentic. Fast delivery in Switzerland.'
+      endcase
+    endif
+
     if current_page != 1
       if locale_base == 'de'
         assign seo_page_description = collection.title | append: ' — Seite ' | append: current_page | append: ' | Weitere authentische Sneakers & Streetwear bei Resell Lausanne.'
