@@ -312,7 +312,7 @@
 
 {% if _show_root %}
 <section class="header__mobile-menu-panel is-active" data-panel-id="root" data-panel-depth="0" aria-hidden="false">
-  {% render 'drawer-menu-panel-hero', show_hero: show_top_image, hero_filename: root_hero_filename, title: drawer_menu_title %}
+  {% render 'drawer-menu-panel-hero', show_hero: show_top_image, hero_filename: root_hero_filename, title: drawer_menu_title, defer_until_intent: true %}
   <div class="header__mobile-menu-panel-header">
     <p class="header__mobile-menu-panel-title">{{ drawer_menu_title }}</p>
     <a class="header__mobile-menu-panel-link" href="{{ view_all_url | default: '/collections/toutes-nos-paires' }}">{{ drawer_view_all }}</a>

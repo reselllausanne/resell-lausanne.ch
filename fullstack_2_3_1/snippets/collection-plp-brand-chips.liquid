@@ -129,7 +129,17 @@
       <div
         class="collection-plp-brand-chips__scroller"
         role="region"
-        aria-label="{{ strip_settings.aria_label | default: 'Filtrer par marque' | escape }}"
+        {%- liquid
+          assign rl_brand_chips_aria = 'Filtrer par marque'
+          if request.locale.iso_code contains 'de'
+            assign rl_brand_chips_aria = 'Nach Marke filtern'
+          elsif request.locale.iso_code contains 'en'
+            assign rl_brand_chips_aria = 'Filter by brand'
+          else
+            assign rl_brand_chips_aria = strip_settings.aria_label | default: rl_brand_chips_aria
+          endif
+        -%}
+        aria-label="{{ rl_brand_chips_aria | escape }}"
         data-collection-plp-brand-scroller
       >
         <ul class="collection-plp-brand-chips__track" role="list">

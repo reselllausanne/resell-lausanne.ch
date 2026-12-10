@@ -1300,10 +1300,14 @@
           },
           { once: true, passive: true }
         );
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(deferChipPrefetch, { timeout: deferCatalogPrefetch ? 10000 : 8000 });
-        } else {
-          setTimeout(deferChipPrefetch, deferCatalogPrefetch ? 8000 : 6000);
+        /* Mobile: neighbour collections (7 HTML fetches, ~1 MB) are warmed on first touch/scroll only.
+           The idle trigger fired right after load and competed with the LCP image. */
+        if (isDesktop) {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(deferChipPrefetch, { timeout: deferCatalogPrefetch ? 10000 : 8000 });
+          } else {
+            setTimeout(deferChipPrefetch, deferCatalogPrefetch ? 8000 : 6000);
+          }
         }
       }
     }

@@ -50,6 +50,11 @@
       assign rl_loading = 'eager'
       assign rl_fetchpriority = 'high'
       assign rl_decoding = 'sync'
+    elsif is_active
+      assign rl_loading = 'eager'
+      assign rl_fetchpriority = 'high'
+    elsif is_active == false
+      assign rl_fetchpriority = 'low'
     endif
   -%}
   <picture>

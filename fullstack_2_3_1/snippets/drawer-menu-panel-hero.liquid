@@ -11,6 +11,8 @@
   @param {string} [title] - Alt text
   @param {image} [hero_image] - Optional image override
   @param {string} [hero_filename] - Shopify Files filename, e.g. menu-demo-sneakers.jpg
+  @param {boolean} [defer_until_intent] - Root panel only: it sits in the DOM on every page while the drawer
+    is closed, so keep a 1px placeholder and let header.js set the real src on drawer intent / open.
 {% enddoc %}
 
 {% if show_hero %}
@@ -40,26 +42,29 @@
   {% if panel_hero != blank or panel_hero_src != blank %}
     <div class="header__mobile-menu-panel-hero" data-panel-hero>
       {% if panel_hero != blank %}
-        {%- comment -%} Drawer is closed on load: never compete with the page LCP image. {%- endcomment -%}
-        {{ panel_hero | image_url: width: 560 | image_tag: loading: 'lazy', fetchpriority: 'low', decoding: 'async', alt: panel_title, class: 'header__mobile-menu-panel-hero-image' }}
+        {{ panel_hero | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high', alt: panel_title, class: 'header__mobile-menu-panel-hero-image' }}
       {% else %}
         {%- liquid
           comment
-            file_url returns the original upload (250 KB+). The CDN resizes it with &width=.
+            file_url returns the original upload (250 KB). The CDN resizes it with &width=.
+            Must stay identical to data-drawer-hero-src in header-drawer-menu.liquid (intent preload).
           endcomment
-          assign panel_hero_src_sized = panel_hero_src
           if panel_hero_src contains '?'
-            assign panel_hero_src_sized = panel_hero_src | append: '&width=560'
+            assign panel_hero_src = panel_hero_src | append: '&width=600'
           endif
         -%}
         <img
-          src="{{ panel_hero_src_sized }}"
+          {% if defer_until_intent -%}
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            data-rl-drawer-hero-src="{{ panel_hero_src }}"
+          {%- else -%}
+          src="{{ panel_hero_src }}"
+          {%- endif %}
           alt="{{ panel_title | escape }}"
           width="900"
           height="675"
-          loading="lazy"
-          decoding="async"
-          fetchpriority="low"
+          loading="eager"
+          fetchpriority="high"
           class="header__mobile-menu-panel-hero-image"
         >
       {% endif %}

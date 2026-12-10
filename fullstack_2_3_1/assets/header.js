@@ -97,6 +97,7 @@ class HeaderComponent extends HTMLElement {
 
     this.#hydrateLegacyDeferredPanels();
     this.#preloadDrawerHeroOnIntent();
+    this.#activateDrawerHeroImages();
     this.#boostVisibleMenuThumbs(this.#rootMenuPanel(), 8);
     document.dispatchEvent(new CustomEvent('rl:drawer-intent'));
   }
@@ -364,6 +365,17 @@ class HeaderComponent extends HTMLElement {
     link.href = heroSrc;
     link.setAttribute('data-rl-drawer-hero-preload', '');
     document.head.appendChild(link);
+  }
+
+  /* Root drawer hero ships with a 1px placeholder so it never loads while the drawer is closed. */
+  #activateDrawerHeroImages() {
+    this.mobileMenu?.querySelectorAll('img[data-rl-drawer-hero-src]').forEach((img) => {
+      const src = img.getAttribute('data-rl-drawer-hero-src');
+      img.removeAttribute('data-rl-drawer-hero-src');
+      if (src) {
+        img.src = src;
+      }
+    });
   }
 
   #rootMenuPanel() {

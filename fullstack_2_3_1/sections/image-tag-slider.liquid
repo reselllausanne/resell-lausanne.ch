@@ -175,6 +175,16 @@
                         if forloop.index <= rl_eager_cap
                           assign rl_img_eager = true
                         endif
+                        # Rails below the fold (4th section on home, 2nd elsewhere): keep the real src
+                        # but let the browser lazy-load it, so it stops competing with the LCP image.
+                        assign rl_rail_native_lazy = false
+                        if section.index != blank
+                          if section.index > 3
+                            assign rl_rail_native_lazy = true
+                          elsif template.name != 'index' and section.index > 1
+                            assign rl_rail_native_lazy = true
+                          endif
+                        endif
                         assign rl_product_img_src = product.featured_image | image_url: width: 640
                       %}
                       {% render 'rl-deferred-img',
@@ -184,7 +194,8 @@
                         alt: product.title,
                         width: 320,
                         height: 400,
-                        eager: rl_img_eager
+                        eager: rl_img_eager,
+                        native_lazy: rl_rail_native_lazy
                       %}
                     {% else %}
                       <span class="rl-image-tag-slider__placeholder" aria-hidden="true"></span>
@@ -222,6 +233,10 @@
 
                 if card_manual_image == blank and card_image_asset != blank
                   assign card_image_url = card_image_asset | asset_url
+                  # Home strip thumbs are shown at 36px: ask the CDN for 108px (3x) instead of the 700px original.
+                  if home_strip and card_image_url contains '?'
+                    assign card_image_url = card_image_url | append: '&width=108'
+                  endif
                 endif
 
                 if card_link contains '/collections/'
@@ -286,9 +301,21 @@
                   endif
                 endif
 
+                capture card_link
+                  render 'rl-localize-href', href: card_link
+                endcapture
+
                 assign card_img_eager = false
                 if brand_rail and forloop.index <= desktop_cols
                   assign card_img_eager = true
+                endif
+                assign rl_rail_native_lazy = false
+                if section.index != blank
+                  if section.index > 3
+                    assign rl_rail_native_lazy = true
+                  elsif template.name != 'index' and section.index > 1
+                    assign rl_rail_native_lazy = true
+                  endif
                 endif
               -%}
               <li class="rl-image-tag-slider__item" {{ block.shopify_attributes }}>
@@ -300,7 +327,8 @@
                   collection_image: block_col_image,
                   link: card_link,
                   compact: home_strip,
-                  eager: card_img_eager
+                  eager: card_img_eager,
+                  native_lazy: rl_rail_native_lazy
                 %}
               </li>
             {% endfor %}

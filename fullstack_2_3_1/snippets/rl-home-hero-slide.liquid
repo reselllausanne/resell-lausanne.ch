@@ -21,6 +21,9 @@
 
 {% liquid
   assign slide_link = button_link
+  capture slide_link
+    render 'rl-localize-href', href: slide_link
+  endcapture
   assign hide_card = hide_cta_card | default: false
 %}
 
@@ -43,7 +46,8 @@
       default_desktop_filename: default_desktop_filename,
       default_mobile_filename: default_mobile_filename,
       alt: alt,
-      is_first: is_lcp
+      is_first: is_lcp,
+      is_active: is_active
     %}
   </div>
 

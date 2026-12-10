@@ -68,7 +68,7 @@
           class="filters-sheet__close"
           type="button"
           data-ref="sheet-close"
-          aria-label="Fermer"
+          aria-label="{%- if request.locale.iso_code contains 'de' -%}Schliessen{%- elsif request.locale.iso_code contains 'en' -%}Close{%- else -%}Fermer{%- endif -%}"
         >
           {% render 'icon', icon: 'close' %}
         </button>
@@ -155,13 +155,13 @@
           </filter-component>
         </div>
 
-        <div class="filters-sheet__footer" role="group" aria-label="Actions filtres">
+        <div class="filters-sheet__footer" role="group" aria-label="{{ 'collections.filters.filter' | t | escape }}">
           <button
             class="filters-sheet__btn filters-sheet__btn--reset"
             type="button"
             data-ref="sheet-reset"
           >
-            Réinitialiser
+            {{ 'collections.filters.clear' | t }}
           </button>
           <button
             class="filters-sheet__btn filters-sheet__btn--apply"
