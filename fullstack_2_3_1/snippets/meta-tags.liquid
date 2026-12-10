@@ -19,6 +19,17 @@
 
   if request.page_type == 'index'
     assign seo_page_description = seo_page_description | default: 'Resell Lausanne — spécialiste suisse des sneakers et streetwear authentiques. Plus de 20 000 références, livraison en Suisse et en Europe, authenticité garantie.'
+    comment
+      /de and /en home: the admin translations were old machine output
+      (Verkauf von Turnschuhen - Lausanne CH / Sneakers sale - Lausanne CH). Keyword titles per locale.
+    endcomment
+    if locale_base == 'de'
+      assign seo_page_title = 'Resell Lausanne — Sneaker & Streetwear kaufen Schweiz'
+      assign seo_page_description = 'Schweizer Online-Shop für limitierte Sneaker und Streetwear. Über 20 000 Artikel, von Hand auf Echtheit geprüft: Air Jordan, Nike Dunk, Yeezy, Asics, Fear of God. Versand in die ganze Schweiz.'
+    elsif locale_base == 'en'
+      assign seo_page_title = 'Resell Lausanne — Authentic Sneakers & Streetwear Switzerland'
+      assign seo_page_description = 'Swiss online store for limited sneakers and premium streetwear. 20,000+ items authenticated by hand: Air Jordan, Nike Dunk, Yeezy, Asics, Fear of God. Shipping across Switzerland and Europe.'
+    endif
   endif
 
   if request.page_type == 'blog'

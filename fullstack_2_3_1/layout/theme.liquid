@@ -167,7 +167,8 @@
     </script>
     {% comment %} theme-check-enable RemoteAsset {% endcomment %}
 
-  <link rel="llms-txt" href="{{ shop.url }}/llms.txt" type="text/plain" data-no-locale-lock>
+  {%- comment -%} /llms.txt at the root is Shopify's generic agent doc; the store's own facts live in the theme asset. {%- endcomment -%}
+  <link rel="llms-txt" href="{{ 'llms.txt' | asset_url }}" type="text/plain" data-no-locale-lock>
   <link rel="alternate" href="{{ shop.url }}/agents.md" type="text/markdown" title="Agent commerce guide" data-no-locale-lock>
   </head>
 
