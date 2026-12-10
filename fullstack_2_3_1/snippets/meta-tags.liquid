@@ -1027,7 +1027,7 @@
               comment
                 Real checkout rates (same tiers as rs-pdp-schema.liquid): CH 7 CHF, free from
                 50 CHF; France 10 EUR; Europe zone (DE, AT, IT, ES, NL) 30 CHF; all free from
-                250. Belgium has no shipping zone, so it is not listed.
+                250. Europe zone = the 26 EU countries other than France (checkout zone + market, 2026-12-10).
               endcomment
               assign v_ship_ch = '7'
               assign v_ship_fr = '10'
@@ -1043,7 +1043,7 @@
             "shippingDetails": [
               {"@type": "OfferShippingDetails", "name": "Livraison standard Suisse", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CH"}, "shippingRate": {"@type": "MonetaryAmount", "value": {{ v_ship_ch | json }}, "currency": "CHF"}},
               {"@type": "OfferShippingDetails", "name": "Livraison standard France", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "FR"}, "shippingRate": {"@type": "MonetaryAmount", "value": {{ v_ship_fr | json }}, "currency": "EUR"}},
-              {"@type": "OfferShippingDetails", "name": "Livraison standard Europe", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": ["DE", "AT", "IT", "ES", "NL"]}, "shippingRate": {"@type": "MonetaryAmount", "value": {{ v_ship_eu | json }}, "currency": "CHF"}}
+              {"@type": "OfferShippingDetails", "name": "Livraison standard Europe", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]}, "shippingRate": {"@type": "MonetaryAmount", "value": {{ v_ship_eu | json }}, "currency": "CHF"}}
               {%- if v_has_express -%}
               ,
               {
@@ -1051,7 +1051,7 @@
                 "name": "Livraison express",
                 "shippingDestination": {
                   "@type": "DefinedRegion",
-                  "addressCountry": ["CH", "FR", "DE", "IT", "ES", "NL", "AT"]
+                  "addressCountry": ["CH", "FR", "AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]
                 },
                 "shippingRate": {
                   "@type": "MonetaryAmount",
