@@ -6,17 +6,69 @@
   @param autres_active {boolean}
 {% endcomment %}
 {% if mode == 'primary' %}
-  {% render 'collection-plp-brand-chip', title: 'Air Jordan', url: collections['air-jordan'].url | default: '/collections/air-jordan', handle: 'air-jordan', chip_eager: true %}
-  {% render 'collection-plp-brand-chip', title: 'Nike', url: collections['nike'].url | default: '/collections/nike', handle: 'nike', chip_eager: true %}
-  {% render 'collection-plp-brand-chip', title: 'Asics', url: collections['asics'].url | default: '/collections/asics', handle: 'asics' %}
-  {% render 'collection-plp-brand-chip', title: 'Yeezy', url: collections['yeezy'].url | default: '/collections/yeezy', handle: 'yeezy' %}
-  {% render 'collection-plp-brand-chip', title: 'Adidas', url: collections['adidas'].url | default: '/collections/adidas', handle: 'adidas' %}
-  {% render 'collection-plp-brand-chip', title: 'New Balance', url: collections['new-balance'].url | default: '/collections/new-balance', handle: 'new-balance' %}
-  {% render 'collection-plp-brand-chip', title: 'Maison Mihara', url: collections['maison-mihara'].url | default: '/collections/maison-mihara', handle: 'maison-mihara' %}
-  {% render 'collection-plp-brand-chip', title: 'Saucony', url: collections['saucony'].url | default: '/collections/saucony', handle: 'saucony' %}
-  {% render 'collection-plp-brand-chip', title: 'Mizuno', url: collections['mizuno'].url | default: '/collections/mizuno', handle: 'mizuno' %}
+  {% render 'collection-plp-brand-chip', title: 'Air Jordan', url: collections.air-jordan.url, default: '/collections/air-jordan', handle: 'air-jordan', chip_eager: true %}
+  {% render 'collection-plp-brand-chip', title: 'Nike', url: collections.nike.url, default: '/collections/nike', handle: 'nike', chip_eager: true %}
+  {% render 'collection-plp-brand-chip', title: 'Asics', url: collections.asics.url, default: '/collections/asics', handle: 'asics' %}
+  {% render 'collection-plp-brand-chip', title: 'Yeezy', url: collections.yeezy.url, default: '/collections/yeezy', handle: 'yeezy' %}
+  {% render 'collection-plp-brand-chip', title: 'Adidas', url: collections.adidas.url, default: '/collections/adidas', handle: 'adidas' %}
+  {% render 'collection-plp-brand-chip', title: 'New Balance', url: collections.new-balance.url, default: '/collections/new-balance', handle: 'new-balance' %}
+  {% render 'collection-plp-brand-chip', title: 'Maison Mihara', url: collections.maison-mihara.url, default: '/collections/maison-mihara', handle: 'maison-mihara' %}
+  {% render 'collection-plp-brand-chip', title: 'Saucony', url: collections.saucony.url, default: '/collections/saucony', handle: 'saucony' %}
+  {% render 'collection-plp-brand-chip', title: 'Mizuno', url: collections.mizuno.url, default: '/collections/mizuno', handle: 'mizuno' %}
   {% render 'collection-plp-brand-chip', title: 'Autres marques', url: autres_url, handle: 'autres-marques', active: autres_active, placeholder: true %}
 {% else %}
   {% render 'menu-other-sneaker-brands', format: 'chips' %}
   {% render 'collection-plp-brand-chip', title: 'Autres marques', url: autres_url, handle: 'autres-marques', active: autres_active, placeholder: true %}
 {% endif %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'collection-plp-brand-chip', title: 'Air Jordan', url: collections['air-jordan'].url
+    | default: '/collections/air-jordan', handle: 'air-jordan', chip_eager: true %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'Air Jordan', url: collections.air-jordan.url,
+    default: '/collections/air-jordan', handle: 'air-jordan', chip_eager: true %}"
+  position: 211..381
+- from: "{% render 'collection-plp-brand-chip', title: 'Nike', url: collections['nike'].url
+    | default: '/collections/nike', handle: 'nike', chip_eager: true %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'Nike', url: collections.nike.url,
+    default: '/collections/nike', handle: 'nike', chip_eager: true %}"
+  position: 384..530
+- from: "{% render 'collection-plp-brand-chip', title: 'Asics', url: collections['asics'].url
+    | default: '/collections/asics', handle: 'asics' %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'Asics', url: collections.asics.url,
+    default: '/collections/asics', handle: 'asics' %}"
+  position: 533..665
+- from: "{% render 'collection-plp-brand-chip', title: 'Yeezy', url: collections['yeezy'].url
+    | default: '/collections/yeezy', handle: 'yeezy' %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'Yeezy', url: collections.yeezy.url,
+    default: '/collections/yeezy', handle: 'yeezy' %}"
+  position: 668..800
+- from: "{% render 'collection-plp-brand-chip', title: 'Adidas', url: collections['adidas'].url
+    | default: '/collections/adidas', handle: 'adidas' %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'Adidas', url: collections.adidas.url,
+    default: '/collections/adidas', handle: 'adidas' %}"
+  position: 803..939
+- from: "{% render 'collection-plp-brand-chip', title: 'New Balance', url: collections['new-balance'].url
+    | default: '/collections/new-balance', handle: 'new-balance' %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'New Balance', url: collections.new-balance.url,
+    default: '/collections/new-balance', handle: 'new-balance' %}"
+  position: 942..1098
+- from: "{% render 'collection-plp-brand-chip', title: 'Maison Mihara', url: collections['maison-mihara'].url
+    | default: '/collections/maison-mihara', handle: 'maison-mihara' %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'Maison Mihara', url: collections.maison-mihara.url,
+    default: '/collections/maison-mihara', handle: 'maison-mihara' %}"
+  position: 1101..1265
+- from: "{% render 'collection-plp-brand-chip', title: 'Saucony', url: collections['saucony'].url
+    | default: '/collections/saucony', handle: 'saucony' %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'Saucony', url: collections.saucony.url,
+    default: '/collections/saucony', handle: 'saucony' %}"
+  position: 1268..1408
+- from: "{% render 'collection-plp-brand-chip', title: 'Mizuno', url: collections['mizuno'].url
+    | default: '/collections/mizuno', handle: 'mizuno' %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'Mizuno', url: collections.mizuno.url,
+    default: '/collections/mizuno', handle: 'mizuno' %}"
+  position: 1411..1547
+{% endcomment %}

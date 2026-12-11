@@ -1,0 +1,33 @@
+{%- doc -%}
+  Lookup gated Size count from plp-sale-size-counts map.
+  Tries filter value then label. Blank output = key missing (caller keeps Shopify count).
+
+  @param {string} map - `|key:count|...`
+  @param {string} [value]
+  @param {string} [label]
+{%- enddoc -%}
+{%- liquid
+  assign plp_get_out = ''
+  assign plp_get_map = map | default: '' | strip
+  if plp_get_map != blank
+    assign want_value = value | default: '' | append: '' | strip
+    assign want_label = label | default: '' | append: '' | strip
+    assign parts = plp_get_map | split: '|'
+    for part in parts
+      if part == blank
+        continue
+      endif
+      assign p_key = part | split: ':' | first | strip
+      assign p_cnt = part | split: ':' | last | strip
+      if want_value != blank and p_key == want_value
+        assign plp_get_out = p_cnt
+        break
+      endif
+      if plp_get_out == blank and want_label != blank and p_key == want_label
+        assign plp_get_out = p_cnt
+        break
+      endif
+    endfor
+  endif
+-%}
+{{- plp_get_out -}}

@@ -1080,3 +1080,74 @@
       opacity: 1;
     }
   }
+
+  /* Desktop header — mid widths: text scales with viewport, logo never overlapped, search fills the rest */
+  .rl-desktop-header__logo {
+    min-width: max-content;
+  }
+
+  .rl-desktop-header__left {
+    overflow: hidden;
+  }
+
+  .rl-desktop-header__links {
+    overflow: hidden;
+    flex-wrap: nowrap;
+  }
+
+  @media screen and (min-width: 768px) and (max-width: 1279.98px) {
+    .rl-desktop-header__grid {
+      grid-template-columns: auto minmax(140px, 1fr) auto;
+      column-gap: clamp(10px, 1.6vw, 20px);
+      padding-left: clamp(12px, 2vw, 24px);
+      padding-right: clamp(12px, 2vw, 24px);
+    }
+
+    .rl-desktop-header__left {
+      grid-column: 1;
+      gap: clamp(8px, 1.6vw, 24px);
+      min-width: 0;
+    }
+
+    .rl-desktop-header__search {
+      grid-column: 2;
+      width: 100%;
+      max-width: none;
+    }
+
+    .rl-desktop-header__icons {
+      grid-column: 3;
+      gap: clamp(2px, 0.8vw, 12px);
+    }
+
+    .rl-desktop-header__logo-text {
+      font-size: clamp(17px, 2.1vw, 22px);
+    }
+
+    .rl-desktop-header__links {
+      flex: 0 1 auto;
+      width: auto;
+      gap: 0;
+    }
+
+    .rl-desktop-header__link {
+      font-size: clamp(11px, 1.2vw, 13px);
+      padding: 8px clamp(4px, 0.7vw, 8px);
+    }
+  }
+
+  /* 768-1279: keep nav links visible (like wethenew); search becomes a compact field instead of eating the bar */
+  @media screen and (min-width: 768px) and (max-width: 1279.98px) {
+    .rl-desktop-header__grid {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+    }
+
+    .rl-desktop-header__search {
+      justify-self: end;
+      width: clamp(130px, 17vw, 230px);
+    }
+
+    .rl-desktop-header__links {
+      display: flex;
+    }
+  }

@@ -1,0 +1,28 @@
+{%- comment -%}
+  Prefix a hand-typed internal path (/collections/x) with the active locale root (/de, /en).
+  Theme-editor text links are stored as plain strings, so Shopify does not localize them:
+  crawlers on /de were sent back to the French URLs.
+  Leaves untouched: blank, external (http, //), anchors, and paths already under the locale root.
+
+  Usage: {% capture my_href %}{% render 'rl-localize-href', href: my_href %}{% endcapture %}
+  @param {string} href
+{%- endcomment -%}
+{%- liquid
+  assign _rl_href = href | default: '' | strip
+  assign _rl_root = routes.root_url
+  if _rl_root != '/' and _rl_href != blank
+    assign _rl_first = _rl_href | slice: 0, 1
+    assign _rl_two = _rl_href | slice: 0, 2
+    assign _rl_root_slash = _rl_root | append: '/'
+    assign _rl_root_len = _rl_root_slash | size
+    assign _rl_head = _rl_href | slice: 0, _rl_root_len
+    if _rl_first == '/' and _rl_two != '//' and _rl_head != _rl_root_slash and _rl_href != _rl_root
+      if _rl_href == '/'
+        assign _rl_href = _rl_root
+      else
+        assign _rl_href = _rl_root | append: _rl_href
+      endif
+    endif
+  endif
+  echo _rl_href
+-%}

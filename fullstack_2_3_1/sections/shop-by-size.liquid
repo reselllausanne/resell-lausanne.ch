@@ -1,0 +1,459 @@
+{%- doc -%}
+  Homepage Shop by Size — Express 48H-style product rail.
+  Each card = EU size with sneaker image + size overlay → BFCM size filter URL.
+{%- enddoc -%}
+
+{%- liquid
+  capture bfcm_cfg
+    render 'bfcm-config'
+  endcapture
+  assign bfcm_p = bfcm_cfg | strip | split: '|'
+-%}
+{%- if bfcm_p[0] == '1' or request.design_mode or section.settings.always_show -%}
+
+{%- liquid
+  assign locale_iso = request.locale.iso_code | default: localization.language.iso_code | default: 'fr' | downcase
+  assign locale_base = locale_iso | split: '-' | first
+
+  assign target = section.settings.collection
+  if target != blank
+    assign base_url = target.url
+  else
+    assign base_url = '/collections/black-friday'
+  endif
+
+  assign image_col = section.settings.image_collection
+  if image_col == blank
+    assign image_col = target
+  endif
+  if image_col == blank
+    assign image_col = collections['black-friday']
+  endif
+
+  assign heading = section.settings.heading | strip
+  assign eyebrow = section.settings.eyebrow | strip
+  assign subheading = section.settings.subheading | strip
+  assign cta_label = section.settings.cta_label | strip
+  assign deal_badge = section.settings.deal_badge | strip
+  assign sizes_raw = section.settings.sizes | default: '36,37,38,39,40,41,42,43,44,45,46' | strip
+  assign size_list = sizes_raw | split: ','
+  assign filter_param = section.settings.filter_param | default: 'filter.v.option.size' | strip
+  assign color_scheme = section.settings.color_scheme | default: 'scheme-1'
+  if color_scheme == blank
+    assign color_scheme = 'scheme-1'
+  endif
+
+  assign desktop_cols = section.settings.desktop_columns | default: 4
+  if desktop_cols < 2
+    assign desktop_cols = 2
+  endif
+  if desktop_cols > 6
+    assign desktop_cols = 6
+  endif
+
+  assign show_heading_link = section.settings.show_heading_link
+  assign show_rail_arrows = section.settings.show_rail_arrows
+  assign show_deal_badge = section.settings.show_deal_badge
+
+  assign prev_label = 'Previous'
+  assign next_label = 'Next'
+  if locale_base == 'fr'
+    assign prev_label = 'Precedent'
+    assign next_label = 'Suivant'
+  elsif locale_base == 'de'
+    assign prev_label = 'Zuruck'
+    assign next_label = 'Weiter'
+  endif
+
+  if heading == blank
+    assign heading = 'home.shop_by_size.heading' | t
+  endif
+  if cta_label == blank
+    assign cta_label = 'home.shop_by_size.cta' | t
+  endif
+  if deal_badge == blank
+    assign deal_badge = 'home.shop_by_size.deal_badge' | t
+  endif
+
+  capture heading
+    render 'rl-locale-copy-de', text: heading
+  endcapture
+  assign heading = heading | strip
+  capture eyebrow
+    render 'rl-locale-copy-de', text: eyebrow
+  endcapture
+  assign eyebrow = eyebrow | strip
+  capture subheading
+    render 'rl-locale-copy-de', text: subheading
+  endcapture
+  assign subheading = subheading | strip
+  capture cta_label
+    render 'rl-locale-copy-de', text: cta_label
+  endcapture
+  assign cta_label = cta_label | strip
+  capture deal_badge
+    render 'rl-locale-copy-de', text: deal_badge
+  endcapture
+  assign deal_badge = deal_badge | strip
+
+  assign pool_handles = ''
+  if image_col != blank
+    for product in image_col.products limit: 18
+      if product.featured_image != blank
+        assign pool_handles = pool_handles | append: product.handle | append: ','
+      endif
+    endfor
+  endif
+  assign pool_list = pool_handles | split: ','
+  assign pool_count = 0
+  for h in pool_list
+    if h != blank
+      assign pool_count = pool_count | plus: 1
+    endif
+  endfor
+-%}
+
+{{ 'shop-by-size.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="
+    rl-image-tag-slider
+    rl-image-tag-slider--brand-rail
+    rl-image-tag-slider--collection
+    rl-shop-size-rail
+    color-{{ color_scheme }}
+  "
+  style="
+    --rl-desktop-cols: {{ desktop_cols }};
+    --rl-rail-gap: 16px;
+    --rl-shop-size-pad-top: {{ section.settings.padding_top }}px;
+    --rl-shop-size-pad-bottom: {{ section.settings.padding_bottom }}px;
+  "
+  data-rl-shop-by-size
+>
+  <div class="rl-image-tag-slider__base">
+    <div class="rl-image-tag-slider__inner">
+      {%- if eyebrow != blank or heading != blank or subheading != blank -%}
+        <div class="rl-image-tag-slider__head rl-image-tag-slider__head--premium rl-shop-size-rail__head">
+          <div class="rl-shop-size-rail__headCopy">
+            {%- if eyebrow != blank -%}
+              <p class="rl-shop-size-rail__eyebrow">{{ eyebrow | escape }}</p>
+            {%- endif -%}
+            {%- if heading != blank -%}
+              <h2 class="rl-image-tag-slider__heading">{{ heading | escape }}</h2>
+            {%- endif -%}
+            {%- if subheading != blank -%}
+              <p class="rl-shop-size-rail__subheading">{{ subheading | escape }}</p>
+            {%- endif -%}
+          </div>
+          <div class="rl-image-tag-slider__headActions">
+            {%- if show_heading_link and cta_label != blank -%}
+              <a
+                class="rl-image-tag-slider__voir-plus"
+                href="{{ base_url }}"
+                data-rl-fast-collection-link
+                data-no-locale-lock
+              >
+                {{ cta_label | escape }}
+              </a>
+            {%- endif -%}
+            {%- if show_rail_arrows -%}
+              <div class="rl-image-tag-slider__railArrows">
+                <button
+                  type="button"
+                  class="rl-image-tag-slider__railBtn rl-image-tag-slider__railBtn--prev"
+                  aria-label="{{ prev_label }}"
+                  data-rl-rail-prev
+                >
+                  {% render 'icon', icon: 'arrow_back' %}
+                </button>
+                <button
+                  type="button"
+                  class="rl-image-tag-slider__railBtn rl-image-tag-slider__railBtn--next"
+                  aria-label="{{ next_label }}"
+                  data-rl-rail-next
+                >
+                  {% render 'icon', icon: 'arrow_forward' %}
+                </button>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div
+        class="rl-image-tag-slider__scroller"
+        role="region"
+        aria-label="{{ 'home.shop_by_size.grid_label' | t | escape }}"
+        {% if show_rail_arrows %}
+          data-rl-rail-scroller
+        {% endif %}
+      >
+        <ul class="rl-image-tag-slider__track" role="list">
+          {%- assign size_i = 0 -%}
+          {%- for raw_size in size_list -%}
+            {%- assign size_value = raw_size | strip -%}
+            {%- if size_value == blank -%}
+              {%- continue -%}
+            {%- endif -%}
+
+            {%- liquid
+              # Whole + half (.5) so PLP shows e.g. 36 and 36.5 (Shopify repeat param).
+              # Catalog half sizes use dot (36.5), not comma — see plp-sale-size-map hits.
+              assign size_half = size_value | append: '.5'
+              assign size_url = base_url | append: '?' | append: filter_param | append: '=' | append: size_value
+              assign size_url = size_url | append: '&' | append: filter_param | append: '=' | append: size_half
+              assign card_image = nil
+              assign card_alt = size_value
+
+              if pool_count > 0
+                assign want = size_i | modulo: pool_count
+                assign pick_handle = pool_list[want]
+                if pick_handle != blank
+                  assign pick_product = all_products[pick_handle]
+                  if pick_product != blank and pick_product.featured_image != blank
+                    assign card_image = pick_product.featured_image
+                    assign card_alt = pick_product.title
+                  endif
+                endif
+              endif
+
+              assign size_i = size_i | plus: 1
+              assign rl_img_eager = false
+              if size_i <= desktop_cols
+                assign rl_img_eager = true
+              endif
+            -%}
+
+            <li class="rl-image-tag-slider__item">
+              <a
+                class="rl-image-tag-slider__card rl-shop-size-rail__card"
+                href="{{ size_url }}"
+                data-rl-fast-collection-link
+                data-no-locale-lock
+                data-rl-shop-size="{{ size_value | escape }}"
+                aria-label="{{ 'home.shop_by_size.card_label' | t: size: size_value | escape }}"
+              >
+                <span class="rl-image-tag-slider__media">
+                  {%- if card_image != blank -%}
+                    {%- capture product_srcset -%}
+                      {{ card_image | image_url: width: 180 }} 180w, {{ card_image | image_url: width: 260 }} 260w, {{ card_image | image_url: width: 360 }} 360w, {{ card_image | image_url: width: 480 }} 480w, {{ card_image | image_url: width: 640 }} 640w
+                    {%- endcapture -%}
+                    {%- assign rl_product_img_src = card_image | image_url: width: 640 -%}
+                    {% render 'rl-deferred-img',
+                      lazy_src: rl_product_img_src,
+                      lazy_srcset: product_srcset,
+                      sizes: '(max-width: 749px) 44vw, (max-width: 1100px) 26vw, clamp(120px, 16vw, 220px)',
+                      alt: card_alt,
+                      width: 320,
+                      height: 400,
+                      eager: rl_img_eager
+                    %}
+                  {%- else -%}
+                    <span class="rl-image-tag-slider__placeholder" aria-hidden="true"></span>
+                  {%- endif -%}
+                  {%- if show_deal_badge and deal_badge != blank -%}
+                    <span class="rl-shop-size-rail__deal-badge" aria-hidden="true">{{ deal_badge | escape }}</span>
+                  {%- endif -%}
+                  <span class="rl-shop-size-rail__overlay" aria-hidden="true">{{ size_value | escape }}</span>
+                </span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if show_rail_arrows -%}
+  <script>
+    (function () {
+      var root = document.getElementById('shopify-section-{{ section.id }}');
+      if (!root) return;
+      var scroller = root.querySelector('[data-rl-rail-scroller]');
+      var prev = root.querySelector('[data-rl-rail-prev]');
+      var next = root.querySelector('[data-rl-rail-next]');
+      if (!scroller || !prev || !next) return;
+
+      var rafScheduled = false;
+      var lastClientWidth = 0;
+
+      function readAndApply() {
+        rafScheduled = false;
+        var scrollLeft = scroller.scrollLeft;
+        var scrollWidth = scroller.scrollWidth;
+        var clientWidth = scroller.clientWidth;
+        lastClientWidth = clientWidth;
+        var max = scrollWidth - clientWidth - 1;
+        if (max < 0) max = 0;
+        var atStart = scrollLeft <= 1;
+        var atEnd = scrollLeft >= max - 1;
+        if (prev.disabled !== atStart) {
+          prev.disabled = atStart;
+          prev.setAttribute('aria-disabled', atStart ? 'true' : 'false');
+        }
+        if (next.disabled !== atEnd) {
+          next.disabled = atEnd;
+          next.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
+        }
+      }
+
+      function syncArrows() {
+        if (rafScheduled) return;
+        rafScheduled = true;
+        requestAnimationFrame(readAndApply);
+      }
+
+      function pageStep() {
+        return Math.max(1, lastClientWidth || scroller.clientWidth);
+      }
+
+      prev.addEventListener('click', function () {
+        if (prev.disabled) return;
+        scroller.scrollBy({ left: -pageStep(), behavior: 'smooth' });
+      });
+      next.addEventListener('click', function () {
+        if (next.disabled) return;
+        scroller.scrollBy({ left: pageStep(), behavior: 'smooth' });
+      });
+      scroller.addEventListener('scroll', syncArrows, { passive: true });
+      if ('onscrollend' in window) {
+        scroller.addEventListener('scrollend', syncArrows);
+      }
+      window.addEventListener('resize', syncArrows, { passive: true });
+
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(syncArrows, { timeout: 1500 });
+      } else {
+        setTimeout(syncArrows, 200);
+      }
+    })();
+  </script>
+{%- endif -%}
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Shop by Size",
+  "tag": "section",
+  "class": "section-shop-by-size",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow banner"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choisis ta taille"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Supporting line"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Voir plus label",
+      "default": "Voir plus"
+    },
+    {
+      "type": "text",
+      "id": "deal_badge",
+      "label": "Deal badge on cards",
+      "default": "-50%"
+    },
+    {
+      "type": "checkbox",
+      "id": "always_show",
+      "label": "Afficher avant ouverture BFCM (thème test / preview)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_deal_badge",
+      "label": "Show deal badge on cards",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading_link",
+      "label": "Show “Voir plus” in header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rail_arrows",
+      "label": "Show scroll arrows",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "desktop_columns",
+      "label": "Desktop visible columns",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Target collection (BFCM links)"
+    },
+    {
+      "type": "collection",
+      "id": "image_collection",
+      "label": "Image source collection",
+      "info": "Distinct product images mapped onto sizes 36→46. Falls back to target collection."
+    },
+    {
+      "type": "text",
+      "id": "filter_param",
+      "label": "Size filter param",
+      "default": "filter.v.option.size",
+      "info": "Shopify storefront filter query key used by the BFCM PLP."
+    },
+    {
+      "type": "text",
+      "id": "sizes",
+      "label": "EU sizes (comma-separated)",
+      "default": "36,37,38,39,40,41,42,43,44,45,46"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 28
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Size"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,89 @@
+{%- doc -%}
+  Whether a filter should render on this PLP.
+  BFCM (black-friday, bfcm, or collection.bfcm template): Size only.
+  Soldes (soldes, soldes-48h): Size, Brand, Gender.
+  Other collections: previous skip rules (vendor/category on non-broad; price via metafield/sale).
+
+  Output: "1" = show; blank = hide.
+
+  @param {object} filter
+  @param {collection} collection
+{%- enddoc -%}
+{%- liquid
+  assign plp_ok = true
+  assign plp_handle = collection.handle | default: '' | downcase | strip
+  assign plp_tpl_suffix = template.suffix | default: '' | downcase | strip
+  assign plp_bfcm_only_size = false
+  if plp_handle == 'black-friday' or plp_handle == 'bfcm' or plp_tpl_suffix == 'bfcm'
+    assign plp_bfcm_only_size = true
+  endif
+  assign plp_sale_allowlist = false
+  if plp_handle == 'soldes' or plp_handle == 'soldes-48h'
+    assign plp_sale_allowlist = true
+  endif
+
+  capture plp_kind
+    render 'plp-filter-kind', filter: filter
+  endcapture
+  assign plp_kind = plp_kind | strip
+
+  if plp_bfcm_only_size
+    if plp_kind != 'size'
+      assign plp_ok = false
+    endif
+  elsif plp_sale_allowlist
+    if plp_kind != 'size' and plp_kind != 'brand' and plp_kind != 'gender'
+      assign plp_ok = false
+    endif
+  else
+    assign plp_skip_vendor = false
+    assign plp_skip_category = false
+    assign plp_skip_price = false
+
+    assign plp_hide_raw = ''
+    if collection.metafields.custom.plp_hide_filters != blank
+      assign plp_hide_raw = collection.metafields.custom.plp_hide_filters.value | default: collection.metafields.custom.plp_hide_filters | append: '' | downcase
+    endif
+    if plp_hide_raw contains 'vendor' or plp_hide_raw contains 'marque' or plp_hide_raw contains 'filter.p.vendor'
+      assign plp_skip_vendor = true
+    endif
+    if plp_hide_raw contains 'category' or plp_hide_raw contains 'categorie' or plp_hide_raw contains 'catégorie' or plp_hide_raw contains 'filter.p.t.category'
+      assign plp_skip_category = true
+    endif
+    if plp_hide_raw contains 'price' or plp_hide_raw contains 'prix' or plp_hide_raw contains 'preis' or plp_hide_raw contains 'filter.v.price'
+      assign plp_skip_price = true
+    endif
+
+    assign plp_is_broad = false
+    if plp_handle == blank
+      assign plp_is_broad = true
+    elsif plp_handle == 'all' or plp_handle == 'toutes-nos-paires' or plp_handle == 'nouveautes' or plp_handle == 'express-delivery' or plp_handle == 'back-to-school-2026'
+      assign plp_is_broad = true
+    endif
+    unless plp_is_broad
+      assign plp_skip_vendor = true
+      assign plp_skip_category = true
+    endunless
+
+    if plp_skip_vendor and plp_kind == 'brand'
+      assign plp_ok = false
+    endif
+    if plp_skip_category
+      assign plp_pn = filter.param_name | default: '' | downcase
+      assign plp_lbl = filter.label | default: '' | downcase
+      if plp_pn contains 'category' or plp_pn contains 'catégorie' or plp_lbl == 'catégorie' or plp_lbl == 'categorie' or plp_lbl == 'category' or plp_lbl == 'kategorie'
+        assign plp_ok = false
+      endif
+    endif
+    if plp_skip_price and plp_kind == 'other'
+      if filter.type == 'price_range'
+        assign plp_ok = false
+      endif
+      assign plp_lbl = filter.label | default: '' | downcase
+      if plp_lbl == 'prix' or plp_lbl == 'price' or plp_lbl == 'preis'
+        assign plp_ok = false
+      endif
+    endif
+  endif
+-%}
+{%- if plp_ok -%}1{%- endif -%}

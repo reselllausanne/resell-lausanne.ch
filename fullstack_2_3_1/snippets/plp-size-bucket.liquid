@@ -1,0 +1,58 @@
+{%- comment -%}
+  Classifies a Size facet label.
+  Sale/BFCM visibility = offer map > 0 (no EU range hardcode) — see filter-list /
+  plp-size-rail / plp-sale-size-map.js. This snippet’s core/more is for NON-sale
+  Voir plus only. Sale path uses junk reject only (Bébé / Default / Vetements / letters).
+  @param {string} label - filter value label
+  @param {boolean} [active] - selected values always count as core (never disappear)
+  Prints: core | more | junk
+    core = EU 36–46 (+ .5 / 1/3 / 2/3) — non-sale main grid
+    more = numeric outside core → Voir plus on non-sale only
+    junk = non-numeric / Default / Bébé / Vetements / letter sizes → hide unless active
+{%- endcomment -%}
+{%- if active -%}
+core
+{%- else -%}
+  {%- liquid
+    assign raw = label | default: '' | strip
+    assign raw_lc = raw | downcase | strip
+
+    assign is_junk_word = false
+    if raw_lc == blank
+      assign is_junk_word = true
+    elsif raw_lc == 'm' or raw_lc == 's' or raw_lc == 'l' or raw_lc == 'xl' or raw_lc == 'xxl' or raw_lc == 'xs' or raw_lc == 'os' or raw_lc == 'one size' or raw_lc == 'onesize' or raw_lc == 'unique' or raw_lc == 'taille unique'
+      assign is_junk_word = true
+    elsif raw_lc == 'default' or raw_lc == 'default title' or raw_lc == 'default size' or raw_lc == 'title'
+      assign is_junk_word = true
+    elsif raw_lc contains 'bébé' or raw_lc contains 'bebe' or raw_lc contains 'baby'
+      assign is_junk_word = true
+    elsif raw_lc contains 'vetement' or raw_lc contains 'vêtement' or raw_lc contains 'clothing'
+      assign is_junk_word = true
+    endif
+
+    if is_junk_word
+      echo 'junk'
+    else
+      assign normalized = raw | replace: '⅔', ' 2/3' | replace: '⅓', ' 1/3' | replace: '½', ' 1/2'
+      assign normalized = normalized | replace: ' 2/3', '.666' | replace: ' 1/3', '.333' | replace: ' 1/2', '.5'
+      assign normalized = normalized | replace: '2/3', '.666' | replace: '1/3', '.333' | replace: '1/2', '.5'
+      assign normalized = normalized | replace: ',', '.' | strip
+      assign first_char = normalized | slice: 0, 1
+      assign looks_numeric = false
+      if first_char == '1' or first_char == '2' or first_char == '3' or first_char == '4' or first_char == '5' or first_char == '6' or first_char == '7' or first_char == '8' or first_char == '9'
+        assign digit_junk = normalized | replace: '0', '' | replace: '1', '' | replace: '2', '' | replace: '3', '' | replace: '4', '' | replace: '5', '' | replace: '6', '' | replace: '7', '' | replace: '8', '' | replace: '9', '' | replace: '.', '' | replace: ' ', ''
+        if digit_junk == blank
+          assign looks_numeric = true
+        endif
+      endif
+      assign size_num = normalized | plus: 0
+      if looks_numeric and size_num >= 36 and size_num <= 46
+        echo 'core'
+      elsif looks_numeric
+        echo 'more'
+      else
+        echo 'junk'
+      endif
+    endif
+  -%}
+{%- endif -%}

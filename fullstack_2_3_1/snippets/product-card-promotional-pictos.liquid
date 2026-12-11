@@ -14,8 +14,9 @@
   assign show_48h = false
   assign show_express = false
 
+  assign rs_picto_lightweight = lightweight | default: false
   capture rs_picto_flags
-    render 'rs-promotional-picto-signals', product: product
+    render 'rs-promotional-picto-signals', product: product, lightweight: rs_picto_lightweight
   endcapture
   assign rs_picto_parts = rs_picto_flags | strip | split: '|'
   if rs_picto_parts[0] == '1'

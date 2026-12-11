@@ -1,7 +1,21 @@
-<script src="{{ 'product-card.js' | asset_url }}" type="module"></script>
-<script src="{{ 'quick-add.js' | asset_url }}" type="module"></script>
-<script src="{{ 'product-recommendations.js' | asset_url }}" type="module"></script>
+{%- liquid
+  assign rl_pdp_reco_slot = false
+  if section.settings.additional_class contains 'rl-pdp-recommendations'
+    assign rl_pdp_reco_slot = true
+  endif
+  assign rl_reco_skip_shell = false
+  if rl_pdp_reco_slot and recommendations.performed and recommendations.products_count == 0
+    assign rl_reco_skip_shell = true
+  endif
+  assign fallback_limit = section.settings.max_products | default: 4
+  if rl_pdp_reco_slot
+    assign fallback_render = 6
+  else
+    assign fallback_render = 12
+  endif
+-%}
 
+{%- unless rl_reco_skip_shell -%}
 <product-recommendations
   {% if section.settings.anchor_id != blank %}
     id="{{ section.settings.anchor_id }}"
@@ -35,18 +49,7 @@
           --grid-columns-mobile: {{ section.settings.grid_columns_mobile }};
         "
       >
-        {% assign rec_shown = 0 %}
-        {% for product in recommendations.products %}
-          {% if rec_shown >= section.settings.max_products %}
-            {% break %}
-          {% endif %}
-          {% capture rs_has_real_media %}
-            {% render 'rs-product-has-real-media', product: product %}
-          {% endcapture %}
-          {% if rs_has_real_media == blank %}
-            {% continue %}
-          {% endif %}
-          {% assign rec_shown = rec_shown | plus: 1 %}
+        {% for product in recommendations.products limit: section.settings.max_products %}
           {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product %}
         {% endfor %}
       </div>
@@ -59,8 +62,6 @@
       {%- liquid
         # Visible count for real users mirrors the setting; the SSR fallback renders
         # more static links so crawlers see wider internal linking (JS replaces it on load).
-        assign fallback_limit = section.settings.max_products | default: 4
-        assign fallback_render = 12
         assign fallback_products = ''
         assign fallback_ids = ''
         assign fallback_collections = ''
@@ -89,14 +90,14 @@
         assign primary_collection = collections[primary_collection_handle]
         if primary_collection != blank and primary_collection.products_count > 0
           assign fallback_collections = fallback_collections | append: primary_collection.handle | append: '|'
-          for p in primary_collection.products offset: link_seed limit: 8
+          for p in primary_collection.products offset: link_seed limit: 5
             assign pid_str = p.id | append: ''
             unless pid_str == current_id_str or fallback_ids contains pid_str
               assign fallback_ids = fallback_ids | append: pid_str | append: '|'
               assign fallback_products = fallback_products | append: p.handle | append: '|'
             endunless
           endfor
-          for p in primary_collection.products offset: link_seed_alt limit: 6
+          for p in primary_collection.products offset: link_seed_alt limit: 4
             assign pid_str = p.id | append: ''
             unless pid_str == current_id_str or fallback_ids contains pid_str
               assign fallback_ids = fallback_ids | append: pid_str | append: '|'
@@ -198,137 +199,56 @@
     {% endif %}
   </div>
 </product-recommendations>
-
-{% stylesheet %}
-  .product-recommendations {
-    margin-top: var(--margin-top);
-    margin-bottom: var(--margin-bottom);
-    display: block;
-  }
-
-  .product-recommendations__inner {
-    padding-top: var(--padding-top);
-    padding-bottom: var(--padding-bottom);
-    background-color: var(--color-background);
-  }
-
-  .product-recommendations__title {
-    margin-bottom: var(--margin-lg);
-  }
-
-  .product-recommendations__grid {
-    display: grid;
-    grid-template-columns: repeat(var(--grid-columns-mobile), 1fr);
-    column-gap: var(--grid-gap-vertical);
-    row-gap: var(--grid-gap-horizontal);
-  }
-
-  .product-recommendations__fallback-title {
-    margin: 0 0 20px;
-    font-size: clamp(1rem, 1.5vw, 1.125rem);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .product-recommendations__fallback {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 16px;
-    row-gap: 24px;
-  }
-
-  .product-recommendations__fallback-item {
-    min-width: 0;
-  }
-
-  /* Extra internal links for crawlers only — kept in the DOM (crawlable) but
-     hidden from users so the visible grid stays one clean row before JS hydration. */
-  .product-recommendations__fallback-item--overflow {
-    display: none;
-  }
-
-  .product-recommendations__crawler-collections {
-    display: none;
-  }
-
-  .product-recommendations__fallback-link {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .product-recommendations__fallback-img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: contain;
-    background: rgb(255 255 255);
-    border-radius: 8px;
-  }
-
-  .product-recommendations__fallback-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 13px;
-    line-height: 1.35;
-  }
-
-  .product-recommendations__fallback-vendor {
-    color: rgb(0 0 0 / 55%);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .product-recommendations__fallback-price {
-    font-weight: 500;
-  }
-
-  @media (width >= 750px) {
-    .product-recommendations__fallback {
-      grid-template-columns: repeat(4, 1fr);
+<script>
+  (function () {
+    if (window.__rlRecosScriptsArmed) return;
+    var roots = document.querySelectorAll('product-recommendations');
+    if (!roots.length) return;
+  window.__rlRecosScriptsArmed = true;
+    var urls = [
+      {{ 'product-recommendations.js' | asset_url | json }},
+      {{ 'product-card.js' | asset_url | json }},
+      {{ 'quick-add.js' | asset_url | json }},
+    ];
+    var loaded = false;
+    function loadRecosModules() {
+      if (loaded) return;
+      loaded = true;
+      urls.forEach(function (src) {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = src;
+        document.head.appendChild(s);
+      });
     }
-  }
-
-  .rl-pdp-recommendations .product-recommendations__title {
-    margin-bottom: 24px;
-  }
-
-  .rl-pdp-recommendations .product-recommendations__grid {
-    column-gap: 20px;
-    row-gap: 28px;
-  }
-
-  @media (width > 750px) {
-    .product-recommendations__grid {
-      grid-template-columns: repeat(var(--grid-columns), 1fr);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              io.disconnect();
+              loadRecosModules();
+            }
+          });
+        },
+        { rootMargin: '600px 0px 600px 0px' }
+      );
+      roots.forEach(function (n) {
+        io.observe(n);
+      });
+    } else {
+      loadRecosModules();
     }
-
-    .rl-pdp-recommendations .product-recommendations__inner {
-      --rl-lower-gutter: clamp(48px, 8vw, 128px);
-      width: 100%;
-      max-width: none !important;
-      padding-inline: var(--rl-lower-gutter) !important;
-      box-sizing: border-box;
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(loadRecosModules, { timeout: 10000 });
+    } else {
+      setTimeout(loadRecosModules, 8000);
     }
+  })();
+</script>
+{{ 'rl-product-recommendations.css' | asset_url | stylesheet_tag }}
+{%- endunless -%}
 
-    .rl-pdp-recommendations .product-recommendations__grid {
-      column-gap: 16px;
-      row-gap: 24px;
-    }
-
-    .rl-pdp-recommendations .product-card-media-gallery__media .product-media img {
-      object-fit: contain;
-      background: rgb(255 255 255);
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {

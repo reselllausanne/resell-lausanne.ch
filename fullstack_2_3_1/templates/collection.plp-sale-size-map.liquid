@@ -1,0 +1,102 @@
+{% layout none %}
+{%- comment -%}
+  Collection-wide sale Size offer map JSON for theme JS.
+  Paginate 250. Client merges pages.
+
+  Count rule (per product, unique size once):
+    available variant
+    + Size/Taille option
+    + delivery_48h (soldes*) OR compare_at (BFCM)
+  Junk labels (Bébé/Default/Vetements/letters) skipped.
+  hits = comma list of size keys with ≥1 qualifying pair on that page.
+{%- endcomment -%}
+{%- liquid
+  assign plp_h = collection.handle | default: '' | downcase
+  assign plp_mode = ''
+  if plp_h == 'soldes' or plp_h == 'soldes-48h' or plp_h == 'express-delivery'
+    assign plp_mode = 'delivery_48h'
+  elsif plp_h == 'black-friday' or plp_h == 'bfcm'
+    assign plp_mode = 'compare_at'
+  endif
+
+  assign plp_genders = ''
+  for filter in collection.filters
+    capture plp_kind
+      render 'plp-filter-kind', filter: filter
+    endcapture
+    assign plp_kind = plp_kind | strip
+    if plp_kind == 'gender' and filter.active_values.size > 0
+      for active in filter.active_values
+        assign want = active.value | default: active.label | append: '' | strip | downcase
+        if want != blank
+          assign plp_genders = plp_genders | append: '|' | append: want | append: '|'
+        endif
+      endfor
+    endif
+  endfor
+
+  assign plp_hits = ''
+  assign plp_scanned = 0
+  assign plp_qualifying = 0
+-%}
+{%- if plp_mode != blank -%}
+  {%- paginate collection.products by 250 -%}
+    {%- for product in collection.products -%}
+      {%- unless product.available -%}{%- continue -%}{%- endunless -%}
+      {%- assign plp_scanned = plp_scanned | plus: 1 -%}
+      {%- liquid
+        assign plp_size_idx = -1
+        for opt_name in product.options
+          assign on = opt_name | default: '' | downcase | strip
+          if on == 'size' or on == 'taille' or on == 'größe' or on == 'grosse' or on == 'taglia' or on == 'rozmiar' or on == 'pointure'
+            assign plp_size_idx = forloop.index0
+            break
+          endif
+        endfor
+        assign plp_seen = ''
+        assign plp_product_hit = false
+      -%}
+      {%- for variant in product.variants -%}
+        {%- comment -%} available + mode qualifier (+ optional gender) via plp-sale-variant-ok {%- endcomment -%}
+        {%- capture plp_v_ok -%}
+          {%- render 'plp-sale-variant-ok', variant: variant, mode: plp_mode, active_genders: plp_genders -%}
+        {%- endcapture -%}
+        {%- if plp_v_ok == blank -%}{%- continue -%}{%- endif -%}
+        {%- assign plp_product_hit = true -%}
+        {%- liquid
+          assign sz = ''
+          if plp_size_idx == 0
+            assign sz = variant.option1
+          elsif plp_size_idx == 1
+            assign sz = variant.option2
+          elsif plp_size_idx == 2
+            assign sz = variant.option3
+          endif
+          assign sz = sz | append: '' | strip
+        -%}
+        {%- if sz != blank -%}
+          {%- capture plp_sz_bucket -%}
+            {%- render 'plp-size-bucket', label: sz, active: false -%}
+          {%- endcapture -%}
+          {%- assign plp_sz_bucket = plp_sz_bucket | strip -%}
+          {%- comment -%} Junk reject only — core/more unused for map inclusion. {%- endcomment -%}
+          {%- if plp_sz_bucket == 'junk' -%}{%- continue -%}{%- endif -%}
+          {%- assign needle = '|' | append: sz | append: '|' -%}
+          {%- unless plp_seen contains needle -%}
+            {%- assign plp_seen = plp_seen | append: needle -%}
+            {%- if plp_hits != blank -%}
+              {%- assign plp_hits = plp_hits | append: ',' -%}
+            {%- endif -%}
+            {%- assign plp_hits = plp_hits | append: sz -%}
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if plp_product_hit -%}
+        {%- assign plp_qualifying = plp_qualifying | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+{"mode":{{ plp_mode | json }},"handle":{{ collection.handle | json }},"collection_count":{{ collection.products_count | json }},"page":{{ paginate.current_page | json }},"pages":{{ paginate.pages | json }},"scanned":{{ plp_scanned | json }},"qualifying":{{ plp_qualifying | json }},"hits":{{ plp_hits | json }}}
+  {%- endpaginate -%}
+{%- else -%}
+{"mode":"","handle":{{ collection.handle | json }},"collection_count":{{ collection.products_count | json }},"page":1,"pages":0,"scanned":0,"qualifying":0,"hits":""}
+{%- endif -%}

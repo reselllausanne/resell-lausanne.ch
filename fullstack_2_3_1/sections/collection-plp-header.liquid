@@ -79,6 +79,32 @@
   {%- endif -%}
 {%- endunless -%}
 
+{%- liquid
+  assign plp_visible_title = seo_collection_title
+  if _rl_handle == 'black-friday'
+    assign plp_visible_title = 'Soldes'
+    if collection_tax_labels_path == blank
+      assign collection_tax_labels_path = 'Soldes'
+    else
+      assign _bf_crumb_labels = collection_tax_labels_path | split: '|'
+      assign _bf_crumb_rebuilt = ''
+      for _bf_crumb_label in _bf_crumb_labels
+        assign _bf_crumb_piece = _bf_crumb_label
+        assign _bf_crumb_cmp = _bf_crumb_label | strip
+        if forloop.last and _bf_crumb_cmp == collection.title
+          assign _bf_crumb_piece = 'Soldes'
+        endif
+        if forloop.first
+          assign _bf_crumb_rebuilt = _bf_crumb_piece
+        else
+          assign _bf_crumb_rebuilt = _bf_crumb_rebuilt | append: '|' | append: _bf_crumb_piece
+        endif
+      endfor
+      assign collection_tax_labels_path = _bf_crumb_rebuilt
+    endif
+  endif
+-%}
+
 <div
   class="collection-plp-header color-{{ section.settings.color_scheme | default: 'scheme-1' }}{% if section.settings.additional_class != blank %} {{ section.settings.additional_class }}{% endif %}"
   style="
@@ -93,7 +119,7 @@
           breadcrumb_labels_path: collection_tax_labels_path,
           breadcrumb_handles_path: collection_tax_handles_path
         %}
-        <h1 class="collection-plp-header__title">{{ seo_collection_title }}</h1>
+        <h1 class="collection-plp-header__title">{{ plp_visible_title }}</h1>
         {%- unless is_autres_marques_view or current_page != 1 -%}
           {%- if collection.metafields.custom.seo_intro != blank -%}
             {% capture seo_collection_intro_html %}
@@ -165,7 +191,14 @@
     overflow-y: hidden !important;
     mask-image: none !important;
     -webkit-mask-image: none !important;
-    scrollbar-width: thin;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  .collection-plp-header .collection-plp-brand-chips__scroller::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
   }
 
   .collection-plp-header .collection-plp-brand-chips__track {

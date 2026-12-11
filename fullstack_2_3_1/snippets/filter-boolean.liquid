@@ -13,6 +13,10 @@
   if bool_label_down == 'oui' or bool_label_down == 'yes' or bool_label_down == 'true' or bool_label_down == '1'
     assign bool_label = filter.label
   endif
+
+  if filter.true_value.count != blank
+    assign bool_label = bool_label | append: ' (' | append: filter.true_value.count | append: ')'
+  endif
 -%}
 
 {% render 'checkbox',

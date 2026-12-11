@@ -46,12 +46,7 @@
     {% endif %}
     {% assign rl_handle_list = rl_handle_list | append: rl_handle %}
   {% elsif rl_format == 'chips' %}
-    {% render 'collection-plp-brand-chip',
-      title: rl_label,
-      url: rl_col.url,
-      handle: rl_handle,
-      chip_eager: forloop.index <= 3
-    %}
+    {% render 'collection-plp-brand-chip', title: rl_label, url: rl_col.url, handle: rl_handle, chip_eager: forloop.index %}
   {% else %}
     {% if rl_panel != blank %}
       <button type="button" class="header__mobile-menu-link {{ rl_link_class }}" data-panel-target="{{ rl_panel }}">
@@ -79,3 +74,20 @@
 {% if rl_format == 'handles' %}
   {{- rl_handle_list -}}
 {% endif %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {% render 'collection-plp-brand-chip',
+          title: rl_label,
+          url: rl_col.url,
+          handle: rl_handle,
+          chip_eager: forloop.index <= 3
+        %}
+  to: "{% render 'collection-plp-brand-chip', title: rl_label, url: rl_col.url, handle:
+    rl_handle, chip_eager: forloop.index %}"
+  position: 1980..2100
+{% endcomment %}

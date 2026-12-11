@@ -1,0 +1,102 @@
+{% layout none %}
+{%- comment -%}
+  Compact sale Size fill catalog / filtered cards.
+  Paginate 250. Optional plp_size= (repeat or comma) filters offer sizes server-side.
+  Keeps non-size Shopify filters (brand/gender). Strips reliance on filter.v.option.size.
+{%- endcomment -%}
+{%- liquid
+  assign plp_h = collection.handle | default: '' | downcase
+  assign plp_mode = ''
+  if plp_h == 'soldes' or plp_h == 'soldes-48h' or plp_h == 'express-delivery'
+    assign plp_mode = 'delivery_48h'
+  elsif plp_h == 'black-friday' or plp_h == 'bfcm'
+    assign plp_mode = 'compare_at'
+  endif
+
+  assign plp_genders = ''
+  for filter in collection.filters
+    capture plp_kind
+      render 'plp-filter-kind', filter: filter
+    endcapture
+    assign plp_kind = plp_kind | strip
+    if plp_kind == 'gender' and filter.active_values.size > 0
+      for active in filter.active_values
+        assign want = active.value | default: active.label | append: '' | strip | downcase
+        if want != blank
+          assign plp_genders = plp_genders | append: '|' | append: want | append: '|'
+        endif
+      endfor
+    endif
+  endfor
+
+  # Optional server filter via active Shopify Size facet only.
+  # Note: request.query_string is empty on this storefront proxy — custom
+  # plp_size= params are not visible to Liquid. JS catalogs unfiltered cards
+  # (strip Size) and filters client-side so "Taille" products are included.
+  assign plp_want = ''
+  for filter in collection.filters
+    capture plp_kind_sz
+      render 'plp-filter-kind', filter: filter
+    endcapture
+    assign plp_kind_sz = plp_kind_sz | strip
+    if plp_kind_sz == 'size' and filter.active_values.size > 0
+      for active in filter.active_values
+        assign sz = active.value | default: active.label | append: '' | strip
+        if sz != blank
+          assign plp_want = plp_want | append: '|' | append: sz | append: '|'
+        endif
+      endfor
+    endif
+  endfor
+
+  assign plp_scanned = 0
+  assign plp_matched = 0
+-%}
+{%- if plp_mode != blank -%}
+  <div
+    data-plp-sale-cards-root
+    data-plp-sale-mode="{{ plp_mode | escape }}"
+    data-plp-collection-handle="{{ collection.handle | escape }}"
+  >
+    {%- paginate collection.products by 250 -%}
+      {%- for product in collection.products -%}
+        {%- unless product.available -%}{%- continue -%}{%- endunless -%}
+        {%- assign plp_scanned = plp_scanned | plus: 1 -%}
+        {%- capture plp_offer_sizes -%}
+          {%- render 'plp-sale-offer-sizes',
+            product: product,
+            sale_mode: plp_mode,
+            sale_active_genders: plp_genders
+          -%}
+        {%- endcapture -%}
+        {%- assign plp_offer_sizes = plp_offer_sizes | strip -%}
+        {%- if plp_offer_sizes == blank -%}{%- continue -%}{%- endif -%}
+        {%- if plp_want != blank -%}
+          {%- assign plp_size_hit = false -%}
+          {%- assign plp_offer_bits = plp_offer_sizes | split: ',' -%}
+          {%- for bit in plp_offer_bits -%}
+            {%- assign sz = bit | strip -%}
+            {%- if sz == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign needle = '|' | append: sz | append: '|' -%}
+            {%- if plp_want contains needle -%}
+              {%- assign plp_size_hit = true -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- unless plp_size_hit -%}{%- continue -%}{%- endunless -%}
+        {%- endif -%}
+        {%- assign plp_matched = plp_matched | plus: 1 -%}
+        {%- render 'plp-sale-size-card', product: product, offer_sizes: plp_offer_sizes -%}
+      {%- endfor -%}
+      <script type="application/json" data-plp-sale-cards-meta>
+        {"mode":{{ plp_mode | json }},"handle":{{ collection.handle | json }},"collection_count":{{ collection.products_count | json }},"page":{{ paginate.current_page | json }},"pages":{{ paginate.pages | json }},"scanned":{{ plp_scanned | json }},"matched":{{ plp_matched | json }},"filtered":{% if plp_want != blank %}true{% else %}false{% endif %}}
+      </script>
+    {%- endpaginate -%}
+  </div>
+{%- else -%}
+  <div data-plp-sale-cards-root data-plp-sale-mode="">
+    <script type="application/json" data-plp-sale-cards-meta>
+      {"mode":"","handle":{{ collection.handle | json }},"collection_count":{{ collection.products_count | json }},"page":1,"pages":0,"scanned":0,"matched":0,"filtered":false}
+    </script>
+  </div>
+{%- endif -%}

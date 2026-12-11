@@ -1,0 +1,41 @@
+{%- doc -%}
+  Sale PLP soft gate (Size filter active only): ≥1 AVAILABLE variant matching
+  offer mode + selected Size (+ optional Genre). Do not use on unfiltered PLPs.
+
+  @param {product} product
+  @param {collection} [collection]
+  @param {string} [sale_mode]
+  @param {string} [sale_active_sizes]
+  @param {string} [sale_active_genders]
+{%- enddoc -%}
+{%- liquid
+  assign plp_gate_pass = true
+  assign plp_mode = sale_mode | default: '' | strip
+  assign plp_sizes = sale_active_sizes | default: '' | strip
+  assign plp_genders = sale_active_genders | default: '' | strip
+
+  if plp_mode == blank and collection != blank
+    capture plp_params
+      render 'plp-sale-active-params', collection: collection
+    endcapture
+    assign plp_params = plp_params | strip
+    assign plp_parts = plp_params | split: '==='
+    assign plp_mode = plp_parts | first | strip
+    assign plp_sizes = plp_parts | slice: 1, 1 | first | default: '' | strip
+    assign plp_genders = plp_parts | slice: 2, 1 | first | default: '' | strip
+  endif
+
+  if plp_mode != blank
+    assign plp_gate_pass = false
+    for variant in product.variants
+      capture plp_v_ok
+        render 'plp-sale-variant-ok', variant: variant, mode: plp_mode, active_sizes: plp_sizes, active_genders: plp_genders
+      endcapture
+      if plp_v_ok != blank
+        assign plp_gate_pass = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if plp_gate_pass -%}1{%- endif -%}

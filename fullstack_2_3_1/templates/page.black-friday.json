@@ -1,0 +1,33 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+/*
+ * ------------------------------------------------------------
+ * BFCM private landing — assign this template to page handle `black-friday`
+ * Email links: /pages/black-friday?size=38
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "bfcm_private_landing": {
+      "type": "bfcm-private-landing",
+      "settings": {
+        "collection": "black-friday",
+        "size_param": "size",
+        "default_size": "",
+        "fallback_sizes": "36-37.5,38-39.5,40-41.5,42-43.5,44-46",
+        "confirm_endpoint": "https://solution.resell-lausanne.ch/api/bfcm/confirm",
+        "max_products": 80,
+        "eyebrow": "",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": ["bfcm_private_landing"]
+}

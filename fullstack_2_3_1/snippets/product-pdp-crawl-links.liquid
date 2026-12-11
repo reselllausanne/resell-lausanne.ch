@@ -35,11 +35,49 @@
   assign primary_collection = collections[primary_collection_handle]
   assign link_count = 0
   assign link_limit = 6
+
+  assign rl_loc = request.locale.iso_code | default: 'fr' | slice: 0, 2
+  case rl_loc
+    when 'de'
+      assign rl_explore_title = 'Siehe auch'
+      assign rl_all_label = 'Alle Sneaker'
+      assign rl_new_label = 'Neuheiten'
+      assign rl_cta_label = 'Ganze Kollektion'
+    when 'en'
+      assign rl_explore_title = 'See also'
+      assign rl_all_label = 'All sneakers'
+      assign rl_new_label = 'New in'
+      assign rl_cta_label = 'Full collection'
+    else
+      assign rl_explore_title = 'À voir aussi'
+      assign rl_all_label = 'Toutes nos paires'
+      assign rl_new_label = 'Nouveautés'
+      assign rl_cta_label = 'Voir toute la collection'
+  endcase
+
+  comment
+    Internal-link mesh: collections with the most search demand (Ahrefs, CH, Nov 2026) where we rank 4-30.
+    Every PDP links to them (minus its own taxonomy path) to push authority to those collection pages.
+  endcomment
+  assign rl_priority = 'toutes-nos-paires|' | append: rl_all_label | append: ',derniers-produits|' | append: rl_new_label | append: ',black-friday|Black Friday,alo-yoga|Alo Yoga,supreme|Supreme,denim-tears|Denim Tears,nike-mind|Nike Mind,bape|BAPE,onitsuka-tiger-mexico|Onitsuka Tiger Mexico 66,nike-x-nocta|Nike x NOCTA,air-jordan-11|Air Jordan 11,yeezy-700|Yeezy 700,adidas-handball-spezial|Adidas Handball Spezial,air-jordan-x-travis-scott|Travis Scott,gel-nyc|Asics Gel-NYC,yeezy|Yeezy,nike-air-max-one|Air Max 1,fear-of-god-essentials|Essentials,ugg|UGG'
+  assign rl_priority_items = rl_priority | split: ','
+
+  comment
+    Weak collections (Ahrefs: only 4-5 internal links): 4 of them per PDP, rotating by product id,
+    so over the catalog each one gets thousands of contextual links.
+  endcomment
+  assign rl_weak = 'chaussure-de-basket|Chaussures de basket,travis-scott-apparel|Travis Scott Apparel,onitsuka-tokuten|Onitsuka Tokuten,yeezy-clothing|Yeezy Clothing,asics-quantum|Asics Quantum,les-essentiels-sneakers|Les essentiels sneakers,saucony-other-models|Saucony,maison-mihara-yasuhiro-blakey|Maison Mihara Blakey,maison-mihara-yasuhiro-baker|Maison Mihara Baker,winter|Winter,needoh|NeeDoh,nocta-hot-step|Nike NOCTA Hot Step 2'
+  assign rl_weak_items = rl_weak | split: ','
+  assign rl_weak_size = rl_weak_items.size
+  assign rl_weak_start = product.id | modulo: rl_weak_size
+  assign rl_seen = ',' | append: taxonomy_handles_path | replace: '|', ',' | append: ',' | append: primary_collection_handle | append: ','
+  assign rl_extra_count = 0
+  assign rl_extra_limit = 12
 -%}
 
-{%- if taxonomy_handles_path != blank or primary_collection != blank -%}
+{%- if true -%}
   <nav class="rl-pdp-explore" aria-label="Explorer la sélection">
-    <p class="rl-pdp-explore__label">Explorer</p>
+    <p class="rl-pdp-explore__label">{{ rl_explore_title }}</p>
     <ul class="rl-pdp-explore__list" role="list">
       {%- if taxonomy_handles_path != blank -%}
         {%- assign bc_labels = taxonomy_labels_path | split: '|' -%}
@@ -70,10 +108,44 @@
       {%- if primary_collection != blank and primary_collection.products_count > 0 -%}
         <li class="rl-pdp-explore__item rl-pdp-explore__item--cta">
           <a class="rl-pdp-explore__link rl-pdp-explore__link--cta" href="{{ primary_collection.url }}">
-            Voir toute la collection
+            {{ rl_cta_label }}
           </a>
         </li>
       {%- endif -%}
+      {%- for rl_item in rl_priority_items -%}
+        {%- if rl_extra_count >= rl_extra_limit -%}
+          {%- break -%}
+        {%- endif -%}
+        {%- assign rl_parts = rl_item | split: '|' -%}
+        {%- assign rl_h = rl_parts[0] -%}
+        {%- assign rl_needle = ',' | append: rl_h | append: ',' -%}
+        {%- unless rl_seen contains rl_needle -%}
+          {%- assign rl_col = collections[rl_h] -%}
+          {%- if rl_col != blank and rl_col.products_count > 0 -%}
+            <li class="rl-pdp-explore__item">
+              <a class="rl-pdp-explore__link" href="{{ rl_col.url }}">{{ rl_parts[1] | escape }}</a>
+            </li>
+            {%- assign rl_extra_count = rl_extra_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endfor -%}
+      {%- for rl_item in rl_weak_items -%}
+        {%- assign rl_pos = forloop.index0 | minus: rl_weak_start | plus: rl_weak_size | modulo: rl_weak_size -%}
+        {%- if rl_pos < 4 -%}
+          {%- assign rl_parts = rl_item | split: '|' -%}
+          {%- assign rl_h = rl_parts[0] -%}
+          {%- assign rl_needle = ',' | append: rl_h | append: ',' -%}
+          {%- unless rl_seen contains rl_needle -%}
+            {%- assign rl_col = collections[rl_h] -%}
+            {%- if rl_col != blank and rl_col.products_count > 0 -%}
+              <li class="rl-pdp-explore__item">
+                <a class="rl-pdp-explore__link" href="{{ rl_col.url }}">{{ rl_parts[1] | escape }}</a>
+              </li>
+            {%- endif -%}
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
     </ul>
   </nav>
+
 {%- endif -%}

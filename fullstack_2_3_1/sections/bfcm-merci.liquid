@@ -1,0 +1,26 @@
+{%- doc -%}
+  Thank-you page after BFCM early-access signup. Auto-redirects to the home page.
+{%- enddoc -%}
+{{ 'bfcm-private-landing.css' | asset_url | stylesheet_tag }}
+<section class="bfcm-land color-{{ section.settings.color_scheme | default: 'scheme-1' }}" data-bfcm-merci>
+  <div class="bfcm-land__inner">
+    <p class="bfcm-land__eyebrow">{{ 'bfcm_landing.eyebrow' | t }}</p>
+    <h1 class="bfcm-land__title">{{ 'bfcm_landing.merci_title' | t }}</h1>
+    <p class="bfcm-land__lead">{{ 'bfcm_landing.merci_body' | t }}</p>
+    <p class="bfcm-land__lead"><a href="{{ routes.root_url }}">{{ 'bfcm_landing.merci_cta' | t }}</a></p>
+  </div>
+</section>
+<script>
+  setTimeout(function () { window.location.replace({{ routes.root_url | json }}); }, 6000);
+</script>
+{% schema %}
+{
+  "name": "BFCM merci",
+  "tag": "section",
+  "class": "section-bfcm-merci",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1",
+      "options": [ { "value": "scheme-1", "label": "Scheme 1" }, { "value": "scheme-2", "label": "Scheme 2" } ] }
+  ]
+}
+{% endschema %}

@@ -81,7 +81,8 @@
           alt: t,
           width: slider_card_width,
           height: slider_card_height,
-          eager: eager
+          eager: eager,
+          native_lazy: native_lazy
         %}
       {% endif %}
     {% elsif img_url_f != blank %}
@@ -90,7 +91,8 @@
         alt: t,
         width: 320,
         height: 192,
-        eager: eager
+        eager: eager,
+        native_lazy: native_lazy
       %}
     {% else %}
       <span class="rl-image-tag-slider__placeholder" aria-hidden="true"></span>

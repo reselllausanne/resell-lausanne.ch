@@ -67,6 +67,13 @@
     assign _rl_home_locale_iso = request.locale.iso_code | default: localization.language.iso_code | default: 'fr' | downcase
     assign _rl_home_locale_base = _rl_home_locale_iso | split: '-' | first
     assign _rl_home_seo_h1 = section.settings.seo_h1
+    comment
+      The merchant value is written in French: on /de and /en it produced a French H1.
+      Those locales always use their own keyword H1 below.
+    endcomment
+    if _rl_home_locale_base == 'de' or _rl_home_locale_base == 'en'
+      assign _rl_home_seo_h1 = blank
+    endif
     if _rl_home_seo_h1 == blank
       if _rl_home_locale_base == 'de'
         assign _rl_home_seo_h1 = 'Resell Lausanne — Authentische Sneakers und Streetwear in der Schweiz'

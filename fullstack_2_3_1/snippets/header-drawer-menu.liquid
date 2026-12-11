@@ -50,6 +50,12 @@
 
   if auto_top_image == blank and drawer_hero_filename != blank
     assign drawer_hero_src = drawer_hero_filename | file_url
+    comment
+      Same sized URL as the <img> in drawer-menu-panel-hero.liquid, so the intent preload is reused.
+    endcomment
+    if drawer_hero_src contains '?'
+      assign drawer_hero_src = drawer_hero_src | append: '&width=600'
+    endif
   endif
 
   unless auto_top_image != blank or drawer_hero_src != blank
@@ -139,7 +145,7 @@
       {% else %}
         <section class="header__mobile-menu-panel is-active" data-panel-id="root" data-panel-depth="0" aria-hidden="false">
         {% if show_top_image %}
-          {% render 'drawer-menu-panel-hero', show_hero: true, hero_filename: drawer_hero_filename, title: drawer_menu_title %}
+          {% render 'drawer-menu-panel-hero', show_hero: true, hero_filename: drawer_hero_filename, title: drawer_menu_title, defer_until_intent: true %}
         {% endif %}
         {% if show_menu_header %}
           <div class="header__mobile-menu-panel-header">

@@ -1,0 +1,118 @@
+{%- doc -%}
+  When Soldes/BFCM Size filter is active, PLP card price should reflect the
+  cheapest AVAILABLE selected-size variant that qualifies for the collection
+  (delivery_48h on soldes; compare_at on black-friday) — not the product min
+  across unrelated sizes.
+
+  Output (same shape as rs-product-price-snapshot price fields used by card):
+  price|compare|show_from
+  Blank output = fall back to normal snapshot.
+
+  @param {product} product
+  @param {collection} [collection]
+{%- enddoc -%}
+{%- liquid
+  assign plp_price_collection = collection
+  assign plp_price_handle = plp_price_collection.handle | default: '' | downcase
+  assign plp_price_mode = ''
+  if plp_price_handle == 'soldes' or plp_price_handle == 'soldes-48h' or plp_price_handle == 'express-delivery'
+    assign plp_price_mode = 'delivery_48h'
+  elsif plp_price_handle == 'black-friday' or plp_price_handle == 'bfcm'
+    assign plp_price_mode = 'compare_at'
+  endif
+
+  assign plp_price_has_size = false
+  if plp_price_mode != blank and plp_price_collection != blank
+    for filter in plp_price_collection.filters
+      assign plp_pn = filter.param_name | default: '' | downcase
+      assign plp_lbl = filter.label | default: '' | downcase
+      if plp_pn contains 'option.size' or plp_pn contains 'option.taille' or plp_lbl == 'size' or plp_lbl == 'taille' or plp_lbl == 'größe' or plp_lbl == 'grosse' or plp_lbl == 'taglia' or plp_lbl == 'rozmiar'
+        if filter.active_values.size > 0
+          assign plp_price_has_size = true
+          break
+        endif
+      endif
+    endfor
+  endif
+
+  assign plp_price_found = false
+  assign plp_price_min = 0
+  assign plp_compare_min = 0
+  assign plp_price_count = 0
+
+  if plp_price_mode != blank and plp_price_has_size
+    for variant in product.variants
+      unless variant.available
+        continue
+      endunless
+
+      assign plp_size_hit = false
+      for filter in plp_price_collection.filters
+        assign plp_pn = filter.param_name | default: '' | downcase
+        assign plp_lbl = filter.label | default: '' | downcase
+        assign plp_is_size = false
+        if plp_pn contains 'option.size' or plp_pn contains 'option.taille' or plp_lbl == 'size' or plp_lbl == 'taille' or plp_lbl == 'größe' or plp_lbl == 'grosse' or plp_lbl == 'taglia' or plp_lbl == 'rozmiar'
+          assign plp_is_size = true
+        endif
+        unless plp_is_size
+          continue
+        endunless
+        for active in filter.active_values
+          assign want = active.value | default: active.label | append: '' | strip
+          if want == blank
+            continue
+          endif
+          for opt in variant.options
+            assign got = opt | append: '' | strip
+            if got == want
+              assign plp_size_hit = true
+              break
+            endif
+          endfor
+          if plp_size_hit
+            break
+          endif
+        endfor
+        if plp_size_hit
+          break
+        endif
+      endfor
+
+      unless plp_size_hit
+        continue
+      endunless
+
+      assign plp_qualifies = false
+      capture plp_eff_raw
+        render 'rs-variant-effective-price', variant: variant, allow_express: true
+      endcapture
+      assign plp_eff = plp_eff_raw | strip | plus: 0
+      assign plp_cmp = 0
+      if variant.compare_at_price > plp_eff and variant.compare_at_price > 0
+        assign plp_cmp = variant.compare_at_price
+      endif
+
+      if plp_price_mode == 'delivery_48h'
+        if variant.metafields.custom.delivery_48h.value == true
+          assign plp_qualifies = true
+        endif
+      elsif plp_price_mode == 'compare_at'
+        if plp_cmp > 0
+          assign plp_qualifies = true
+        endif
+      endif
+
+      unless plp_qualifies
+        continue
+      endunless
+
+      assign plp_price_count = plp_price_count | plus: 1
+      if plp_price_found == false or plp_eff < plp_price_min
+        assign plp_price_min = plp_eff
+        assign plp_compare_min = plp_cmp
+        assign plp_price_found = true
+      endif
+    endfor
+  endif
+-%}
+{%- if plp_price_found -%}{{ plp_price_min }}|{{ plp_compare_min }}|{%- if plp_price_count > 1 -%}1{%- else -%}0{%- endif -%}{%- endif -%}

@@ -41,7 +41,18 @@ class FilterAndSortComponent extends HTMLElement {
 
   #onPaginationClick = (event) => {
     const clickTarget = eventTargetElement(event);
-    const link = clickTarget ? clickTarget.closest('.pagination a[href]') : null;
+    if (!clickTarget) return;
+
+    const appliedChipLink = clickTarget.closest('[data-ref="plp-applied-filters"] a[href]');
+    if (appliedChipLink) {
+      event.preventDefault();
+      this.toggleLoading(true);
+      this.#renderSection(appliedChipLink.href);
+      history.pushState({}, '', appliedChipLink.href);
+      return;
+    }
+
+    const link = clickTarget.closest('.pagination a[href]');
     if (!link || link.hasAttribute('disabled')) return;
 
     event.preventDefault();
@@ -204,6 +215,17 @@ class FilterAndSortComponent extends HTMLElement {
       body?.insertBefore(newApplied.cloneNode(true), body.firstChild);
     } else if (!newApplied && currentApplied) {
       currentApplied.remove();
+    }
+
+    const newPlpApplied = html.querySelector('[data-ref="plp-applied-filters"]');
+    const currentPlpApplied = this.section.querySelector('[data-ref="plp-applied-filters"]');
+    if (newPlpApplied && currentPlpApplied) {
+      currentPlpApplied.replaceWith(newPlpApplied.cloneNode(true));
+    } else if (newPlpApplied && !currentPlpApplied) {
+      const toolbar = this.section.querySelector('.main-collection__toolbar-sheet');
+      toolbar?.appendChild(newPlpApplied.cloneNode(true));
+    } else if (!newPlpApplied && currentPlpApplied) {
+      currentPlpApplied.remove();
     }
 
     const newSortSelect = html.querySelector('[data-ref="sorting-select"]');

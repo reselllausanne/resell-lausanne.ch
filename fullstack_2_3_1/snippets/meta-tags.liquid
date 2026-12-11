@@ -1,4 +1,3 @@
-<meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
@@ -20,11 +19,22 @@
 
   if request.page_type == 'index'
     assign seo_page_description = seo_page_description | default: 'Resell Lausanne — spécialiste suisse des sneakers et streetwear authentiques. Plus de 20 000 références, livraison en Suisse et en Europe, authenticité garantie.'
+    comment
+      /de and /en home: the admin translations were old machine output
+      (Verkauf von Turnschuhen - Lausanne CH / Sneakers sale - Lausanne CH). Keyword titles per locale.
+    endcomment
+    if locale_base == 'de'
+      assign seo_page_title = 'Resell Lausanne — Sneaker & Streetwear kaufen Schweiz'
+      assign seo_page_description = 'Schweizer Online-Shop für limitierte Sneaker und Streetwear. Über 20 000 Artikel, von Hand auf Echtheit geprüft: Air Jordan, Nike Dunk, Yeezy, Asics, Fear of God. Versand in die ganze Schweiz.'
+    elsif locale_base == 'en'
+      assign seo_page_title = 'Resell Lausanne — Authentic Sneakers & Streetwear Switzerland'
+      assign seo_page_description = 'Swiss online store for limited sneakers and premium streetwear. 20,000+ items authenticated by hand: Air Jordan, Nike Dunk, Yeezy, Asics, Fear of God. Shipping across Switzerland and Europe.'
+    endif
   endif
 
   if request.page_type == 'blog'
     assign seo_page_title = 'Resell Journal — Guides sneakers & streetwear en Suisse'
-    assign seo_page_description = 'Guides d\'achat, comparatifs, authenticité et conseils tailles pour sneakers et streetwear en Suisse. Rédigé par l\'équipe Resell Lausanne.'
+    assign seo_page_description = "Guides d'achat, comparatifs, authenticité et conseils tailles pour sneakers et streetwear en Suisse. Rédigé par l'équipe Resell Lausanne."
     if locale_base == 'de'
       assign seo_page_title = 'Resell Journal — Sneaker- & Streetwear-Guides Schweiz'
       assign seo_page_description = 'Kaufberatung, Vergleiche, Authentizität und Größentipps für Sneakers und Streetwear in der Schweiz. Von Resell Lausanne.'
@@ -132,13 +142,13 @@
         endif
       when 'authenticite'
         assign seo_page_title = 'Authenticité garantie | Resell Lausanne'
-        assign seo_page_description = 'Chaque produit Resell Lausanne est contrôlé avant expédition. Découvrez notre processus d'authentification et notre certificat inclus.'
+        assign seo_page_description = "Chaque produit Resell Lausanne est contrôlé avant expédition. Découvrez notre processus d'authentification et notre certificat inclus."
       when 'paiement-securise'
         assign seo_page_title = 'Paiement sécurisé | Resell Lausanne'
         assign seo_page_description = 'Paiement sécurisé par carte, Apple Pay, Twint, PostFinance et Powerpay en Suisse. Transactions chiffrées SSL, données bancaires non stockées.'
       when 'notre-processus-d-authentification'
-        assign seo_page_title = 'Processus d'authentification | Resell Lausanne'
-        assign seo_page_description = 'Découvrez notre processus de vérification en 5 étapes qui garantit l'authenticité de chaque paire vendue. Zéro contrefaçon, certificat inclus.'
+        assign seo_page_title = "Processus d'authentification | Resell Lausanne"
+        assign seo_page_description = "Découvrez notre processus de vérification en 5 étapes qui garantit l'authenticité de chaque paire vendue. Zéro contrefaçon, certificat inclus."
       when 'avis-sur-resell-lausanne'
         assign seo_page_title = 'Avis clients | Resell Lausanne'
         assign seo_page_description = 'Retrouvez tous les avis vérifiés clients Resell Lausanne sur Judge.me, Trustpilot et Google. Fiabilité et satisfaction au cœur de notre service.'
@@ -154,7 +164,7 @@
         assign seo_page_description = 'rl_return_request.seo_description' | t
       when 'contact'
         assign seo_page_title = 'Contact | Resell Lausanne'
-        assign seo_page_description = 'Contactez l'équipe Resell Lausanne par e-mail à contact@resell-lausanne.ch. Réponse sous 24 à 48 heures ouvrables.'
+        assign seo_page_description = "Contactez l'équipe Resell Lausanne par e-mail à contact@resell-lausanne.ch. Réponse sous 24 à 48 heures ouvrables."
     endcase
   endif
 
@@ -420,6 +430,68 @@
       endcase
     endif
 
+    comment
+      Search Console striking distance (2026-11-12 → 2026-12-09): these pages sit at
+      position 5-10 on high-volume queries with a weak CTR. The title leads with the exact
+      query people type ("essentials", "tn", "jordan 4", "asics kayano 14", "alo yoga"…),
+      then a reason to click based on what is really in stock. Overrides the Admin SEO
+      fields (FR) and the generic EN generator on purpose. DE keeps its block above.
+    endcomment
+    if locale_base != 'de' and locale_base != 'en'
+      case _rl_handle
+        when 'essentials', 'fear-of-god-essentials'
+          assign seo_page_title = 'Essentials Fear of God Suisse – Pull, hoodie, ensemble'
+          assign seo_page_description = 'Pull, hoodie, short et t-shirt Essentials Fear of God, neufs et authentifiés. Livraison rapide en Suisse, paiement en 3 fois.'
+        when 'nike-air-max-plus-tn', 'air-max-plus', 'tn', 'nike-tn'
+          assign seo_page_title = 'Nike TN Suisse – Air Max Plus TN noir, bleu, blanc'
+          assign seo_page_description = 'Nike TN Air Max Plus neuves et authentifiées : TN noir, Hyper Blue, blanc et éditions rares. Livraison rapide en Suisse, paiement en 3 fois.'
+        when 'alo-yoga', 'alo'
+          assign seo_page_title = 'Alo Yoga Suisse – Sneakers et hoodies Alo authentiques'
+          assign seo_page_description = 'Alo Yoga en Suisse : sneakers, hoodies et sweats Alo neufs et authentiques. Livraison rapide, paiement en 3 fois, certificat inclus.'
+        when 'asics-gel-kayano-14', 'gel-kayano-14', 'kayano-14'
+          assign seo_page_title = 'Asics Kayano 14 Suisse – Gel-Kayano 14 authentiques'
+          assign seo_page_description = 'Asics Gel-Kayano 14 neuves et authentifiées, homme et femme : Cream Black, White Midnight, Pink Glo et collabs. Livraison rapide, paiement en 3 fois.'
+        when 'air-jordan-4', 'jordan-4'
+          assign seo_page_title = 'Jordan 4 Suisse – Air Jordan 4 Retro authentiques'
+          assign seo_page_description = 'Air Jordan 4 Retro neuves et authentifiées : Black Cat, Bred, White Cement, Military Black et collabs. Livraison rapide en Suisse, paiement en 3 fois.'
+        when 'dunk', 'dunk-low', 'nike-dunk'
+          assign seo_page_title = 'Nike Dunk Low Suisse – Panda, Retro et éditions rares'
+          assign seo_page_description = 'Nike Dunk Low neuves et authentifiées : Panda, Grey Fog et éditions rares, homme et femme. Livraison rapide en Suisse, paiement en 3 fois.'
+        when 'onitsuka-tiger', 'onitsuka', 'onitsuka-tokuten'
+          assign seo_page_title = 'Onitsuka Tiger Suisse – Mexico 66 authentiques'
+          assign seo_page_description = 'Onitsuka Tiger Mexico 66, Tokuten et Serrano neuves et authentiques. Livraison rapide en Suisse, paiement en 3 fois, certificat inclus.'
+        when 'nike-air-max-95', 'air-max-95'
+          assign seo_page_title = 'Nike Air Max 95 Suisse – Neon OG et coloris rares'
+          assign seo_page_description = 'Nike Air Max 95 neuves et authentifiées, homme et femme : Neon OG, Triple Black, Grey Fog. Livraison rapide en Suisse, paiement en 3 fois.'
+        when 'chrome-hearts'
+          assign seo_page_title = 'Chrome Hearts Suisse – Pull, t-shirt et hoodie authentiques'
+          assign seo_page_description = 'Chrome Hearts authentique en Suisse : pull, hoodie, t-shirt Cross et accessoires. Authentification multi-points, livraison rapide, paiement en 3 fois.'
+        when 'nike-x-nocta', 'nocta'
+          assign seo_page_title = 'Nike NOCTA Suisse – Hot Step et sneakers NOCTA'
+          assign seo_page_description = 'Nike NOCTA by Drake en Suisse : Hot Step Air Terra et sneakers NOCTA neuves et authentiques. Livraison rapide, paiement en 3 fois.'
+      endcase
+    elsif locale_base == 'en'
+      case _rl_handle
+        when 'essentials', 'fear-of-god-essentials'
+          assign seo_page_title = 'Fear of God Essentials Switzerland – Hoodies & Sweats'
+          assign seo_page_description = 'Fear of God Essentials hoodies, sweatpants, shorts and tees, brand new and verified authentic. Fast delivery in Switzerland.'
+        when 'nike-air-max-plus-tn', 'air-max-plus', 'tn', 'nike-tn'
+          assign seo_page_title = 'Nike TN Air Max Plus – Buy in Switzerland'
+          assign seo_page_description = 'Nike TN Air Max Plus, brand new and verified authentic: black, Hyper Blue, white and rare editions. Fast delivery in Switzerland.'
+        when 'alo-yoga', 'alo'
+          assign seo_page_title = 'Alo Yoga Switzerland – Authentic Alo Sneakers & Hoodies'
+          assign seo_page_description = 'Alo Yoga in Switzerland: Alo sneakers, hoodies and sweats, brand new and verified authentic. Fast delivery in Switzerland.'
+        when 'chrome-hearts'
+          assign seo_page_title = 'Chrome Hearts Switzerland – Hoodies, Tees & Cross'
+          assign seo_page_description = 'Authentic Chrome Hearts in Switzerland: hoodies, Cross tees and accessories, multi-point authentication. Fast delivery in Switzerland.'
+        when 'adidas-samba', 'samba', 'samba-og'
+          assign seo_page_title = 'Adidas Samba – Buy in Switzerland'
+        when 'nike-x-nocta', 'nocta'
+          assign seo_page_title = 'Nike NOCTA – Buy in Switzerland'
+          assign seo_page_description = 'Nike NOCTA by Drake in Switzerland: Hot Step Air Terra and NOCTA sneakers, brand new and verified authentic. Fast delivery in Switzerland.'
+      endcase
+    endif
+
     if current_page != 1
       if locale_base == 'de'
         assign seo_page_description = collection.title | append: ' — Seite ' | append: current_page | append: ' | Weitere authentische Sneakers & Streetwear bei Resell Lausanne.'
@@ -445,7 +517,7 @@
 
     if _is_asics_rose
       assign seo_page_title = product.title | append: ' — ASICS Rose Gel-NYC authentique Suisse'
-      assign seo_page_description = product.title | append: ' (ASICS rose, Gel-NYC) authentique en Suisse. Tailles EU, livraison gratuite, Twint & Alma 2×–4×. Contrôle d\'authenticité Resell Lausanne.'
+      assign seo_page_description = product.title | append: " (ASICS rose, Gel-NYC) authentique en Suisse. Tailles EU, livraison gratuite, Twint & Alma 2×–4×. Contrôle d'authenticité Resell Lausanne."
       assign rl_pdp_seo_boosted = true
     elsif _ph contains 'double-lace' or _ph contains 'double-laces'
       assign seo_page_title = product.title | append: ' — ASICS Double Laces authentique Suisse'
@@ -734,7 +806,7 @@
   assign schema_closes = '19:00'
   assign schema_open_days = 'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday' | split: ','
 
-  assign schema_returns_policy_url = 'https://www.resell-lausanne.ch/pages/politique-de-retour'
+  assign schema_returns_policy_url = 'https://www.resell-lausanne.ch/pages/echanges-remboursements'
   assign schema_return_policy_id = 'https://www.resell-lausanne.ch/#merchant-return-policy'
   assign schema_price_valid_until = 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d'
 
@@ -831,6 +903,25 @@
     endif
   %}
 
+  {%- comment -%}
+    Gradual rollout: products tagged `schema-v2` get the new graph (ItemPage + ProductGroup/hasVariant, snippets/rs-pdp-schema.liquid).
+    All other products keep the legacy Product JSON-LD below, unchanged. Remove the tag = instant rollback.
+  {%- endcomment -%}
+  {%- if product.tags contains 'schema-v2' -%}
+  {% render 'rs-pdp-schema',
+    product: product,
+    canonical_href: canonical_href,
+    schema_root: schema_root,
+    schema_org_id: schema_org_id,
+    schema_website_id: schema_website_id,
+    schema_return_policy_id: schema_return_policy_id,
+    schema_condition: schema_condition,
+    schema_price_valid_until: schema_price_valid_until,
+    page_title: seo_page_title,
+    page_description: seo_page_description,
+    description_override: schema_product_description
+  %}
+  {%- else -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -932,35 +1023,27 @@
                 endif
               endif
             -%}
+            {%- liquid
+              comment
+                Real checkout rates (same tiers as rs-pdp-schema.liquid): CH 7 CHF, free from
+                50 CHF; France 10 EUR; Europe zone (DE, AT, IT, ES, NL) 30 CHF; all free from
+                250. Europe zone = the 26 EU countries other than France; LI ships as CH, MC as FR (checkout zones + markets, 2026-12-10).
+              endcomment
+              assign v_ship_ch = '7'
+              assign v_ship_fr = '10'
+              assign v_ship_eu = '30'
+              if schema_effective_price >= 5000
+                assign v_ship_ch = '0'
+              endif
+              if schema_effective_price >= 25000
+                assign v_ship_fr = '0'
+                assign v_ship_eu = '0'
+              endif
+            -%}
             "shippingDetails": [
-              {
-                "@type": "OfferShippingDetails",
-                "name": "Livraison standard",
-                "shippingDestination": {
-                  "@type": "DefinedRegion",
-                  "addressCountry": ["CH", "FR", "DE", "IT", "BE", "NL", "AT"]
-                },
-                "shippingRate": {
-                  "@type": "MonetaryAmount",
-                  "value": "0",
-                  "currency": "CHF"
-                },
-                "deliveryTime": {
-                  "@type": "ShippingDeliveryTime",
-                  "handlingTime": {
-                    "@type": "QuantitativeValue",
-                    "minValue": 0,
-                    "maxValue": 1,
-                    "unitCode": "DAY"
-                  },
-                  "transitTime": {
-                    "@type": "QuantitativeValue",
-                    "minValue": 5,
-                    "maxValue": 10,
-                    "unitCode": "DAY"
-                  }
-                }
-              }
+              {"@type": "OfferShippingDetails", "name": "Livraison standard Suisse", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": ["CH", "LI"]}, "shippingRate": {"@type": "MonetaryAmount", "value": {{ v_ship_ch | json }}, "currency": "CHF"}},
+              {"@type": "OfferShippingDetails", "name": "Livraison standard France", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": ["FR", "MC"]}, "shippingRate": {"@type": "MonetaryAmount", "value": {{ v_ship_fr | json }}, "currency": "EUR"}},
+              {"@type": "OfferShippingDetails", "name": "Livraison standard Europe", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]}, "shippingRate": {"@type": "MonetaryAmount", "value": {{ v_ship_eu | json }}, "currency": "CHF"}}
               {%- if v_has_express -%}
               ,
               {
@@ -968,7 +1051,7 @@
                 "name": "Livraison express",
                 "shippingDestination": {
                   "@type": "DefinedRegion",
-                  "addressCountry": ["CH", "FR", "DE", "IT", "BE", "NL", "AT"]
+                  "addressCountry": ["CH", "LI", "FR", "MC", "AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]
                 },
                 "shippingRate": {
                   "@type": "MonetaryAmount",
@@ -998,6 +1081,7 @@
       ]
     }
   </script>
+  {%- endif -%}
 
   {% if schema_price_parts[7] == '1' or schema_price_parts[8] == '1' %}
     <meta property="og:price:amount" content="{{ schema_offer_price_current | money_without_currency | strip_html }}">
@@ -1070,6 +1154,32 @@
 </title>
 
 <link rel="canonical" href="{{ canonical_href }}">
+{%- liquid
+  assign bfcm_noindex = false
+  if request.page_type == 'page'
+    if page.handle == 'black-friday' or page.handle == 'bfcm-merci' or page.handle == 'bfcm-acces'
+      assign bfcm_noindex = true
+    endif
+  endif
+  if request.page_type == 'collection'
+    if collection.handle == 'black-friday' or collection.handle == 'bfcm'
+      assign bfcm_noindex = true
+    endif
+  endif
+  if bfcm_noindex
+    capture bfcm_cfg
+      render 'bfcm-config'
+    endcapture
+    assign bfcm_p = bfcm_cfg | strip | split: '|'
+    assign bfcm_pg = page.handle
+    if bfcm_p[0] == '1' and bfcm_pg != 'black-friday' and bfcm_pg != 'bfcm-merci'
+      assign bfcm_noindex = false
+    endif
+  endif
+  if bfcm_noindex
+    assign robots_content = 'noindex,nofollow'
+  endif
+-%}
 {% if robots_content != blank %}
   <meta name="robots" content="{{ robots_content }}">
 {% endif %}
@@ -1098,7 +1208,17 @@
     endif
   endif
 -%}
-{%- if rl_emit_hreflang -%}
+{%- comment -%}
+  Streamed templates leave Shopify's native hreflang in content_for_header.
+  Emitting the custom set as well would duplicate it.
+{%- endcomment -%}
+{%- liquid
+  assign rl_stream_header = false
+  if template.name == 'product' or template.name == 'collection' or template.name == 'search' or template.name == 'page' or template.name == 'blog' or template.name == 'article'
+    assign rl_stream_header = true
+  endif
+-%}
+{%- if rl_emit_hreflang and rl_stream_header == false -%}
   {% render 'hreflang-tags' %}
 {%- endif -%}
 {%- if page.handle == 'faq' -%}
@@ -1293,8 +1413,8 @@
     {"@type":"Question","name":"Welche Grösse soll ich bei Onitsuka Tiger Mexico 66 wählen?","acceptedAnswer":{"@type":"Answer","text":"Die Mexico 66 fällt normal bis leicht gross aus. Bei halben Grössen eine halbe Grösse kleiner wählen."}},
     {"@type":"Question","name":"Was ist der Unterschied zwischen Mexico 66 und Mexico 66 SD?","acceptedAnswer":{"@type":"Answer","text":"Mexico 66 nutzt Standard-Synthetikleder. Mexico 66 SD setzt auf Premium-Materialien wie Nubukleder und japanisches Wildleder."}},
     {"@type":"Question","name":"Welche Onitsuka Tiger Kollaborationen führt ihr?","acceptedAnswer":{"@type":"Answer","text":"Wir sourcen regelmässig Kollaborationen mit Naked Copenhagen, Mihara Yasuhiro, Andrea Pompilio, Sanrio und Cecilie Bahnsen."}},
-    {"@type":"Question","name":"Wie lange dauert die Lieferung bei Onitsuka Tiger?","acceptedAnswer":{"@type":"Answer","text":"Standard 5 bis 10 Werktage in der Schweiz und Europa, oder 2 bis 5 Werktage per Express bei berechtigten Produkten."}},
-    {"@type":"Question","name":"Kann ich Onitsuka Tiger zurückgeben?","acceptedAnswer":{"@type":"Answer","text":"Rückgabe innerhalb von 14 Tagen als Umtausch oder Shop-Guthaben (10 % Gebühr). Details in unserer FAQ Umtausch & Retouren."}}
+    {"@type":"Question","name":"Wie lange dauert die Lieferung bei Onitsuka Tiger?","acceptedAnswer":{"@type":"Answer","text":"Expresslieferung 2 bis 5 Werktage bei berechtigten Produkten."}},
+    {"@type":"Question","name":"Kann ich Onitsuka Tiger zurückgeben?","acceptedAnswer":{"@type":"Answer","text":"Rückgabe innerhalb von 14 Tagen: Rückerstattung (5 % Gebühr) oder Shop-Guthaben (+ 5 %). Details in unserer FAQ Umtausch & Retouren."}}
   ]
 }
 </script>
@@ -1308,8 +1428,8 @@
     {"@type":"Question","name":"What size should I choose for Onitsuka Tiger Mexico 66?","acceptedAnswer":{"@type":"Answer","text":"Mexico 66 fits true to size or slightly large. If you are between sizes, go half a size down."}},
     {"@type":"Question","name":"What is the difference between Mexico 66 and Mexico 66 SD?","acceptedAnswer":{"@type":"Answer","text":"Mexico 66 uses standard synthetic leather. Mexico 66 SD uses premium nubuck leather, Japanese suede and leather lining."}},
     {"@type":"Question","name":"Which Onitsuka Tiger collaborations do you stock?","acceptedAnswer":{"@type":"Answer","text":"We regularly source collaborations with Naked Copenhagen, Mihara Yasuhiro, Andrea Pompilio, Sanrio and Cecilie Bahnsen."}},
-    {"@type":"Question","name":"How long does delivery take for an Onitsuka Tiger order?","acceptedAnswer":{"@type":"Answer","text":"Standard delivery takes 5 to 10 business days in Switzerland and Europe, or 2 to 5 business days with express shipping on eligible products."}},
-    {"@type":"Question","name":"Can I return a pair of Onitsuka Tiger sneakers?","acceptedAnswer":{"@type":"Answer","text":"Returns within 14 days as exchange or store credit (10% fee). See our Exchanges & returns FAQ for full terms."}}
+    {"@type":"Question","name":"How long does delivery take for an Onitsuka Tiger order?","acceptedAnswer":{"@type":"Answer","text":"Express delivery takes 2 to 5 business days on eligible products."}},
+    {"@type":"Question","name":"Can I return a pair of Onitsuka Tiger sneakers?","acceptedAnswer":{"@type":"Answer","text":"Returns within 14 days: refund (5% fee) or store credit (+5%). See our Exchanges & returns FAQ for full terms."}}
   ]
 }
 </script>
@@ -1323,8 +1443,8 @@
     {"@type":"Question","name":"Quelle taille choisir pour une Onitsuka Tiger Mexico 66 ?","acceptedAnswer":{"@type":"Answer","text":"La Mexico 66 taille normalement à légèrement grand. Si vous chaussez en demi-pointure, prenez la demi-pointure inférieure."}},
     {"@type":"Question","name":"Différence entre Mexico 66 et Mexico 66 SD ?","acceptedAnswer":{"@type":"Answer","text":"La Mexico 66 utilise un cuir synthétique standard. La Mexico 66 SD utilise des matériaux premium : nubuck, suède japonais et doublure cuir."}},
     {"@type":"Question","name":"Quelles collaborations Onitsuka Tiger avez-vous en stock ?","acceptedAnswer":{"@type":"Answer","text":"Nous sourçons régulièrement les collaborations Naked Copenhagen, Mihara Yasuhiro, Andrea Pompilio, Sanrio et Cecilie Bahnsen."}},
-    {"@type":"Question","name":"Quel est le délai de livraison pour une commande Onitsuka Tiger ?","acceptedAnswer":{"@type":"Answer","text":"Livraison standard 5 à 10 jours ouvrables en Suisse et en Europe, ou 2 à 5 jours ouvrables en express sur produits éligibles."}},
-    {"@type":"Question","name":"Puis-je retourner une paire Onitsuka Tiger ?","acceptedAnswer":{"@type":"Answer","text":"Retours sous 14 jours en échange ou crédit boutique (frais de 10 %). Retrouvez les modalités dans notre FAQ Échanges et retours."}}
+    {"@type":"Question","name":"Quel est le délai de livraison pour une commande Onitsuka Tiger ?","acceptedAnswer":{"@type":"Answer","text":"Livraison express 2 à 5 jours ouvrables sur produits éligibles."}},
+    {"@type":"Question","name":"Puis-je retourner une paire Onitsuka Tiger ?","acceptedAnswer":{"@type":"Answer","text":"Retours sous 14 jours : remboursement (frais de 5 %) ou crédit boutique (+ 5 %). Retrouvez les modalités dans notre FAQ Échanges et retours."}}
   ]
 }
 </script>
@@ -1343,7 +1463,7 @@
   "mainEntity": [
     {"@type":"Question","name":"Comment garantissez-vous l'authenticité des Travis Scott ?","acceptedAnswer":{"@type":"Answer","text":"Chaque paire passe par un contrôle multi-points (boîte, étiquette, points de couture, semelle, swoosh inversé, paillettes pour la Dunk SB). Nous refusons toute paire qui ne réussit pas le contrôle."}},
     {"@type":"Question","name":"Quels modèles Travis Scott avez-vous en stock ?","acceptedAnswer":{"@type":"Answer","text":"Air Jordan 1 Low (Mocha, Reverse Mocha, Olive, Black Phantom, Velvet Brown, Shy Pink, Canary), Jordan 1 High Fragment, Jordan 4 Cactus Jack, Jumpman Jack, Nike SB Dunk Low Travis Scott, Air Force 1 Cactus Jack. Stock mis à jour fréquemment."}},
-    {"@type":"Question","name":"Livrez-vous partout en Suisse ?","acceptedAnswer":{"@type":"Answer","text":"Oui, livraison dans toute la Suisse avec suivi. Livraison gratuite en Suisse dès 50 CHF, forfait de 10 CHF en Europe."}},
+    {"@type":"Question","name":"Livrez-vous partout en Suisse ?","acceptedAnswer":{"@type":"Answer","text":"Oui, livraison dans toute la Suisse avec suivi. Livraison gratuite en Suisse dès 50 CHF (7 CHF en dessous). Europe : 30 CHF (France : 10 EUR), gratuite dès 250 CHF."}},
     {"@type":"Question","name":"Puis-je payer en plusieurs fois ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Powerpay en Suisse, Alma en Europe (2, 3 ou 4 fois) sur les commandes éligibles."}},
     {"@type":"Question","name":"Quelle taille choisir pour une Travis Scott ?","acceptedAnswer":{"@type":"Answer","text":"La plupart des modèles taillent normalement (Jordan 1 Low, AF1). La Nike SB Dunk Low taille plutôt grand : envisagez une demi-pointure en dessous selon votre forme de pied."}}
   ]
@@ -1460,17 +1580,17 @@
   "name": {{ seo_page_title | json }},
   "url": {{ canonical_href | json }},
   "mainEntity": [
-    {"@type":"Question","name":"Comment se déroule la livraison ?","acceptedAnswer":{"@type":"Answer","text":"Resell Lausanne livre en Suisse et en Europe avec La Poste Suisse, DHL ou FedEx selon la destination. La majorité des commandes sont livrées en 5 à 10 jours ouvrables. Certains produits éligibles à la livraison express peuvent être livrés en 2 à 5 jours ouvrables."}},
+    {"@type":"Question","name":"Comment se déroule la livraison ?","acceptedAnswer":{"@type":"Answer","text":"Resell Lausanne livre en Suisse et en Europe avec La Poste Suisse, DHL ou FedEx selon la destination. Les produits éligibles à la livraison express sont livrés en 2 à 5 jours ouvrables."}},
     {"@type":"Question","name":"Pourquoi certains produits prennent-ils plus de temps à être livrés ?","acceptedAnswer":{"@type":"Answer","text":"Certains articles sont sourcés auprès de notre réseau de revendeurs et partenaires en Suisse, en Europe ou à l'international, puis acheminés, contrôlés et préparés avant expédition."}},
     {"@type":"Question","name":"Que se passe-t-il après ma commande ?","acceptedAnswer":{"@type":"Answer","text":"Vous recevez un e-mail de confirmation. Le produit est sourcé si besoin, contrôlé, conditionné puis expédié. Vous recevez un numéro de suivi à l'expédition finale."}},
-    {"@type":"Question","name":"Quels sont les délais de livraison ?","acceptedAnswer":{"@type":"Answer","text":"Délais estimés de 5 à 10 jours ouvrables pour la livraison standard en Suisse et en Europe. Certains produits sélectionnés bénéficient d'une livraison express en 2 à 5 jours ouvrables. Variables selon disponibilité, partenaires et transporteur."}},
+    {"@type":"Question","name":"Quels sont les délais de livraison ?","acceptedAnswer":{"@type":"Answer","text":"Livraison express en 2 à 5 jours ouvrables sur les produits sélectionnés. Variables selon disponibilité, partenaires et transporteur."}},
     {"@type":"Question","name":"J'ai commandé plusieurs articles mais je n'en ai reçu qu'un seul. Est-ce normal ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Chaque produit est approvisionné individuellement auprès de notre réseau de partenaires. Si votre commande contient plusieurs articles, ceux-ci peuvent être expédiés séparément et arriver à des dates différentes. Il est normal de recevoir une partie de votre commande avant le reste."}},
     {"@type":"Question","name":"Les délais incluent-ils les week-ends ?","acceptedAnswer":{"@type":"Answer","text":"Non. Tous les délais affichés sur notre site sont exprimés en jours ouvrables. Les week-ends et les jours fériés ne sont pas pris en compte dans le calcul des délais de livraison. Par exemple, 10 jours ouvrables correspondent généralement à environ deux semaines calendaires."}},
     {"@type":"Question","name":"Qu’est-ce que la livraison express ?","acceptedAnswer":{"@type":"Answer","text":"La livraison express est disponible uniquement sur certains produits sélectionnés. Ces articles sont déjà disponibles dans notre réseau logistique ou bénéficient d'un approvisionnement prioritaire, ce qui permet une expédition plus rapide que les délais habituels."}},
     {"@type":"Question","name":"Pourquoi certains produits sont-ils livrés plus rapidement que d’autres ?","acceptedAnswer":{"@type":"Answer","text":"Chaque produit possède sa propre disponibilité et son propre circuit d'approvisionnement. Certaines références sont immédiatement accessibles auprès de nos partenaires, tandis que d'autres nécessitent davantage de temps pour être localisées, vérifiées et acheminées. Il est donc normal que les délais varient d'un produit à l'autre."}},
-    {"@type":"Question","name":"Livraison en Suisse","acceptedAnswer":{"@type":"Answer","text":"Livraison gratuite en Suisse dès 50 CHF, expédiée avec La Poste Suisse ou équivalent. Lien de suivi par e-mail dès remise au transporteur."}},
-    {"@type":"Question","name":"Livraison en Europe","acceptedAnswer":{"@type":"Answer","text":"Forfait de livraison de 10 CHF en Europe via DHL, FedEx, La Poste Suisse ou partenaire. Des frais de TVA, douane ou importation peuvent s'appliquer hors Suisse."}},
-    {"@type":"Question","name":"Combien coûte la livraison ?","acceptedAnswer":{"@type":"Answer","text":"Livraison gratuite en Suisse dès 50 CHF, forfait de 10 CHF en Europe. Des frais locaux (TVA, douane, importation) peuvent s'appliquer à certaines commandes internationales."}},
+    {"@type":"Question","name":"Livraison en Suisse","acceptedAnswer":{"@type":"Answer","text":"Livraison gratuite en Suisse dès 50 CHF (7 CHF en dessous), expédiée avec La Poste Suisse ou équivalent. Lien de suivi par e-mail dès remise au transporteur."}},
+    {"@type":"Question","name":"Livraison en Europe","acceptedAnswer":{"@type":"Answer","text":"Livraison en Europe : 30 CHF (France : 10 EUR), gratuite dès 250 CHF, via DHL, FedEx, La Poste Suisse ou partenaire. Des frais de TVA, douane ou importation peuvent s'appliquer hors Suisse."}},
+    {"@type":"Question","name":"Combien coûte la livraison ?","acceptedAnswer":{"@type":"Answer","text":"Livraison gratuite en Suisse dès 50 CHF (7 CHF en dessous). Europe : 30 CHF (France : 10 EUR), gratuite dès 250 CHF. Des frais locaux (TVA, douane, importation) peuvent s'appliquer à certaines commandes internationales."}},
     {"@type":"Question","name":"Comment suivre mon colis ?","acceptedAnswer":{"@type":"Answer","text":"Vous recevez un e-mail avec lien de suivi à l'expédition. Avant cela la commande peut encore être en traitement ou en acheminement depuis nos fournisseurs."}},
     {"@type":"Question","name":"Pourquoi je n'ai pas encore reçu mon numéro de suivi ?","acceptedAnswer":{"@type":"Answer","text":"Le numéro de suivi final est envoyé uniquement après préparation et remise au transporteur. Si la commande est en sourcing ou contrôle, c'est normal."}},
     {"@type":"Question","name":"Mon délai semble dépassé, que faire ?","acceptedAnswer":{"@type":"Answer","text":"Contactez-nous à contact@resell-lausanne.ch. Notre équipe vérifie l'état de votre commande et vous répond dès que possible."}}
@@ -1485,17 +1605,17 @@
   "name": {{ seo_page_title | json }},
   "url": {{ canonical_href | json }},
   "mainEntity": [
-    {"@type":"Question","name":"Comment se déroule la livraison ?","acceptedAnswer":{"@type":"Answer","text":"Resell Lausanne livre en Suisse et en Europe avec La Poste Suisse, DHL ou FedEx selon la destination. La majorité des commandes sont livrées en 5 à 10 jours ouvrables. Certains produits éligibles à la livraison express peuvent être livrés en 2 à 5 jours ouvrables."}},
+    {"@type":"Question","name":"Comment se déroule la livraison ?","acceptedAnswer":{"@type":"Answer","text":"Resell Lausanne livre en Suisse et en Europe avec La Poste Suisse, DHL ou FedEx selon la destination. Les produits éligibles à la livraison express sont livrés en 2 à 5 jours ouvrables."}},
     {"@type":"Question","name":"Pourquoi certains produits prennent-ils plus de temps à être livrés ?","acceptedAnswer":{"@type":"Answer","text":"Certains articles sont sourcés auprès de notre réseau de revendeurs et partenaires en Suisse, en Europe ou à l'international, puis acheminés, contrôlés et préparés avant expédition."}},
     {"@type":"Question","name":"Que se passe-t-il après ma commande ?","acceptedAnswer":{"@type":"Answer","text":"Vous recevez un e-mail de confirmation. Le produit est sourcé si besoin, contrôlé, conditionné puis expédié. Vous recevez un numéro de suivi à l'expédition finale."}},
-    {"@type":"Question","name":"Quels sont les délais de livraison ?","acceptedAnswer":{"@type":"Answer","text":"Délais estimés de 5 à 10 jours ouvrables pour la livraison standard en Suisse et en Europe. Certains produits sélectionnés bénéficient d'une livraison express en 2 à 5 jours ouvrables. Variables selon disponibilité, partenaires et transporteur."}},
+    {"@type":"Question","name":"Quels sont les délais de livraison ?","acceptedAnswer":{"@type":"Answer","text":"Livraison express en 2 à 5 jours ouvrables sur les produits sélectionnés. Variables selon disponibilité, partenaires et transporteur."}},
     {"@type":"Question","name":"J'ai commandé plusieurs articles mais je n'en ai reçu qu'un seul. Est-ce normal ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Chaque produit est approvisionné individuellement auprès de notre réseau de partenaires. Si votre commande contient plusieurs articles, ceux-ci peuvent être expédiés séparément et arriver à des dates différentes. Il est normal de recevoir une partie de votre commande avant le reste."}},
     {"@type":"Question","name":"Les délais incluent-ils les week-ends ?","acceptedAnswer":{"@type":"Answer","text":"Non. Tous les délais affichés sur notre site sont exprimés en jours ouvrables. Les week-ends et les jours fériés ne sont pas pris en compte dans le calcul des délais de livraison. Par exemple, 10 jours ouvrables correspondent généralement à environ deux semaines calendaires."}},
     {"@type":"Question","name":"Qu’est-ce que la livraison express ?","acceptedAnswer":{"@type":"Answer","text":"La livraison express est disponible uniquement sur certains produits sélectionnés. Ces articles sont déjà disponibles dans notre réseau logistique ou bénéficient d'un approvisionnement prioritaire, ce qui permet une expédition plus rapide que les délais habituels."}},
     {"@type":"Question","name":"Pourquoi certains produits sont-ils livrés plus rapidement que d’autres ?","acceptedAnswer":{"@type":"Answer","text":"Chaque produit possède sa propre disponibilité et son propre circuit d'approvisionnement. Certaines références sont immédiatement accessibles auprès de nos partenaires, tandis que d'autres nécessitent davantage de temps pour être localisées, vérifiées et acheminées. Il est donc normal que les délais varient d'un produit à l'autre."}},
-    {"@type":"Question","name":"Livraison en Suisse","acceptedAnswer":{"@type":"Answer","text":"Livraison gratuite en Suisse dès 50 CHF, expédiée avec La Poste Suisse ou équivalent. Lien de suivi par e-mail dès remise au transporteur."}},
-    {"@type":"Question","name":"Livraison en Europe","acceptedAnswer":{"@type":"Answer","text":"Forfait de livraison de 10 CHF en Europe via DHL, FedEx, La Poste Suisse ou partenaire. Des frais de TVA, douane ou importation peuvent s'appliquer hors Suisse."}},
-    {"@type":"Question","name":"Combien coûte la livraison ?","acceptedAnswer":{"@type":"Answer","text":"Livraison gratuite en Suisse dès 50 CHF, forfait de 10 CHF en Europe. Des frais locaux (TVA, douane, importation) peuvent s'appliquer à certaines commandes internationales."}},
+    {"@type":"Question","name":"Livraison en Suisse","acceptedAnswer":{"@type":"Answer","text":"Livraison gratuite en Suisse dès 50 CHF (7 CHF en dessous), expédiée avec La Poste Suisse ou équivalent. Lien de suivi par e-mail dès remise au transporteur."}},
+    {"@type":"Question","name":"Livraison en Europe","acceptedAnswer":{"@type":"Answer","text":"Livraison en Europe : 30 CHF (France : 10 EUR), gratuite dès 250 CHF, via DHL, FedEx, La Poste Suisse ou partenaire. Des frais de TVA, douane ou importation peuvent s'appliquer hors Suisse."}},
+    {"@type":"Question","name":"Combien coûte la livraison ?","acceptedAnswer":{"@type":"Answer","text":"Livraison gratuite en Suisse dès 50 CHF (7 CHF en dessous). Europe : 30 CHF (France : 10 EUR), gratuite dès 250 CHF. Des frais locaux (TVA, douane, importation) peuvent s'appliquer à certaines commandes internationales."}},
     {"@type":"Question","name":"Comment suivre mon colis ?","acceptedAnswer":{"@type":"Answer","text":"Vous recevez un e-mail avec lien de suivi à l'expédition. Avant cela la commande peut encore être en traitement ou en acheminement depuis nos fournisseurs."}},
     {"@type":"Question","name":"Pourquoi je n'ai pas encore reçu mon numéro de suivi ?","acceptedAnswer":{"@type":"Answer","text":"Le numéro de suivi final est envoyé uniquement après préparation et remise au transporteur. Si la commande est en sourcing ou contrôle, c'est normal."}},
     {"@type":"Question","name":"Mon délai semble dépassé, que faire ?","acceptedAnswer":{"@type":"Answer","text":"Les délais sont indicatifs. En cas de dépassement significatif, accordez d'abord à Resell Lausanne un délai supplémentaire raisonnable par écrit avant de demander l'annulation. Contact : contact@resell-lausanne.ch."}},
@@ -1503,11 +1623,11 @@
     {"@type":"Question","name":"Est-ce que je reçois un certificat d'authenticité ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Chaque commande est accompagnée d'un certificat d'authenticité Resell Lausanne attestant que le produit a été contrôlé et validé."}},
     {"@type":"Question","name":"Que se passe-t-il si un produit s'avère non authentique ?","acceptedAnswer":{"@type":"Answer","text":"Si un produit ne passait pas notre contrôle final, il ne vous serait pas expédié. Vous seriez contacté et intégralement remboursé."}},
     {"@type":"Question","name":"D'où proviennent vos produits ?","acceptedAnswer":{"@type":"Answer","text":"De revendeurs professionnels, boutiques spécialisées et partenaires sélectionnés en Suisse, en Europe et à l'international. Jamais auprès de particuliers sans vérification."}},
-    {"@type":"Question","name":"Puis-je retourner un article ?","acceptedAnswer":{"@type":"Answer","text":"Retours volontaires : sneakers uniquement, sous 14 jours, autorisation écrite préalable obligatoire. Frais de 10 % (échange ou crédit boutique). Vêtements exclus sauf défaut ou erreur. Pas de retour volontaire au-delà de CHF 650.–. Soldes, Soldes 48h, liquidation, archive et prix promotionnels : exclus."}},
-    {"@type":"Question","name":"Qui prend en charge les frais de retour ?","acceptedAnswer":{"@type":"Answer","text":"Frais de renvoi et étiquette à la charge du client. Échange ou crédit boutique : 10 % de frais. Sauf erreur de notre part ou défaut avéré."}},
-    {"@type":"Question","name":"Comment fonctionne le remboursement ?","acceptedAnswer":{"@type":"Answer","text":"Pas de remboursement bancaire pour retour volontaire. Échange ou crédit boutique avec 10 % de frais, émis sous 3 à 5 jours ouvrables après contrôle. Remboursement sur moyen de paiement d'origine réservé aux erreurs ou défauts avérés. Aucun retour volontaire, échange ou crédit sur les achats Soldes, Soldes 48h ou prix promotionnels."}},
+    {"@type":"Question","name":"Puis-je retourner un article ?","acceptedAnswer":{"@type":"Answer","text":"Retours volontaires (Suisse) : chaussures et vêtements éligibles, sous 14 jours calendaires, autorisation écrite préalable obligatoire. Remboursement sur le moyen de paiement initial avec 5 % de frais, ou crédit boutique + 5 %. Étiquette de retour à la charge du client. Clients de l'UE : remboursement intégral. Exclusions : articles soldés, en liquidation / warehouse, de plus de CHF 650.– et autres exclusions de la politique de retour."}},
+    {"@type":"Question","name":"Qui prend en charge les frais de retour ?","acceptedAnswer":{"@type":"Answer","text":"L'étiquette et les frais de retour sont à la charge du client. Remboursement sur le moyen de paiement initial : 5 % de frais. Crédit boutique : montant + 5 %, sans frais."}},
+    {"@type":"Question","name":"Comment fonctionne le remboursement ?","acceptedAnswer":{"@type":"Answer","text":"Remboursement sur le moyen de paiement initial avec 5 % de frais, ou crédit boutique avec + 5 %. Clients de l'UE : remboursement intégral (droit de rétractation de 14 jours). Aucun retour volontaire sur les articles soldés, en liquidation / warehouse ou de plus de CHF 650.–."}},
     {"@type":"Question","name":"Puis-je échanger ma taille ?","acceptedAnswer":{"@type":"Answer","text":"Échanges possibles sous réserve de disponibilité. Contactez-nous avant le retour pour vérifier la disponibilité de la taille souhaitée."}},
-    {"@type":"Question","name":"Pourquoi ne proposez-vous pas de remboursement sur le moyen de paiement d'origine ?","acceptedAnswer":{"@type":"Answer","text":"La majorité des produits sont achetés spécifiquement pour chaque commande auprès de notre réseau de fournisseurs et ne peuvent pas être retournés à nos partenaires. Les frais d'achat, transport, contrôle d'authenticité et logistique restent à notre charge sur chaque retour. Les retours pour convenance personnelle (taille, changement d'avis) sont donc traités en échange ou crédit boutique, ce qui nous permet de maintenir des prix compétitifs. Nous travaillons sur un réseau secondaire pour assouplir cette politique à terme."}},
+    {"@type":"Question","name":"Puis-je être remboursé sur mon moyen de paiement d'origine ?","acceptedAnswer":{"@type":"Answer","text":"Oui, pour un retour volontaire accepté en Suisse, avec 5 % de frais (ou crédit boutique + 5 %). Clients de l'UE : remboursement intégral."}},
     {"@type":"Question","name":"Quels moyens de paiement acceptez-vous ?","acceptedAnswer":{"@type":"Answer","text":"En Suisse : Visa, MasterCard, Amex, Apple Pay, Twint, PostFinance, Powerpay. En Europe : Visa, MasterCard, Amex, Apple Pay, Alma (2, 3 ou 4 fois)."}},
     {"@type":"Question","name":"Le paiement en plusieurs fois est-il disponible ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Powerpay en Suisse. Alma en Europe pour 2, 3 ou 4 fois sans frais sur commandes éligibles."}},
     {"@type":"Question","name":"Le paiement est-il sécurisé ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Transactions sécurisées SSL et traitées par prestataires certifiés. Resell Lausanne ne stocke aucune donnée bancaire."}},
@@ -1529,7 +1649,7 @@
 {%- liquid
   assign meta_desc_source = seo_page_description | default: page_description
   if meta_desc_source != blank
-    assign meta_desc_clean = meta_desc_source | strip_html | strip | truncate: 160, '…'
+    assign meta_desc_clean = meta_desc_source | strip_html | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&amp;', '&' | strip | truncate: 160, '…'
   endif
 -%}
 {% if meta_desc_clean != blank %}

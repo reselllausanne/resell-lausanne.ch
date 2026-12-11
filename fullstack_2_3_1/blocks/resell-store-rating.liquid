@@ -21,40 +21,7 @@
   endif
 %}
 
-<a
-  href="{{ reviews_url }}"
-  class="
-    resell-store-trust
-    {%- if block.settings.show_on_display == 'desktop_only' %} mobile-hide{% endif -%}
-    {%- if block.settings.show_on_display == 'mobile_only' %} desktop-hide{% endif -%}
-    {%- if block.settings.source == 'judgeme' %} resell-store-trust--judgeme{% endif -%}
-    {%- if block.settings.additional_class != blank %} {{ block.settings.additional_class }}{% endif -%}
-  "
-  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-  data-rs-store-trust
-  {{ block.shopify_attributes }}
->
-  <span class="resell-store-trust__label">{{ 'store_trust.rated_by' | t }}</span>
-
-  {% if block.settings.source == 'judgeme' %}
-    {% render 'resell-judgeme-store-trust',
-      fallback_rating: block.settings.rating,
-      fallback_count: block.settings.review_count
-    %}
-  {% else %}
-    <span class="resell-store-trust__rating">
-      {% render 'rating-stars', rating: block.settings.rating, show_note: false, size: 'compact' %}
-    </span>
-
-    <span class="resell-store-trust__label">{{ 'store_trust.over' | t }}</span>
-
-    <span class="resell-store-trust__count">
-      {{ block.settings.review_count }}
-    </span>
-  {% endif %}
-
-  <span class="resell-store-trust__label">{{ 'store_trust.reviews' | t }}</span>
-</a>
+{%- comment -%} Badge Trustpilot retiré : la note et le nombre d'avis étaient écrits en dur et faux. {%- endcomment -%}
 
 {% stylesheet %}
   .resell-store-trust {
