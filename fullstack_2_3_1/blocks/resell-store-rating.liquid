@@ -21,19 +21,7 @@
   endif
 %}
 
-{{ 'rs-trust-badge.css' | asset_url | stylesheet_tag }}
-<div
-  class="resell-store-trust resell-store-trust--trustpilot
-    {%- if block.settings.show_on_display == 'desktop_only' %} mobile-hide{% endif -%}
-    {%- if block.settings.show_on_display == 'mobile_only' %} desktop-hide{% endif -%}
-    {%- if block.settings.additional_class != blank %} {{ block.settings.additional_class }}{% endif -%}
-  "
-  style="margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;"
-  data-rs-store-trust
-  {{ block.shopify_attributes }}
->
-  {% render 'rs-trust-badge', size: 'small', sub_format: 'compact', rating: 4.5, count: 1200, link: false %}
-</div>
+{%- comment -%} Badge Trustpilot retiré : la note et le nombre d'avis étaient écrits en dur et faux. {%- endcomment -%}
 
 {% stylesheet %}
   .resell-store-trust {

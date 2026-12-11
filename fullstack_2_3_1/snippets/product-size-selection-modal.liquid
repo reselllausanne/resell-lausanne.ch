@@ -316,7 +316,6 @@
             >
               {{ sm_show_all_sizes | escape }}
             </button>
-            {% render 'rs-trust-badge', size: 'small', sub_format: 'compact', rating: 4.5, count: 1200, link: false, class: 'rs-size-modal__trust-banner' %}
             <div class="rs-size-modal__shipping" data-rs-shipping-section>
               <p class="rs-size-modal__shipping-title">{{ shipping_method_label }}</p>
               <div class="rs-size-modal__shipping-cards">
@@ -431,7 +430,6 @@
               </div>
             </div>
 
-            {% render 'rs-trust-badge', size: 'small', sub_format: 'compact', rating: 4.5, count: 1200, link: false, class: 'rs-size-modal__trust-banner' %}
 
             {%- if signature_product != blank and signature_variant != blank -%}
               <div class="rs-size-modal__cart-delivery-options" data-rs-modal-cart-delivery-options>
