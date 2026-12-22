@@ -191,7 +191,11 @@
     assign rl_menu_url_vetements = '/collections/vetements'
   endif
 
+  # The sale page: black-friday until its address becomes soldes.
   assign rl_menu_sales_handle = 'soldes'
+  if collections['black-friday'] != blank
+    assign rl_menu_sales_handle = 'black-friday'
+  endif
 
   assign rl_menu_col_sales = collections[rl_menu_sales_handle]
   if rl_menu_col_sales != blank
