@@ -82,9 +82,13 @@
 {%- liquid
   assign plp_visible_title = seo_collection_title
   if _rl_handle == 'black-friday'
-    assign plp_visible_title = 'Soldes'
+    assign _rl_sale_label = 'Soldes'
+    if locale_base == 'de' or locale_base == 'en'
+      assign _rl_sale_label = 'Sale'
+    endif
+    assign plp_visible_title = _rl_sale_label
     if collection_tax_labels_path == blank
-      assign collection_tax_labels_path = 'Soldes'
+      assign collection_tax_labels_path = _rl_sale_label
     else
       assign _bf_crumb_labels = collection_tax_labels_path | split: '|'
       assign _bf_crumb_rebuilt = ''
@@ -92,7 +96,7 @@
         assign _bf_crumb_piece = _bf_crumb_label
         assign _bf_crumb_cmp = _bf_crumb_label | strip
         if forloop.last and _bf_crumb_cmp == collection.title
-          assign _bf_crumb_piece = 'Soldes'
+          assign _bf_crumb_piece = _rl_sale_label
         endif
         if forloop.first
           assign _bf_crumb_rebuilt = _bf_crumb_piece

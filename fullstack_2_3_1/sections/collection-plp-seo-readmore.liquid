@@ -521,6 +521,9 @@
   assign seo_collection_label = collection.title
   if _handle == 'black-friday' or _handle == 'bfcm'
     assign seo_collection_label = 'Soldes'
+    if locale_base == 'de' or locale_base == 'en'
+      assign seo_collection_label = 'Sale'
+    endif
   endif
   assign use_dynamic_seo = false
   assign use_dynamic_seo_de = false
