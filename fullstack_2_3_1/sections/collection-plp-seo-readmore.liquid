@@ -519,7 +519,7 @@
     (same rename as the PLP h1). Do not special-case other collections.
   endcomment
   assign seo_collection_label = collection.title
-  if _handle == 'black-friday' or _handle == 'bfcm'
+  if _handle == 'black-friday' or _handle == 'bfcm' or _handle == 'soldes'
     assign seo_collection_label = 'Soldes'
     if locale_base == 'de' or locale_base == 'en'
       assign seo_collection_label = 'Sale'

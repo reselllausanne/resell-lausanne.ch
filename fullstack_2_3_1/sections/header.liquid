@@ -256,7 +256,7 @@
                   render 'bfcm-config'
                 endcapture
                 assign bfcm_p = bfcm_cfg | strip | split: '|'
-                assign rl_bfcm_url = routes.root_url | append: '/collections/black-friday' | replace: '//', '/'
+                assign rl_bfcm_url = routes.root_url | append: '/collections/soldes' | replace: '//', '/'
               %}
               <div class="rl-desktop-header__links">
                 <a href="{{ rl_sneakers_url }}" class="rl-desktop-header__link" data-rl-fast-collection-link data-no-locale-lock>{{ premium_sneakers_label }}</a>

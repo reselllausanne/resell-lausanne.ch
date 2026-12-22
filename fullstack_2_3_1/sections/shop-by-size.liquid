@@ -19,7 +19,7 @@
   if target != blank
     assign base_url = target.url
   else
-    assign base_url = '/collections/black-friday'
+    assign base_url = '/collections/soldes'
   endif
 
   assign image_col = section.settings.image_collection
@@ -27,7 +27,7 @@
     assign image_col = target
   endif
   if image_col == blank
-    assign image_col = collections['black-friday']
+    assign image_col = collections['soldes']
   endif
 
   assign heading = section.settings.heading | strip

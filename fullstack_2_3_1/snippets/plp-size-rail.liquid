@@ -23,7 +23,7 @@
   assign sale_size_counts = sale_size_counts | default: plp_sale_size_counts | default: '' | strip
   assign plp_h = filters_source.handle | default: collection.handle | default: '' | downcase
   assign is_sale_size_rail = false
-  if plp_h == 'soldes' or plp_h == 'soldes-48h' or plp_h == 'express-delivery' or plp_h == 'black-friday' or plp_h == 'bfcm'
+  if plp_h == 'soldes' or plp_h == 'soldes-48h' or plp_h == 'livraison-48h' or plp_h == 'express-delivery' or plp_h == 'black-friday' or plp_h == 'bfcm'
     assign is_sale_size_rail = true
   endif
   assign use_gated_size_map = false

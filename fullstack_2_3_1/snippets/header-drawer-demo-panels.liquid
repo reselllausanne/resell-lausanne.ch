@@ -191,16 +191,13 @@
     assign rl_menu_url_vetements = '/collections/vetements'
   endif
 
-  assign rl_menu_sales_handle = 'soldes-48h'
-  if collections[rl_menu_sales_handle] == blank
-    assign rl_menu_sales_handle = 'soldes'
-  endif
+  assign rl_menu_sales_handle = 'soldes'
 
   assign rl_menu_col_sales = collections[rl_menu_sales_handle]
   if rl_menu_col_sales != blank
     assign rl_menu_url_sales = rl_menu_col_sales.url
   else
-    assign rl_menu_url_sales = routes.root_url | append: 'collections/soldes-48h'
+    assign rl_menu_url_sales = routes.root_url | append: 'collections/soldes' | replace: '//', '/'
   endif
 
   assign rl_menu_col_nouveautes = collections['nouveautes']

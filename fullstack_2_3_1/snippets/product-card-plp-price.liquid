@@ -19,6 +19,21 @@
     assign price_min = price_parts[2] | plus: 0
     assign compare_min = price_parts[3] | plus: 0
   endif
+
+  # Sale pages with a size chosen: price of that size's offer, not the product minimum.
+  if request.page_type == 'collection' and collection != blank
+    capture rl_size_price
+      render 'plp-sale-size-price', product: card_product, collection: collection
+    endcapture
+    assign rl_size_price = rl_size_price | strip
+    if rl_size_price != blank
+      assign rl_size_parts = rl_size_price | split: '|'
+      assign price_min = rl_size_parts[0] | plus: 0
+      assign compare_min = rl_size_parts[1] | plus: 0
+      assign show_from = rl_size_parts[2]
+      assign min_present = '1'
+    endif
+  endif
   assign show_compare = false
 
   if compare_min > price_min and compare_min > 0

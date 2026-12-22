@@ -14,12 +14,20 @@
   assign plp_handle = collection.handle | default: '' | downcase | strip
   assign plp_tpl_suffix = template.suffix | default: '' | downcase | strip
   assign plp_bfcm_only_size = false
-  if plp_handle == 'black-friday' or plp_handle == 'bfcm' or plp_tpl_suffix == 'bfcm'
+  if plp_handle == 'bfcm' or plp_tpl_suffix == 'bfcm'
     assign plp_bfcm_only_size = true
   endif
   assign plp_sale_allowlist = false
-  if plp_handle == 'soldes' or plp_handle == 'soldes-48h'
+  if plp_handle == 'soldes-48h'
     assign plp_sale_allowlist = true
+  endif
+  comment
+    Sale page (soldes): sizes come from the page's own size row (real offers);
+    the drawer keeps Brand + Gender + sort.
+  endcomment
+  assign plp_sale_page = false
+  if plp_handle == 'soldes' or plp_handle == 'black-friday'
+    assign plp_sale_page = true
   endif
 
   capture plp_kind
@@ -27,7 +35,11 @@
   endcapture
   assign plp_kind = plp_kind | strip
 
-  if plp_bfcm_only_size
+  if plp_sale_page
+    if plp_kind != 'brand' and plp_kind != 'gender'
+      assign plp_ok = false
+    endif
+  elsif plp_bfcm_only_size
     if plp_kind != 'size'
       assign plp_ok = false
     endif

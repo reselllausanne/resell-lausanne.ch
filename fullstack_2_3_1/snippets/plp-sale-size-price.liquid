@@ -15,9 +15,9 @@
   assign plp_price_collection = collection
   assign plp_price_handle = plp_price_collection.handle | default: '' | downcase
   assign plp_price_mode = ''
-  if plp_price_handle == 'soldes' or plp_price_handle == 'soldes-48h' or plp_price_handle == 'express-delivery'
+  if plp_price_handle == 'livraison-48h' or plp_price_handle == 'soldes-48h' or plp_price_handle == 'express-delivery'
     assign plp_price_mode = 'delivery_48h'
-  elsif plp_price_handle == 'black-friday' or plp_price_handle == 'bfcm'
+  elsif plp_price_handle == 'soldes' or plp_price_handle == 'black-friday' or plp_price_handle == 'bfcm'
     assign plp_price_mode = 'compare_at'
   endif
 

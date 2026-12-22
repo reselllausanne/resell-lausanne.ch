@@ -7,9 +7,9 @@
 {%- liquid
   assign plp_h = collection.handle | default: '' | downcase
   assign plp_mode = ''
-  if plp_h == 'soldes' or plp_h == 'soldes-48h' or plp_h == 'express-delivery'
+  if plp_h == 'livraison-48h' or plp_h == 'soldes-48h' or plp_h == 'express-delivery'
     assign plp_mode = 'delivery_48h'
-  elsif plp_h == 'black-friday' or plp_h == 'bfcm'
+  elsif plp_h == 'soldes' or plp_h == 'black-friday' or plp_h == 'bfcm'
     assign plp_mode = 'compare_at'
   endif
 

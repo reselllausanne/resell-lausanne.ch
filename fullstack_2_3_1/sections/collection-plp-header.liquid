@@ -81,7 +81,7 @@
 
 {%- liquid
   assign plp_visible_title = seo_collection_title
-  if _rl_handle == 'black-friday'
+  if _rl_handle == 'black-friday' or _rl_handle == 'soldes'
     assign _rl_sale_label = 'Soldes'
     if locale_base == 'de' or locale_base == 'en'
       assign _rl_sale_label = 'Sale'

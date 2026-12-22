@@ -1,0 +1,52 @@
+{%- doc -%}
+  Sale page: the sizes of one product that are really on offer right now
+  (available variant, compare-at above the customer price).
+  Works whatever the size option is called (Size, Taille, Größe…).
+
+  Output: `size~cents~price~compare;size~cents~price~compare;…` (blank = no offer).
+
+  @param {product} product
+{%- enddoc -%}
+{%- liquid
+  assign rl_so_idx = -1
+  for opt in product.options_with_values
+    assign rl_so_name = opt.name | downcase | strip
+    if rl_so_name == 'size' or rl_so_name == 'taille' or rl_so_name == 'größe' or rl_so_name == 'grösse' or rl_so_name == 'grosse' or rl_so_name == 'taglia' or rl_so_name == 'rozmiar' or rl_so_name == 'pointure'
+      assign rl_so_idx = forloop.index0
+      break
+    endif
+  endfor
+  if rl_so_idx == -1 and product.options.size == 1
+    assign rl_so_only = product.options.first | downcase | strip
+    if rl_so_only != 'title'
+      assign rl_so_idx = 0
+    endif
+  endif
+
+  assign rl_so_out = ''
+  for variant in product.variants
+    unless variant.available
+      continue
+    endunless
+    capture rl_so_eff_raw
+      render 'rs-variant-effective-price', variant: variant
+    endcapture
+    assign rl_so_eff = rl_so_eff_raw | strip | plus: 0
+    unless variant.compare_at_price > rl_so_eff and rl_so_eff > 0
+      continue
+    endunless
+    assign rl_so_size = ''
+    if rl_so_idx >= 0
+      assign rl_so_size = variant.options[rl_so_idx] | append: '' | strip | replace: '~', '-' | replace: ';', ','
+    endif
+    if settings.show_trailing_zeros
+      assign rl_so_price = rl_so_eff | money
+      assign rl_so_cmp = variant.compare_at_price | money
+    else
+      assign rl_so_price = rl_so_eff | money_without_trailing_zeros
+      assign rl_so_cmp = variant.compare_at_price | money_without_trailing_zeros
+    endif
+    assign rl_so_out = rl_so_out | append: rl_so_size | append: '~' | append: rl_so_eff | append: '~' | append: rl_so_price | append: '~' | append: rl_so_cmp | append: ';'
+  endfor
+-%}
+{{- rl_so_out -}}
