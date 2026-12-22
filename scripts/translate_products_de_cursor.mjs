@@ -84,6 +84,13 @@ function looksFrench(html) {
   return frSignals >= 3 && frSignals > enSignals;
 }
 
+// _RL_GENERATED_GUARD_: products written by the product page generator carry custom.content_version;
+// their French text and translations are never replaced here.
+async function isGeneratedPage(id) {
+  const r = await gql(`query($id:ID!){product(id:$id){cv:metafield(namespace:"custom",key:"content_version"){value}}}`, { id });
+  return Boolean(r?.data?.product?.cv?.value);
+}
+
 async function gql(query, variables) {
   for (let a = 0; a < 15; a++) {
     const res = await fetch(`https://${SHOP}/admin/api/${V}/graphql.json`, {
@@ -132,11 +139,12 @@ async function fetchCandidatesFromShopify() {
   let cursor = null;
   for (let page = 0; page < 400; page++) {
     const d = await gql(
-      `query($c:String){products(first:100,after:$c,query:"status:active"){pageInfo{hasNextPage endCursor} nodes{id handle title vendor descriptionHtml}}}`,
+      `query($c:String){products(first:100,after:$c,query:"status:active"){pageInfo{hasNextPage endCursor} nodes{id handle title vendor descriptionHtml cv:metafield(namespace:"custom",key:"content_version"){value}}}}`,
       { c: cursor },
     );
     if (!d.data) break;
     for (const p of d.data.products.nodes) {
+      if (p.cv?.value) continue; // generated page
       if (!looksFrench(p.descriptionHtml)) continue;
       out.push(p);
     }
@@ -382,6 +390,7 @@ async function writeDeTranslations(productId, translated) {
   }
 
   if (inputs.length === 0) return { skipped: true, wrote: 0 };
+  if (await isGeneratedPage(productId)) return { skipped: true, wrote: 0 };
 
   const m = `mutation($id:ID!,$t:[TranslationInput!]!){translationsRegister(resourceId:$id,translations:$t){translations{key locale} userErrors{message field}}}`;
   for (let a = 0; a < 8; a++) {

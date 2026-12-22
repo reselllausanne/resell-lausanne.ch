@@ -260,6 +260,13 @@ function injectMissingLinks(html, links) {
   return out;
 }
 
+// _RL_GENERATED_GUARD_: products written by the product page generator carry custom.content_version;
+// their French text and translations are never replaced here.
+async function isGeneratedPage(id) {
+  const r = await gql(`query($id:ID!){product(id:$id){cv:metafield(namespace:"custom",key:"content_version"){value}}}`, { id });
+  return Boolean(r?.data?.product?.cv?.value);
+}
+
 async function gql(query, variables) {
   for (let a = 0; a < 15; a++) {
     const res = await fetch(`https://${SHOP}/admin/api/${V}/graphql.json`, {
@@ -291,11 +298,12 @@ async function fetchCandidatesFromShopify() {
   let cursor = null;
   for (let page = 0; page < 400; page++) {
     const d = await gql(
-      `query($c:String){products(first:100,after:$c,query:"status:active"){pageInfo{hasNextPage endCursor} nodes{id handle title vendor descriptionHtml}}}`,
+      `query($c:String){products(first:100,after:$c,query:"status:active"){pageInfo{hasNextPage endCursor} nodes{id handle title vendor descriptionHtml cv:metafield(namespace:"custom",key:"content_version"){value}}}}`,
       { c: cursor },
     );
     if (!d.data) break;
     for (const p of d.data.products.nodes) {
+      if (p.cv?.value) continue; // generated page
       if (!isEnglishCandidate(p.descriptionHtml)) continue;
       out.push(p);
     }
@@ -456,6 +464,7 @@ async function translateBatch(batch, linkMap) {
 }
 
 async function writeProduct(id, descriptionHtml) {
+  if (await isGeneratedPage(id)) return { id, handle: null, skippedGenerated: true };
   const m = `mutation($p:ProductUpdateInput!){productUpdate(product:$p){product{id handle} userErrors{message}}}`;
   for (let a = 0; a < 8; a++) {
     try {
