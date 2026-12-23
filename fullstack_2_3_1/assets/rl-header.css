@@ -1151,3 +1151,21 @@
       display: flex;
     }
   }
+
+/* Header links: room for « Livraison 48h ». Below 1600 px the Blog link gives way, below 1400 px the links tighten. */
+@media screen and (min-width: 768px) and (max-width: 1599.98px) {
+  .rl-desktop-header__link--blog {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 1280px) and (max-width: 1399.98px) {
+  .rl-desktop-header__links {
+    gap: 4px;
+  }
+
+  .rl-desktop-header__link {
+    padding: 8px 5px;
+    font-size: 12.5px;
+  }
+}

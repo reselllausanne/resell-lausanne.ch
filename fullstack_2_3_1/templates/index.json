@@ -613,12 +613,34 @@
         "padding_top": 48,
         "padding_bottom": 56
       }
+    },
+    "home_slider_livraison_48h": {
+      "type": "image-tag-slider",
+      "name": "Accueil — Livraison 48h",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "layout_style": "brand_rail",
+        "desktop_columns": 4,
+        "show_heading_link": true,
+        "show_rail_arrows": false,
+        "heading": "Livraison 48h",
+        "heading_link": "/collections/livraison-48h",
+        "heading_link_label": "Voir plus",
+        "card_ratio": "portrait",
+        "source": "collection",
+        "collection": "livraison-48h",
+        "max_products": 12,
+        "additional_class": "rl-home-slider-livraison-48h"
+      },
+      "blocks": {},
+      "block_order": []
     }
   },
   "order": [
     "home_hero_premium",
     "home_image_tag_slider",
     "home_shop_by_size",
+    "home_slider_livraison_48h",
     "home_slider_nouveautes",
     "home_slider_winter",
     "home_partner_trust",

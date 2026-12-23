@@ -23,6 +23,7 @@
   assign label_shoes = 'Chaussures'
   assign label_collectibles = 'Collectibles'
   assign label_express_delivery = 'Livraison express'
+  assign label_48h = 'Livraison 48h'
   assign label_nouveautes = 'Les Nouveautés'
   assign label_categories = 'Catégories'
   assign label_collabs = 'Les Meilleures Collaborations'
@@ -73,6 +74,7 @@
     assign label_shoes = 'Schuhe'
     assign label_collectibles = 'Collectibles'
     assign label_express_delivery = 'Expresslieferung'
+    assign label_48h = 'Lieferung in 48 Std.'
     assign label_nouveautes = 'Neuheiten'
     assign label_categories = 'Kategorien'
     assign label_collabs = 'Die besten Kollaborationen'
@@ -122,6 +124,7 @@
     assign label_shoes = 'Shoes'
     assign label_collectibles = 'Collectibles'
     assign label_express_delivery = 'Express delivery'
+    assign label_48h = '48h delivery'
     assign label_nouveautes = 'New arrivals'
     assign label_categories = 'Categories'
     assign label_collabs = 'Best collaborations'
@@ -324,6 +327,13 @@
       <span class="header__mobile-menu-link-main">
         {% render 'drawer-menu-collection-image', handle: rl_menu_sales_handle, alt: label_sales, wrap_modifier: 'is-badge-image' %}
         <span class="header__mobile-menu-link-text">{{ label_sales }}</span>
+      </span>
+    </a>
+
+    <a href="{{ routes.root_url | append: '/collections/livraison-48h' | replace: '//', '/' }}" class="header__mobile-menu-link">
+      <span class="header__mobile-menu-link-main">
+        {% render 'drawer-menu-collection-image', handle: 'livraison-48h', alt: label_48h, wrap_modifier: 'is-badge-image' %}
+        <span class="header__mobile-menu-link-text">{{ label_48h }}</span>
       </span>
     </a>
 
