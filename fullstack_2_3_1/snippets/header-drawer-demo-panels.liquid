@@ -402,6 +402,29 @@
       </span>
     </a>
 
+    {%- liquid
+      assign rl_menu_blog = blogs['news']
+      if rl_menu_blog != blank
+        assign rl_menu_url_blog = rl_menu_blog.url
+        assign rl_menu_blog_img = rl_menu_blog.articles.first.image
+      else
+        assign rl_menu_url_blog = routes.root_url | append: '/blogs/news' | replace: '//', '/'
+        assign rl_menu_blog_img = blank
+      endif
+    -%}
+    <a href="{{ rl_menu_url_blog }}" class="header__mobile-menu-link">
+      <span class="header__mobile-menu-link-main">
+        <span class="header__mobile-menu-link-image-wrap is-badge-image">
+          {%- if rl_menu_blog_img != blank -%}
+            {% render 'drawer-menu-thumb-img', image: rl_menu_blog_img, alt: 'Blog', loading: 'lazy' %}
+          {%- else -%}
+            <span class="header__mobile-menu-link-placeholder">BL</span>
+          {%- endif -%}
+        </span>
+        <span class="header__mobile-menu-link-text">Blog</span>
+      </span>
+    </a>
+
     {% comment %} Découvrir hidden {% endcomment %}
   </nav>
 </section>
