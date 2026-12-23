@@ -631,9 +631,7 @@
         "collection": "livraison-48h",
         "max_products": 12,
         "additional_class": "rl-home-slider-livraison-48h"
-      },
-      "blocks": {},
-      "block_order": []
+      }
     }
   },
   "order": [
