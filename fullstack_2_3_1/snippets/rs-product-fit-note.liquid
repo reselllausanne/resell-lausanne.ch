@@ -52,6 +52,16 @@
     assign rs_fit_custom = rs_fit_custom | strip
   endif
 
+  if rs_fit_custom == blank
+    comment
+      No admin note: derive from the size-guide brand/model rules (rs-fit-rules). Empty when no rule matches.
+    endcomment
+    capture rs_fit_custom
+      render 'rs-fit-rules', product: product
+    endcapture
+    assign rs_fit_custom = rs_fit_custom | strip
+  endif
+
   if rs_fit_custom != blank
     assign rs_fit_note = rs_fit_custom
   endif

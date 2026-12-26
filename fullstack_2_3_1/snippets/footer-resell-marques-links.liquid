@@ -32,7 +32,7 @@
 
 <div class="rl-footer-links">
   <h3 class="rl-footer-heading">{{ 'rl_footer.brands_heading' | t }}</h3>
-  <ul class="rl-footer-links__list">
+  <ul class="rl-footer-links__list rl-footer-links__list--brands">
     <li><a href="{{ url_nike }}" class="rl-footer-links__link">Nike</a></li>
     <li><a href="{{ url_air_jordan }}" class="rl-footer-links__link">Air Jordan</a></li>
     <li><a href="{{ url_adidas }}" class="rl-footer-links__link">Adidas</a></li>
@@ -40,5 +40,38 @@
     <li><a href="{{ url_asics }}" class="rl-footer-links__link">Asics</a></li>
     <li><a href="{{ url_salomon }}" class="rl-footer-links__link">Salomon</a></li>
     <li><a href="{{ url_on }}" class="rl-footer-links__link">On Running</a></li>
+    {%- liquid
+      assign rl_f_loc = request.locale.iso_code | default: 'fr' | slice: 0, 2
+      case rl_f_loc
+        when 'de'
+          assign rl_f_basket = 'Basketballschuhe'
+        when 'en'
+          assign rl_f_basket = 'Basketball shoes'
+        else
+          assign rl_f_basket = 'Chaussures de basket'
+      endcase
+      assign rl_f_extra = 'supreme|Supreme,bape|BAPE,denim-tears|Denim Tears,onitsuka-tiger|Onitsuka Tiger,fear-of-god-essentials|Essentials,ugg|UGG,alo-yoga|Alo Yoga,nike-x-nocta|Nike x NOCTA,nike-mind|Nike Mind,air-jordan-x-travis-scott|Travis Scott,chaussure-de-basket|' | append: rl_f_basket
+      assign rl_f_items = rl_f_extra | split: ','
+    -%}
+    {%- for rl_f_item in rl_f_items -%}
+      {%- assign rl_f_parts = rl_f_item | split: '|' -%}
+      {%- assign rl_f_col = collections[rl_f_parts[0]] -%}
+      {%- if rl_f_col != blank and rl_f_col.products_count > 0 -%}
+        <li><a href="{{ rl_f_col.url }}" class="rl-footer-links__link">{{ rl_f_parts[1] | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
   </ul>
 </div>
+
+<style>
+  @media (width >= 768px) {
+    .rl-footer-links__list--brands {
+      columns: 2;
+      column-gap: 24px;
+    }
+
+    .rl-footer-links__list--brands li {
+      break-inside: avoid;
+    }
+  }
+</style>

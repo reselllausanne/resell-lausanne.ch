@@ -16,10 +16,15 @@
       if filter_value.count == 0 and filter_value.active == false
         assign disabled = true
       endif
+
+      assign option_label = filter_value.label
+      if filter_value.count != blank
+        assign option_label = filter_value.label | append: ' (' | append: filter_value.count | append: ')'
+      endif
     -%}
 
     {% render 'checkbox',
-      label: filter_value.label,
+      label: option_label,
       name: filter_value.param_name,
       value: filter_value.value,
       id: id,

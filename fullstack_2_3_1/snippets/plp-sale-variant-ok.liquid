@@ -1,0 +1,81 @@
+{%- doc -%}
+  Fast sale variant check (no filter loops — pass precomputed params).
+
+  @param {variant} variant
+  @param {string} mode - delivery_48h | compare_at
+  @param {string} [active_sizes] - `|42|43|` ; blank = any size
+  @param {string} [active_genders] - `|male|` ; blank = any gender
+  @param {string} [force_size] - overrides active_sizes
+  @param {string} [force_gender] - overrides active_genders
+  Output: "1" or blank
+{%- enddoc -%}
+{%- liquid
+  assign plp_v_ok = false
+  unless variant.available
+    assign plp_v_ok = false
+  else
+    assign plp_mode = mode | default: '' | strip
+    if plp_mode == blank
+      assign plp_v_ok = false
+    else
+      assign plp_force_size = force_size | default: '' | append: '' | strip
+      assign plp_force_gender = force_gender | default: '' | append: '' | strip | downcase
+      assign plp_sizes = active_sizes | default: '' | strip
+      assign plp_genders = active_genders | default: '' | strip
+
+      assign plp_size_pass = true
+      if plp_force_size != blank
+        assign plp_size_pass = false
+        for opt in variant.options
+          assign got = opt | append: '' | strip
+          if got == plp_force_size
+            assign plp_size_pass = true
+            break
+          endif
+        endfor
+      elsif plp_sizes != blank
+        assign plp_size_pass = false
+        for opt in variant.options
+          assign got = opt | append: '' | strip
+          assign needle = '|' | append: got | append: '|'
+          if plp_sizes contains needle
+            assign plp_size_pass = true
+            break
+          endif
+        endfor
+      endif
+
+      assign plp_gender_pass = true
+      if plp_force_gender != blank or plp_genders != blank
+        assign plp_vg = variant.metafields['mm-google-shopping'].gender.value | default: variant.metafields['mm-google-shopping'].gender | append: '' | strip | downcase
+        if plp_force_gender != blank
+          if plp_vg == plp_force_gender
+            assign plp_gender_pass = true
+          else
+            assign plp_gender_pass = false
+          endif
+        else
+          assign needle_g = '|' | append: plp_vg | append: '|'
+          if plp_genders contains needle_g
+            assign plp_gender_pass = true
+          else
+            assign plp_gender_pass = false
+          endif
+        endif
+      endif
+
+      if plp_size_pass and plp_gender_pass
+        if plp_mode == 'delivery_48h'
+          if variant.metafields.custom.delivery_48h.value == true
+            assign plp_v_ok = true
+          endif
+        elsif plp_mode == 'compare_at'
+          if variant.compare_at_price > variant.price and variant.compare_at_price > 0
+            assign plp_v_ok = true
+          endif
+        endif
+      endif
+    endif
+  endunless
+-%}
+{%- if plp_v_ok -%}1{%- endif -%}

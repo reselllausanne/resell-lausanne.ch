@@ -1,0 +1,147 @@
+{%- comment -%}
+  Links inside the product description, added when the page is shown (the stored text is never changed):
+    - first paragraph: the model name → the model's collection; when it cannot carry it, the brand name → the brand's
+    - spec list: « Marque : X » → the brand's collection, « Modèle : X » → the model's collection,
+      each only when the first paragraph does not already carry that link.
+  Each collection is linked once. Only plain text is touched: a first paragraph that carries a tag attribute or a
+  link, and any description without these marks, comes back as it was.
+
+  @param html     the description, already sanitized
+  @param product
+{%- endcomment -%}
+{%- liquid
+  assign rl_dl_html = html | default: ''
+
+  capture rl_dl_targets
+    render 'rl-pdp-brand-model', product: product
+  endcapture
+  assign rl_dl_parts = rl_dl_targets | strip | split: '|'
+  assign rl_dl_brand_handle = rl_dl_parts[0] | default: '' | strip
+  assign rl_dl_model_handle = rl_dl_parts[1] | default: '' | strip
+  assign rl_dl_siblings = ',' | append: rl_dl_parts[2] | append: ','
+
+  assign rl_dl_brand_url = ''
+  assign rl_dl_model_url = ''
+  if rl_dl_brand_handle != blank
+    assign rl_dl_col = collections[rl_dl_brand_handle]
+    if rl_dl_col != blank and rl_dl_col.products_count > 0
+      assign rl_dl_brand_url = rl_dl_col.url
+    endif
+  endif
+
+  comment
+    The spec rows as the page generator writes them, in the three languages (a page without its translation
+    shows the French text on the German address).
+  endcomment
+  assign rl_dl_brand_marks = '<strong>Marque :</strong> |<strong>Marke:</strong> |<strong>Brand:</strong> ' | split: '|'
+  assign rl_dl_model_marks = '<strong>Modèle :</strong> |<strong>Modell:</strong> |<strong>Model:</strong> ' | split: '|'
+  assign rl_dl_brand_mark = ''
+  assign rl_dl_brand_val = ''
+  assign rl_dl_model_mark = ''
+  assign rl_dl_model_val = ''
+  for rl_dl_mark in rl_dl_brand_marks
+    if rl_dl_html contains rl_dl_mark
+      assign rl_dl_brand_mark = rl_dl_mark
+      assign rl_dl_brand_val = rl_dl_html | split: rl_dl_mark | last | split: '</li>' | first | strip
+      break
+    endif
+  endfor
+  for rl_dl_mark in rl_dl_model_marks
+    if rl_dl_html contains rl_dl_mark
+      assign rl_dl_model_mark = rl_dl_mark
+      assign rl_dl_model_val = rl_dl_html | split: rl_dl_mark | last | split: '</li>' | first | strip
+      break
+    endif
+  endfor
+  if rl_dl_brand_val contains '<' or rl_dl_brand_val.size < 2
+    assign rl_dl_brand_val = ''
+  endif
+  if rl_dl_model_val contains '<' or rl_dl_model_val.size < 3
+    assign rl_dl_model_val = ''
+  endif
+
+  comment
+    The model's own collection when the page names a more precise model than the product's main collection
+    (« Nike Air Max 95 » filed under « nike-air-max »): a sibling collection named exactly like the model.
+  endcomment
+  if rl_dl_model_val != blank
+    assign rl_dl_guess = rl_dl_model_val | handleize
+    assign rl_dl_guess_needle = ',' | append: rl_dl_guess | append: ','
+    if rl_dl_siblings contains rl_dl_guess_needle
+      assign rl_dl_model_handle = rl_dl_guess
+    endif
+  endif
+  if rl_dl_model_handle != blank
+    assign rl_dl_col = collections[rl_dl_model_handle]
+    if rl_dl_col != blank and rl_dl_col.products_count > 0
+      assign rl_dl_model_url = rl_dl_col.url
+    endif
+  endif
+
+  assign rl_dl_model_done = false
+  assign rl_dl_brand_done = false
+
+  comment
+    First paragraph, plain text only.
+  endcomment
+  assign rl_dl_first = rl_dl_html | split: '</p>' | first
+  assign rl_dl_first_open = rl_dl_first | strip | slice: 0, 3
+  assign rl_dl_first_ok = false
+  if rl_dl_first_open == '<p>'
+    unless rl_dl_first contains '=' or rl_dl_first contains '<a'
+      assign rl_dl_first_ok = true
+    endunless
+  endif
+  if rl_dl_first_ok
+    assign rl_dl_new_first = rl_dl_first
+    if rl_dl_model_url != blank and rl_dl_model_val != blank and rl_dl_first contains rl_dl_model_val
+      assign rl_dl_link = '<a href="' | append: rl_dl_model_url | append: '">' | append: rl_dl_model_val | append: '</a>'
+      assign rl_dl_new_first = rl_dl_first | replace_first: rl_dl_model_val, rl_dl_link
+      assign rl_dl_model_done = true
+    elsif rl_dl_brand_url != blank
+      assign rl_dl_brand_text = rl_dl_brand_val
+      if rl_dl_brand_text == blank
+        assign rl_dl_brand_text = product.vendor | escape
+      endif
+      comment
+        The brand as a whole word: after a space, an apostrophe or the paragraph's start, before a space or a comma.
+      endcomment
+      if rl_dl_brand_text.size >= 3
+        assign rl_dl_befores = " |'|’|>" | split: '|'
+        assign rl_dl_afters = ' |,' | split: '|'
+        for rl_dl_before in rl_dl_befores
+          for rl_dl_after in rl_dl_afters
+            assign rl_dl_word = rl_dl_before | append: rl_dl_brand_text | append: rl_dl_after
+            if rl_dl_first contains rl_dl_word
+              assign rl_dl_link = rl_dl_before | append: '<a href="' | append: rl_dl_brand_url | append: '">' | append: rl_dl_brand_text | append: '</a>' | append: rl_dl_after
+              assign rl_dl_new_first = rl_dl_first | replace_first: rl_dl_word, rl_dl_link
+              assign rl_dl_brand_done = true
+              break
+            endif
+          endfor
+          if rl_dl_brand_done
+            break
+          endif
+        endfor
+      endif
+    endif
+    if rl_dl_new_first != rl_dl_first
+      assign rl_dl_html = rl_dl_html | replace_first: rl_dl_first, rl_dl_new_first
+    endif
+  endif
+
+  comment
+    Spec list.
+  endcomment
+  if rl_dl_brand_url != blank and rl_dl_brand_val != blank and rl_dl_brand_done == false
+    assign rl_dl_row = rl_dl_brand_mark | append: rl_dl_brand_val | append: '</li>'
+    assign rl_dl_row_linked = rl_dl_brand_mark | append: '<a href="' | append: rl_dl_brand_url | append: '">' | append: rl_dl_brand_val | append: '</a></li>'
+    assign rl_dl_html = rl_dl_html | replace_first: rl_dl_row, rl_dl_row_linked
+  endif
+  if rl_dl_model_url != blank and rl_dl_model_val != blank and rl_dl_model_done == false
+    assign rl_dl_row = rl_dl_model_mark | append: rl_dl_model_val | append: '</li>'
+    assign rl_dl_row_linked = rl_dl_model_mark | append: '<a href="' | append: rl_dl_model_url | append: '">' | append: rl_dl_model_val | append: '</a></li>'
+    assign rl_dl_html = rl_dl_html | replace_first: rl_dl_row, rl_dl_row_linked
+  endif
+-%}
+{{- rl_dl_html -}}

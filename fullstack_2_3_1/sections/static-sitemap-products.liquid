@@ -1,7 +1,7 @@
 {%- liquid
-  assign per_page = section.settings.per_page | default: 250
-  if per_page > 250
-    assign per_page = 250
+  assign per_page = section.settings.per_page | default: 48
+  if per_page > 48
+    assign per_page = 48
   endif
 
   assign url_catalog = '/collections/all'
@@ -31,11 +31,9 @@
         <h2 class="rl-sitemap__h2">Collections</h2>
         <ul class="rl-sitemap__list rl-sitemap__list--cols">
           {%- for collection in collections -%}
-            {%- if collection.products_count > 0 -%}
-              <li>
-                <a class="rl-sitemap__link" href="{{ collection.url }}">{{ collection.title | escape }}</a>
-              </li>
-            {%- endif -%}
+            <li>
+              <a class="rl-sitemap__link" href="{{ collection.url }}">{{ collection.title | escape }}</a>
+            </li>
           {%- endfor -%}
         </ul>
       </section>
@@ -60,7 +58,7 @@
       <p class="rl-sitemap__hub">
         <a class="rl-sitemap__link rl-sitemap__link--hub" href="{{ url_catalog }}" data-no-locale-lock>Catalogue complet</a>
         <span class="rl-sitemap__hub-sep" aria-hidden="true">·</span>
-        <span class="rl-sitemap__hub-note">{{ collections.all.products_count | default: shop.products_count }} produits — {{ per_page }} par page</span>
+        <span class="rl-sitemap__hub-note">{{ shop.products_count }} produits — {{ per_page }} par page</span>
       </p>
 
       {%- paginate collections.all.products by per_page -%}

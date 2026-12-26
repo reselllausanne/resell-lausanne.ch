@@ -1,0 +1,204 @@
+{%- doc -%}
+  Page annexe BFCM (trafic site) — blur + countdown + early access email.
+  Flux mail = /pages/black-friday?size=… (autre section).
+{%- enddoc -%}
+
+{%- liquid
+  assign bfcm_col = section.settings.collection
+  if bfcm_col == blank
+    assign bfcm_col = collections['black-friday']
+  endif
+  if bfcm_col == blank
+    assign bfcm_col = collections['bfcm']
+  endif
+
+  capture bfcm_cfg
+    render 'bfcm-config'
+  endcapture
+  assign bfcm_p = bfcm_cfg | strip | split: '|'
+  assign deals_unlocked = false
+  if bfcm_p[0] == '1'
+    assign deals_unlocked = true
+  endif
+  assign unlock_ts = bfcm_p[1]
+  assign unlock_label = bfcm_p[2]
+  assign unlock_at = bfcm_p[3]
+
+  assign eyebrow = section.settings.eyebrow | strip
+  if eyebrow == blank
+    assign eyebrow = 'bfcm_landing.eyebrow' | t
+  endif
+  assign gate_title = section.settings.heading | strip
+  if gate_title == blank
+    assign gate_title = 'bfcm_landing.gate_title' | t
+  endif
+  assign gate_lead = section.settings.lead | strip
+  if gate_lead == blank
+    assign gate_lead = 'bfcm_landing.gate_lead' | t
+  endif
+  assign wait_msg = 'bfcm_landing.wait' | t
+  assign early_title = 'bfcm_landing.early_title' | t
+  assign early_cta = 'bfcm_landing.early_cta' | t
+  assign early_placeholder = 'bfcm_landing.early_placeholder' | t
+  assign early_success = 'bfcm_landing.early_success' | t
+  assign countdown_label = 'bfcm_landing.countdown_label' | t
+
+  assign max_products = section.settings.max_products | default: 12
+  assign collection_url = '/collections/black-friday'
+  if bfcm_col != blank
+    assign collection_url = bfcm_col.url
+  endif
+-%}
+
+{{ 'bfcm-private-landing.css' | asset_url | stylesheet_tag }}
+
+{%- if deals_unlocked -%}
+  <section class="bfcm-land color-{{ section.settings.color_scheme | default: 'scheme-1' }}">
+    <div class="bfcm-land__inner">
+      <p class="bfcm-land__eyebrow">{{ eyebrow }}</p>
+      <h1 class="bfcm-land__title">{{ gate_title }}</h1>
+      <p class="bfcm-land__lead">
+        <a href="{{ collection_url }}">{{ 'bfcm_landing.open_deals' | t }}</a>
+      </p>
+    </div>
+  </section>
+{%- else -%}
+  <section
+    class="bfcm-land bfcm-land--early color-{{ section.settings.color_scheme | default: 'scheme-1' }}"
+    data-bfcm-early
+    data-unlock-at="{{ unlock_at | escape }}"
+    data-unlock-ts="{{ unlock_ts }}"
+    data-unlocked="0"
+    data-collection-url="{{ collection_url | escape }}"
+  >
+    <div class="bfcm-land__inner">
+      <p class="bfcm-land__eyebrow">{{ eyebrow }}</p>
+
+      <div class="bfcm-land__stage bfcm-land__stage--locked">
+        <div class="bfcm-land__gate">
+          <p class="bfcm-land__gate-kicker">
+            {{ wait_msg }}
+            {%- if unlock_label != blank -%}
+              <strong>{{ unlock_label }}</strong>
+            {%- endif -%}
+          </p>
+          <h1 class="bfcm-land__gate-title">{{ gate_title }}</h1>
+          <p class="bfcm-land__gate-lead">{{ gate_lead }}</p>
+
+          <div class="bfcm-land__countdown" aria-label="{{ countdown_label | escape }}">
+            <div class="bfcm-land__cd-unit"><span data-cd-d>00</span><small>j</small></div>
+            <div class="bfcm-land__cd-unit"><span data-cd-h>00</span><small>h</small></div>
+            <div class="bfcm-land__cd-unit"><span data-cd-m>00</span><small>m</small></div>
+            <div class="bfcm-land__cd-unit"><span data-cd-s>00</span><small>s</small></div>
+          </div>
+
+          <div class="bfcm-land__early">
+            <p class="bfcm-land__early-title">{{ early_title }}</p>
+            {% form 'customer', class: 'bfcm-land__early-form' %}
+              <input type="hidden" name="contact[tags]" value="newsletter,bfcm-early-access">
+              <input type="hidden" name="return_to" value="/pages/bfcm-merci">
+              <input type="hidden" name="contact[accepts_marketing]" value="true">
+              <label class="visually-hidden" for="bfcm-annex-email">{{ early_placeholder }}</label>
+              <div class="bfcm-land__early-row">
+                <input
+                  id="bfcm-annex-email"
+                  class="bfcm-land__early-input"
+                  type="email"
+                  name="contact[email]"
+                  value="{% if customer %}{{ customer.email }}{% endif %}"
+                  placeholder="{{ early_placeholder | escape }}"
+                  autocomplete="email"
+                  required
+                >
+                <button type="submit" class="bfcm-land__early-btn">{{ early_cta }}</button>
+              </div>
+              {%- if form.errors -%}
+                <p class="bfcm-land__early-msg bfcm-land__early-msg--err">
+                  {{ form.errors.translated_fields.email | capitalize }}
+                  {{ form.errors.messages.email }}
+                </p>
+              {%- endif -%}
+              {%- if form.posted_successfully? -%}
+                <p class="bfcm-land__early-msg bfcm-land__early-msg--ok">{{ early_success }}</p>
+                <script>window.location.replace('/pages/bfcm-merci');</script>
+              {%- endif -%}
+            {% endform %}
+          </div>
+        </div>
+
+        <div class="bfcm-land__browse--locked" aria-hidden="true">
+          <ul class="bfcm-land__grid">
+            {%- if bfcm_col != blank -%}
+              {%- for product in bfcm_col.products limit: max_products -%}
+                {%- if product.featured_media != blank -%}
+                  <li class="bfcm-land__card">
+                    <div class="bfcm-land__card-media">
+                      {{
+                        product.featured_media
+                        | image_url: width: 600
+                        | image_tag:
+                          loading: 'lazy',
+                          widths: '240,360,500',
+                          sizes: '(min-width: 750px) 22vw, 46vw',
+                          alt: product.title
+                      }}
+                      <span class="bfcm-land__badge">SALES</span>
+                    </div>
+                    <h3 class="bfcm-land__card-title">{{ product.title }}</h3>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="{{ 'bfcm-early-access.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BFCM early access (site)",
+  "tag": "section",
+  "class": "section-bfcm-early-access",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection BFCM"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Lead"
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "label": "Teaser products (blur)",
+      "default": 12
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [{ "name": "BFCM early access (site)" }]
+}
+{% endschema %}

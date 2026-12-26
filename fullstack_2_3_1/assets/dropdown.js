@@ -50,6 +50,12 @@ class DropdownComponent extends HTMLElement {
     this.content = this.querySelector('[data-ref="dropdown-content"]');
 
     this.toggle?.addEventListener('click', this.#handleToggle);
+
+    // Opened by the early-tap fallback in scripts.liquid before this script loaded.
+    if (this.getAttribute('data-open') === 'true') {
+      this.isOpen = true;
+      document.addEventListener('click', this.#handleClickOutside);
+    }
   }
 
   disconnectedCallback() {

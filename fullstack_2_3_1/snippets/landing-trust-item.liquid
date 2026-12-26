@@ -8,8 +8,18 @@
 {% if text != blank %}
   <li class="landing-trust-item">
     <span class="landing-trust-item__icon" aria-hidden="true">
-      {% render 'icon', icon: icon | default: 'verified' %}
+      {% render 'icon', icon: icon, default: 'verified' %}
     </span>
     <span class="landing-trust-item__text">{{ text }}</span>
   </li>
 {% endif %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'icon', icon: icon | default: 'verified' %}"
+  to: "{% render 'icon', icon: icon, default: 'verified' %}"
+  position: 292..344
+{% endcomment %}

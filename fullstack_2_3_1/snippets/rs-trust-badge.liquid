@@ -2,7 +2,7 @@
   Trustpilot-style rating badge: star tiles, wordmark, review subline.
 
   @param {number} [rating] - Score out of 5. Defaults to 4.5.
-  @param {number} [count] - Review count. Defaults to 1200.
+  @param {number} [count] - Review count. Defaults to 1500.
   @param {string} [size] - 'default' or 'small'.
   @param {string} [link] - Profile URL. Pass false / 'none' for a non-clickable badge.
   @param {boolean} [show_subline] - Set false to keep only stars + wordmark.
@@ -10,12 +10,12 @@
   @param {string} [class] - Extra classes on the root element.
 
   @example
-  {% render 'rs-trust-badge', size: 'small', rating: 4.5, count: 1200 %}
+  {% render 'rs-trust-badge', size: 'small', rating: 4.5, count: 1500 %}
 {% enddoc %}
 
 {%- liquid
   assign badge_rating = rating | default: 4.5
-  assign badge_count = count | default: 1200
+  assign badge_count = count | default: 1500
   assign badge_size = size | default: 'default'
   if link == false or link == 'false' or link == 'none'
     assign badge_link = ''

@@ -25,6 +25,17 @@
     assign rl_loading = 'eager'
     assign rl_fetchpriority = 'high'
     assign rl_decoding = 'sync'
+  elsif is_active
+    comment
+      Visible slide on load = the LCP image (already preloaded in <head>): never lazy.
+    endcomment
+    assign rl_loading = 'eager'
+    assign rl_fetchpriority = 'high'
+  elsif is_active == false
+    comment
+      Hidden slides overlap the viewport: lazy alone still fetched them at High priority before the LCP.
+    endcomment
+    assign rl_fetchpriority = 'low'
   endif
 
   assign rl_desktop_file = desktop_filename | default: '' | strip
@@ -105,6 +116,7 @@
     mobile_file: rl_mobile_file,
     desktop_file: rl_desktop_file,
     alt: alt,
-    is_first: is_first
+    is_first: is_first,
+    is_active: is_active
   %}
 {% endif %}

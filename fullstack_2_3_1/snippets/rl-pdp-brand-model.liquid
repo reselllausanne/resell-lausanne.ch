@@ -1,0 +1,104 @@
+{%- comment -%}
+  The brand collection and the model collection of a product, for the links of the product page.
+
+  Output (one line): brand_handle|model_handle|sibling,sibling,…|family_handle
+    brand_handle   the collection of the product's brand as written on the page (vendor); blank when the shop has none
+    model_handle   the model's collection (« 9060 »); blank unless it is a known model of the family
+    siblings       the other model collections of the same family, in menu order (plp-brand-child-map)
+    family_handle  the menu family the model belongs to (a Travis Scott Jordan sits under « nike »); blank when unknown
+
+  @param product
+  @param primary_collection_handle  already resolved by the caller (optional)
+{%- endcomment -%}
+{%- liquid
+  assign rl_bm_primary = primary_collection_handle | default: '' | strip
+  if rl_bm_primary == blank
+    if product.metafields.custom.primary_collection_handle != blank
+      assign rl_bm_primary = product.metafields.custom.primary_collection_handle.value | default: product.metafields.custom.primary_collection_handle | append: '' | strip
+    endif
+  endif
+  if rl_bm_primary == blank
+    capture rl_bm_auto
+      render 'product-breadcrumb-auto-handle'
+    endcapture
+    assign rl_bm_primary = rl_bm_auto | strip
+  endif
+
+  assign rl_bm_family = ''
+  assign rl_bm_children = ''
+  capture rl_bm_map
+    render 'plp-brand-child-map'
+  endcapture
+  assign rl_bm_entries = rl_bm_map | strip | split: '|'
+
+  assign rl_bm_vendor = product.vendor | handleize
+  if rl_bm_vendor == 'jordan'
+    assign rl_bm_vendor = 'air-jordan'
+  endif
+
+  comment
+    The family is the map entry that lists the product's collection; else the entry named like the vendor.
+  endcomment
+  if rl_bm_primary != blank
+    assign rl_bm_needle = ',' | append: rl_bm_primary | append: ','
+    for rl_bm_entry in rl_bm_entries
+      assign rl_bm_parts = rl_bm_entry | strip | split: ':'
+      assign rl_bm_list = ',' | append: rl_bm_parts[1] | append: ','
+      if rl_bm_list contains rl_bm_needle
+        assign rl_bm_family = rl_bm_parts[0] | strip
+        assign rl_bm_children = rl_bm_parts[1] | strip
+        break
+      endif
+    endfor
+  endif
+  if rl_bm_family == blank and rl_bm_vendor != blank
+    for rl_bm_entry in rl_bm_entries
+      assign rl_bm_parts = rl_bm_entry | strip | split: ':'
+      assign rl_bm_parent = rl_bm_parts[0] | strip
+      if rl_bm_parent == rl_bm_vendor
+        assign rl_bm_family = rl_bm_parent
+        assign rl_bm_children = rl_bm_parts[1] | strip
+        break
+      endif
+    endfor
+  endif
+
+  comment
+    The brand link follows the brand written on the page: the vendor's own collection, else the family's.
+  endcomment
+  assign rl_bm_brand = ''
+  if rl_bm_vendor != blank
+    assign rl_bm_vendor_col = collections[rl_bm_vendor]
+    if rl_bm_vendor_col != blank and rl_bm_vendor_col.products_count > 0
+      assign rl_bm_brand = rl_bm_vendor
+    endif
+  endif
+  if rl_bm_brand == blank
+    assign rl_bm_brand = rl_bm_family
+  endif
+
+  comment
+    A model link only for a known model of the family: never a catch-all, a style or a merchandising page.
+  endcomment
+  assign rl_bm_model = ''
+  if rl_bm_children != blank and rl_bm_primary != blank and rl_bm_primary != rl_bm_family and rl_bm_primary != rl_bm_brand
+    assign rl_bm_tail = rl_bm_primary | slice: -13, 13
+    assign rl_bm_head = rl_bm_primary | slice: 0, 6
+    assign rl_bm_list = ',' | append: rl_bm_children | append: ','
+    assign rl_bm_needle = ',' | append: rl_bm_primary | append: ','
+    if rl_bm_list contains rl_bm_needle and rl_bm_tail != '-other-models' and rl_bm_head != 'autre-'
+      assign rl_bm_model = rl_bm_primary
+    endif
+  endif
+
+  assign rl_bm_siblings = ''
+  assign rl_bm_child_items = rl_bm_children | split: ','
+  for rl_bm_child in rl_bm_child_items
+    assign rl_bm_c = rl_bm_child | strip
+    if rl_bm_c == blank or rl_bm_c == rl_bm_family or rl_bm_c == rl_bm_primary or rl_bm_c == rl_bm_brand
+      continue
+    endif
+    assign rl_bm_siblings = rl_bm_siblings | append: rl_bm_c | append: ','
+  endfor
+-%}
+{{- rl_bm_brand }}|{{ rl_bm_model }}|{{ rl_bm_siblings }}|{{ rl_bm_family -}}

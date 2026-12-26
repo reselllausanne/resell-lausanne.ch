@@ -259,8 +259,10 @@
 
   const findVariantById = (variants, id) => variants.find((v) => String(v.id) === String(id));
 
+  // Only sellable sizes: hide OOS (do not grey them out). Matches PLP size rail.
   const variantsForGrid = (variants, sizeIdx, labels) =>
     variants.filter((v) => {
+      if (!v.available) return false;
       for (let j = 0; j < labels.length; j++) {
         if (j === sizeIdx) continue;
         if (labels[j] == null) return false;
@@ -738,8 +740,69 @@
       if (lastFocused instanceof HTMLElement) lastFocused.focus();
     };
 
+    const formatUpsellMoney = (cents) => {
+      const amount = (Number(cents) || 0) / 100;
+      try {
+        return new Intl.NumberFormat('fr-CH', {
+          style: 'currency',
+          currency: 'CHF',
+          minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+          maximumFractionDigits: 2,
+        }).format(amount);
+      } catch {
+        return `CHF ${amount}`;
+      }
+    };
+
+    const productJsToCartOffer = (product) => ({
+      productId: product.id,
+      title: product.title,
+      handle: product.handle,
+      image: product.featured_image || product.images?.[0] || '',
+      variants: (product.variants || []).map((variant) => ({
+        id: variant.id,
+        sizeLabel: variant.title,
+        image: variant.featured_image?.src || null,
+        priceFormatted: formatUpsellMoney(variant.price),
+        available: variant.available,
+      })),
+    });
+
+    let cartUpsellHydration = null;
+    const hydrateCartUpsells = () => {
+      if (cartUpsellHydration) return cartUpsellHydration;
+      const handles = Array.isArray(payload.cartUpsellHandles) ? payload.cartUpsellHandles : [];
+      if (!handles.length || (payload.cartUpsells || []).length) {
+        cartUpsellHydration = Promise.resolve();
+        return cartUpsellHydration;
+      }
+      const root = window.Shopify?.routes?.root || '/';
+      cartUpsellHydration = Promise.all(
+        handles.map((handle) =>
+          fetch(`${root}products/${encodeURIComponent(handle)}.js`, { credentials: 'same-origin' })
+            .then((response) => (response.ok ? response.json() : null))
+            .catch(() => null),
+        ),
+      ).then((products) => {
+        payload.cartUpsells = products
+          .filter((product) => product && Array.isArray(product.variants) && product.variants.length)
+          .map(productJsToCartOffer);
+      });
+      return cartUpsellHydration;
+    };
+
+    const renderCartUpsellsWhenReady = (cart) => {
+      const run = () => renderCartUpsells(cart);
+      if ((payload.cartUpsells || []).length || !(payload.cartUpsellHandles || []).length) {
+        run();
+        return;
+      }
+      hydrateCartUpsells().then(run);
+    };
+
     const openModal = (trigger) => {
       if (modal.getAttribute('aria-hidden') === 'false') return;
+      hydrateCartUpsells();
       lastFocused = trigger instanceof HTMLElement ? trigger : null;
       // Escape the sticky product-info containing block so position:fixed and
       // the visualViewport height var behave correctly on real iOS Safari.
@@ -1118,7 +1181,6 @@
         b.setAttribute('data-variant-id', String(v.id));
         b.setAttribute('role', 'option');
         b.setAttribute('aria-selected', 'false');
-        b.disabled = !v.available;
 
         const lab = document.createElement('span');
         lab.className = 'rs-size-modal__size-label';
@@ -1139,7 +1201,6 @@
         }
 
         b.addEventListener('click', () => {
-          if (!v.available) return;
           if (String(selectedVariant?.id || '') === String(v.id)) return;
           lastChosenSizeValue = v.sizeValue;
           pendingVariantSync = true;
@@ -1643,7 +1704,7 @@
             cartCache = null;
             cartCacheAt = 0;
             const nextCart = await fetchCartState({ force: true });
-            renderCartUpsells(nextCart);
+            renderCartUpsellsWhenReady(nextCart);
             emitCartUpdated('size-modal-cart-upsell');
           } catch (error) {
             document.dispatchEvent(
@@ -1762,7 +1823,7 @@
       try {
         const cart = await fetchCartState({ force: true });
         applyAddonsFromCart(cart);
-        renderCartUpsells(cart);
+        renderCartUpsellsWhenReady(cart);
       } catch (_) {
         /* keep default state */
       }

@@ -1,0 +1,69 @@
+{%- comment -%}
+  Baymard: applied-filters overview above the product list (outside the filter sheet).
+  @param {object} filters_source - collection or search (must expose .filters)
+{%- endcomment -%}
+{%- liquid
+  assign plp_af_total = 0
+  for filter in filters_source.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign plp_af_total = plp_af_total | plus: 1
+      endif
+    else
+      assign plp_af_total = plp_af_total | plus: filter.active_values.size
+    endif
+  endfor
+-%}
+{%- if plp_af_total > 0 -%}
+  {%- liquid
+    if template.name == 'search'
+      assign plp_af_clear_url = routes.search_url | append: '?q=' | append: filters_source.terms | url_encode | append: '&options[prefix]=last'
+    else
+      assign plp_af_clear_url = filters_source.url
+    endif
+  -%}
+  <div
+    class="plp-applied-filters rl-baymard-only"
+    data-ref="plp-applied-filters"
+    data-count="{{ plp_af_total }}"
+  >
+    <div class="plp-applied-filters__row">
+      <span class="plp-applied-filters__label">{{ 'collections.filters.applied' | t }}</span>
+      <ul class="plp-applied-filters__list">
+        {%- for filter in filters_source.filters -%}
+          {%- case filter.type -%}
+            {%- when 'price_range' -%}
+              {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+                {%- liquid
+                  assign price_min = filter.min_value.value | default: 0 | money_without_currency | strip
+                  assign price_max = filter.max_value.value | default: filter.range_max | money_without_currency | strip
+                -%}
+                <li>
+                  <a class="plp-applied-filters__chip" href="{{ filter.url_to_remove }}">
+                    <span>{{ filter.label }}: {{ price_min }}–{{ price_max }}</span>
+                    <span class="plp-applied-filters__x" aria-hidden="true">×</span>
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- else -%}
+              {%- for value in filter.active_values -%}
+                <li>
+                  <a class="plp-applied-filters__chip" href="{{ value.url_to_remove }}">
+                    <span>{{ value.label }}</span>
+                    <span class="plp-applied-filters__x" aria-hidden="true">×</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </ul>
+      {%- if plp_af_total > 1 -%}
+        <a class="plp-applied-filters__clear" href="{{ plp_af_clear_url }}">
+          {{ 'collections.filters.clear' | t }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- else -%}
+  <div class="plp-applied-filters rl-baymard-only" data-ref="plp-applied-filters" data-count="0" hidden></div>
+{%- endif -%}

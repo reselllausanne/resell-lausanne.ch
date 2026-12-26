@@ -22,10 +22,10 @@
 
 {% if parent == 'maison-mihara' %}
   {% if chip_zone == 'atf' %}
-    {% render 'collection-plp-brand-chip', title: 'Maison Mihara Peterson', url: collections['maison-mihara-peterson'].url | default: collections['maison-mihara'].url | default: '/collections/maison-mihara-peterson', handle: 'maison-mihara-peterson', subcollection: true, chip_eager: true %}
-    {% render 'collection-plp-brand-chip', title: 'Maison Mihara Hank', url: collections['maison-mihara-hank'].url | default: collections['maison-mihara'].url | default: '/collections/maison-mihara-hank', handle: 'maison-mihara-hank', subcollection: true, chip_eager: true %}
-    {% render 'collection-plp-brand-chip', title: 'Maison Mihara Blakey', url: collections['maison-mihara-blakey'].url | default: collections['maison-mihara'].url | default: '/collections/maison-mihara-blakey', handle: 'maison-mihara-blakey', subcollection: true, chip_eager: true %}
-    {% render 'collection-plp-brand-chip', title: 'Autres Maison Mihara', url: collections['maison-mihara'].url | default: '/collections/maison-mihara', handle: 'maison-mihara', subcollection: true, chip_eager: true %}
+    {% render 'collection-plp-brand-chip', title: 'Maison Mihara Peterson', url: collections.maison-mihara-peterson.url, default: '/collections/maison-mihara-peterson', handle: 'maison-mihara-peterson', subcollection: true, chip_eager: true %}
+    {% render 'collection-plp-brand-chip', title: 'Maison Mihara Hank', url: collections.maison-mihara-hank.url, default: '/collections/maison-mihara-hank', handle: 'maison-mihara-hank', subcollection: true, chip_eager: true %}
+    {% render 'collection-plp-brand-chip', title: 'Maison Mihara Blakey', url: collections.maison-mihara-blakey.url, default: '/collections/maison-mihara-blakey', handle: 'maison-mihara-blakey', subcollection: true, chip_eager: true %}
+    {% render 'collection-plp-brand-chip', title: 'Autres Maison Mihara', url: collections.maison-mihara.url, default: '/collections/maison-mihara', handle: 'maison-mihara', subcollection: true, chip_eager: true %}
   {% endif %}
 {% else %}
   {% for entry in chip_entries %}
@@ -74,3 +74,41 @@
     %}
   {% endfor %}
 {% endif %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'collection-plp-brand-chip', title: 'Maison Mihara Peterson', url:
+    collections['maison-mihara-peterson'].url | default: collections['maison-mihara'].url
+    | default: '/collections/maison-mihara-peterson', handle: 'maison-mihara-peterson',
+    subcollection: true, chip_eager: true %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'Maison Mihara Peterson', url:
+    collections.maison-mihara-peterson.url, default: '/collections/maison-mihara-peterson',
+    handle: 'maison-mihara-peterson', subcollection: true, chip_eager: true %}"
+  position: 757..996
+- from: "{% render 'collection-plp-brand-chip', title: 'Maison Mihara Hank', url:
+    collections['maison-mihara-hank'].url | default: collections['maison-mihara'].url
+    | default: '/collections/maison-mihara-hank', handle: 'maison-mihara-hank', subcollection:
+    true, chip_eager: true %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'Maison Mihara Hank', url: collections.maison-mihara-hank.url,
+    default: '/collections/maison-mihara-hank', handle: 'maison-mihara-hank', subcollection:
+    true, chip_eager: true %}"
+  position: 1001..1224
+- from: "{% render 'collection-plp-brand-chip', title: 'Maison Mihara Blakey', url:
+    collections['maison-mihara-blakey'].url | default: collections['maison-mihara'].url
+    | default: '/collections/maison-mihara-blakey', handle: 'maison-mihara-blakey',
+    subcollection: true, chip_eager: true %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'Maison Mihara Blakey', url:
+    collections.maison-mihara-blakey.url, default: '/collections/maison-mihara-blakey',
+    handle: 'maison-mihara-blakey', subcollection: true, chip_eager: true %}"
+  position: 1229..1460
+- from: "{% render 'collection-plp-brand-chip', title: 'Autres Maison Mihara', url:
+    collections['maison-mihara'].url | default: '/collections/maison-mihara', handle:
+    'maison-mihara', subcollection: true, chip_eager: true %}"
+  to: "{% render 'collection-plp-brand-chip', title: 'Autres Maison Mihara', url:
+    collections.maison-mihara.url, default: '/collections/maison-mihara', handle:
+    'maison-mihara', subcollection: true, chip_eager: true %}"
+  position: 1465..1675
+{% endcomment %}

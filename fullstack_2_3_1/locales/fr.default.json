@@ -8,6 +8,9 @@
  * ------------------------------------------------------------
  */
 {
+  "recommendations": {
+    "related_products": "Vous pourriez aussi aimer"
+  },
   "404": {
     "back_to_shopping": "Retour aux achats",
     "not_found": "Page non trouvée.",
@@ -95,32 +98,6 @@
     "remove": "Supprimer",
     "title": "Panier",
     "update": "Mettre à jour",
-    "ultimate_bundle": {
-      "badge": "OFFRE DÉBLOQUÉE",
-      "title": "Essentials Tee + kit + lingettes",
-      "subtitle": "Choisissez la couleur du tee",
-      "savings": "Économisez {{ savings }}",
-      "item_tee": "Essentials Tee",
-      "item_kit": "Kit de nettoyage",
-      "item_wipes": "Lingettes",
-      "select_size": "Choisissez votre taille",
-      "cta": "Économisez {{ savings }}",
-      "limited_offer": "Offre limitée ·",
-      "limited_left": "{{ count }} restants",
-      "microcopy": "Offre exclusive au panier · maximum 1 par commande",
-      "added": "Pack ajouté !",
-      "select_size_error": "Sélectionnez une taille pour continuer.",
-      "select_color_error": "Sélectionnez une couleur pour continuer.",
-      "select_color": "Couleur",
-      "out_of_stock_error": "Taille indisponible. Choisissez une autre taille.",
-      "generic_add_error": "Impossible d’ajouter le bundle pour le moment.",
-      "network_error": "Connexion panier coupée. Réessaie.",
-      "bundle_removed_for_threshold": "Ultimate Bundle retiré: sous-total éligible inférieur au seuil.",
-      "bundle_threshold_confirm": "Le sous-total éligible est passé sous le seuil. Retirer Ultimate Bundle du panier?"
-    },
-    "essentials_colorway": {
-      "discount_badge": "−10%"
-    },
     "complete_rail": {
       "title": "Complétez votre panier",
       "select_size": "Sélectionner votre taille",
@@ -128,14 +105,28 @@
       "prev": "Produits précédents",
       "next": "Produits suivants"
     },
+    "essentials_colorway": {
+      "discount_badge": "−10%"
+    },
+    "protection_learn_more": "En savoir plus sur la protection du colis",
     "protection_tip": "Remboursé si votre colis est perdu — zéro risque.",
-    "protection_learn_more": "En savoir plus sur la protection du colis"
-  },
-  "home": {
-    "rails": {
-      "bape_tees": "Bape",
-      "soldes": "Soldes",
-      "express_48h": "Express 48H"
+    "ultimate_bundle": {
+      "added": "Pack ajouté !",
+      "badge": "OFFRE DÉBLOQUÉE",
+      "bundle_removed_for_threshold": "Ultimate Bundle retiré: sous-total éligible inférieur au seuil.",
+      "bundle_threshold_confirm": "Le sous-total éligible est passé sous le seuil. Retirer Ultimate Bundle du panier?",
+      "cta": "Économisez {{ savings }}",
+      "generic_add_error": "Impossible d’ajouter le bundle pour le moment.",
+      "item_kit": "Kit de nettoyage",
+      "item_tee": "Essentials Tee",
+      "item_wipes": "Lingettes",
+      "microcopy": "Offre exclusive au panier · maximum 1 par commande",
+      "out_of_stock_error": "Taille indisponible. Choisissez une autre taille.",
+      "savings": "Économisez {{ savings }}",
+      "select_size": "Choisissez votre taille",
+      "select_size_error": "Sélectionnez une taille pour continuer.",
+      "subtitle": "Choisissez la couleur du tee",
+      "title": "Essentials Tee + kit + lingettes"
     }
   },
   "collections": {
@@ -148,16 +139,25 @@
     "pagination_hub_label": "Navigation collection paginée",
     "back_to_collection_page_one": "Retour à {{ title }} — page 1",
     "filters": {
+      "applied": "Filtres appliqués",
       "clear": "Réinitialiser",
       "filter": "Filtres",
       "filter_and_sort": "Filtrer & Trier",
       "from": "À partir de",
-      "to": "jusqu'à"
+      "to": "jusqu'à",
+      "empty_with_filters": "Aucun résultat pour ces filtres.",
+      "empty_try_remove": "Essayez de retirer un filtre :",
+      "empty_sale_size": "Aucune offre soldée / 48h disponible dans cette taille.",
+      "empty_sale_size_hint": "Essayez une autre taille ou retirez le filtre :",
+      "empty_sale_size_next_page": "Voir la page suivante",
+      "show_more_sizes": "Voir plus (+{{ count }})",
+      "show_less_sizes": "Voir moins"
     },
     "sorting": {
       "sort_by": "Trier par"
     },
-    "title": "Collections"
+    "title": "Collections",
+    "bfcm_intro": "Remises Black Friday sur sneakers authentiques. Offres limitées — choisis ta taille pour voir les deals disponibles."
   },
   "contact": {
     "email": "Email",
@@ -416,20 +416,20 @@
       "spec_colorway": "Coloris",
       "spec_style_code": "Style code",
       "spec_release_date": "Date de sortie",
-      "aged_pair_notice": "Attention : paire ancienne (plus de 15 ans). À porter à vos risques. Achat non remboursable.",
-      "aged_pair_notice_with_date": "Attention : paire ancienne (sortie le {{ release_date }}, plus de 15 ans). À porter à vos risques. Achat non remboursable.",
+      "wear_at_own_risk_title": "Port à vos risques",
+      "wear_at_own_risk_badge": "Port à vos risques",
+      "wear_at_own_risk_body": "Cette paire a une date de sortie ancienne. Les matériaux (mousse de semelle, colles) peuvent se dégrader avec le temps, même sans port. Nous recommandons une inspection attentive avant un usage régulier.",
+      "wear_at_own_risk_body_with_date": "Cette paire est sortie le {{ release_date }}. Les matériaux (mousse de semelle, colles) peuvent se dégrader avec le temps, même sans port. Nous recommandons une inspection attentive avant un usage régulier.",
       "spec_retail_price": "Prix retail",
       "spec_gender": "Genre",
       "spec_category": "Catégorie",
       "spec_sku": "SKU",
-      "old_pair_label": "Paire ancienne (2016 ou avant)",
-      "old_pair_notice_html": "Compte tenu de la date de création de cette paire, les matériaux (semelle, colle, mousse) peuvent s’être fragilisés avec le temps — même en état neuf / deadstock. Le port peut présenter un risque (décollement, crumbage de semelle, craquelures). Comme sur les plateformes spécialisées (ex. articles vintage GOAT), cette paire peut ne pas être adaptée à un usage régulier. En achetant, vous acceptez ce risque&nbsp;: les défauts liés à l’âge ou apparaissant après port ne donnent pas lieu à remboursement, échange ou crédit boutique. Un défaut déjà présent à réception et signalé immédiatement reste couvert selon nos <a href=\"/pages/faq?category=echanges-et-retours\">conditions FAQ</a>.",
       "accordion_description": "DESCRIPTION",
       "accordion_authenticity": "AUTHENTICITÉ",
       "accordion_delivery": "LIVRAISON",
       "accordion_payment": "MOYENS DE PAIEMENT",
-      "auth_html": "<p>Tous les produits vendus sur Resell Lausanne sont authentiques. Avant d'arriver entre vos mains, ils sont contrôlés par nos experts pour la qualité et l'authenticité.</p><p>Tous les produits proviennent de notre réseau de revendeurs partenaires, sélectionnés individuellement pour leur expérience. Les articles Sneakers & Streetwear sont livrés dans leur boîte d'origine avec les accessoires et un scellé Resell Lausanne confirmant le contrôle de notre équipe.</p><p>Attention : ne détachez pas le scellé avant d'être absolument sûr(e) de garder le produit, sinon la demande de retour pourra être refusée.</p><p><a href=\"/pages/notre-processus-d-authentification\" class=\"link\">Voir le processus d'authentification complet.</a></p>",
-      "delivery_html": "<p>Livraison gratuite en Suisse dès 50 CHF d'achat. Forfait de 10 CHF pour les livraisons en Europe.</p><p>Délais estimés :</p><ul><li>Livraison standard : 5 à 10 jours ouvrés</li><li>Livraison express : 2 à 5 jours ouvrés lorsque l'option est disponible</li></ul><p>Un numéro de suivi est envoyé par e-mail dès que la commande est remise au transporteur.</p>",
+      "auth_html": "<p>Tous les produits vendus sur Resell Lausanne sont authentiques. Avant d'arriver entre vos mains, ils sont contrôlés par nos experts pour la qualité et l'authenticité.</p><p>Tous les produits proviennent de notre réseau de revendeurs partenaires, sélectionnés individuellement pour leur expérience. Les articles Sneakers & Streetwear sont livrés dans leur boîte d'origine avec les accessoires et un scellé Resell Lausanne confirmant le contrôle de notre équipe.</p><p>Attention : ne détachez pas le scellé avant d'être absolument sûr(e) de garder le produit, sinon la demande de retour pourra être refusée.</p><p><a href=\"/pages/notre-processus-d-authentification\" class=\"link\">Voir le processus d'authentification complet.</a> · <a href=\"/pages/faq?category=authenticite#faq-authenticite\" class=\"link\">FAQ authenticité</a></p>",
+      "delivery_html": "<p>Livraison gratuite en Suisse dès 50 CHF d'achat.</p><p>Livraison express : 2 à 5 jours ouvrés.</p><p>Un numéro de suivi est envoyé par e-mail dès que la commande est remise au transporteur.</p><p><a href=\"/pages/faq?category=livraison#faq-livraison\" class=\"link\">FAQ livraison</a> · <a href=\"/pages/faq?category=echanges-et-retours#faq-echanges-et-retours\" class=\"link\">FAQ retours et échanges</a></p>",
       "payment_html": "<p>Paiement sécurisé par carte bancaire, Apple Pay, Twint, PostFinance et Powerpay selon les options disponibles au moment du paiement.</p><p>Les moyens de paiement affichés peuvent varier selon le pays de livraison et le montant de la commande.</p><p><a href=\"/pages/faq?category=options-de-paiement#faq-options-de-paiement\" class=\"link\">En savoir plus sur la sécurité des paiements.</a></p>",
       "size_modal": {
         "free_shipping_ch": "Livraison gratuite en Suisse dès 50 CHF",
@@ -439,20 +439,25 @@
         "show_all_sizes": "Voir toutes les tailles",
         "fit_note_default": "Ce modèle taille normalement",
         "lego_fit_note": "Produit scelé et neuf",
-        "hero_sub_range": "5 à 10 jours ouvrés",
+        "hero_sub_range": "2 à 5 jours ouvrés",
         "express_promise_default": "2 à 5 jours ouvrés",
-        "promo_powerpay": "Paiement en plusieurs fois avec Powerpay / Twint.",
+        "promo_powerpay": "Paiement en 3 fois sans frais avec Cembra Pay.",
         "promo_free": "Livraison offerte.",
         "promo_fast": " Option Fast disponible sous 72h.",
         "cart_added": "Produit ajouté à votre panier",
         "delivery_option": "Option de livraison",
-        "continue_checkout": "Continuer",
+        "continue_checkout": "Acheter en 1 clic ✨",
+        "view_cart": "Aller au panier",
         "close_aria": "Fermer",
         "select_size_desktop": "Sélectionner votre taille",
         "select_size_mobile": "Sélectionnez votre taille",
         "express_shipping": "Livraison express",
         "single_size_label": "Taille"
-      }
+      },
+      "aged_pair_notice": "Attention : paire ancienne (plus de 15 ans). À porter à vos risques. Achat non remboursable.",
+      "aged_pair_notice_with_date": "Attention : paire ancienne (sortie le {{ release_date }}, plus de 15 ans). À porter à vos risques. Achat non remboursable.",
+      "old_pair_label": "Paire ancienne (2016 ou avant)",
+      "old_pair_notice_html": "Compte tenu de la date de création de cette paire, les matériaux (semelle, colle, mousse) peuvent s’être fragilisés avec le temps — même en état neuf / deadstock. Le port peut présenter un risque (décollement, crumbage de semelle, craquelures). Comme sur les plateformes spécialisées (ex. articles vintage GOAT), cette paire peut ne pas être adaptée à un usage régulier. En achetant, vous acceptez ce risque&nbsp;: les défauts liés à l’âge ou apparaissant après port ne donnent pas lieu à remboursement, échange ou crédit boutique. Un défaut déjà présent à réception et signalé immédiatement reste couvert selon nos <a href=\"/pages/faq?category=echanges-et-retours\">conditions FAQ</a>."
     }
   },
   "search": {
@@ -473,6 +478,7 @@
     "results_for_html": "{{ count }} résultats trouvés pour {{ terms }}",
     "starting_from": "À partir de",
     "submit": "Rechercher",
+    "clear": "Effacer",
     "title": "Recherche"
   },
   "theme": {
@@ -526,7 +532,7 @@
     "seo_description": "Initiez votre retour ou échange de taille en ligne. Fenêtre de retour de 14 jours calendaires. Suivez les étapes et obtenez l'accord avant tout renvoi.",
     "title": "Demande de retour ou d'échange",
     "subtitle": "Lancez votre demande ci-dessous avec votre numéro de commande et l'e-mail utilisé lors de l'achat. Merci de ne pas renvoyer votre produit avant validation de notre support.",
-    "notice_body": "Une demande de retour ne valide pas automatiquement le retour. Chaque demande est vérifiée manuellement. Retours volontaires : sneakers uniquement (pas les vêtements), frais de 10 % (échange ou crédit boutique). Articles > CHF 650.– : pas de retour volontaire. Soldes, Soldes 48h, liquidation, archive et prix promotionnels (prix barré) : pas de retour, échange ni crédit. Autorisation écrite obligatoire avant tout envoi.",
+    "notice_body": "Une demande de retour ne valide pas automatiquement le retour. Chaque demande est vérifiée manuellement. Retours volontaires : chaussures et vêtements éligibles, remboursement sur le moyen de paiement initial (frais de 5 %) ou crédit boutique (+ 5 %). Articles soldés, en liquidation / warehouse ou de plus de CHF 650.– : pas de retour volontaire. Autorisation écrite obligatoire avant tout envoi.",
     "notice_link": "Voir les conditions complètes de retour",
     "portal_title": "Formulaire de demande",
     "portal_intro": "Indiquez votre numéro de commande (ex. #6141) et l'e-mail de la commande, puis suivez les étapes.",
@@ -584,7 +590,7 @@
     "faq_q2": "Comment lancer une demande de retour ?",
     "faq_a2": "Utilisez le formulaire sur cette page avec votre numéro de commande et l'e-mail d'achat. Vous pouvez aussi y accéder depuis votre compte client. Si vous ne parvenez pas à soumettre la demande, contactez notre support.",
     "faq_q3": "Comment suis-je remboursé ?",
-    "faq_a3": "Les retours volontaires acceptés ne donnent pas lieu à un remboursement bancaire. Échange ou crédit boutique : déduction de 10 % de frais. Les frais de renvoi et l'étiquette de retour sont à la charge du client. Sneakers uniquement ; vêtements exclus sauf défaut ou erreur. Soldes, Soldes 48h, liquidation, archive et prix promotionnels : exclus. Les remboursements prévus par la loi sont traités séparément.",
+    "faq_a3": "Retours volontaires acceptés (14 jours) : remboursement sur le moyen de paiement initial avec 5 % de frais, ou crédit boutique avec + 5 %. Les frais de renvoi et l'étiquette de retour sont à la charge du client. Clients de l'UE : remboursement intégral. Exclus : articles soldés, en liquidation / warehouse, de plus de CHF 650.– et autres exclusions de la politique de retour.",
     "faq_q4": "Combien de temps ai-je pour faire une demande ?",
     "faq_a4": "Vous disposez de 14 jours calendaires après la réception du colis pour soumettre une demande de retour ou d'échange.",
     "faq_q5": "Que se passe-t-il après l'envoi de la demande ?",
@@ -601,8 +607,8 @@
     "rated_by": "Nos clients nous notent",
     "over": "sur plus de",
     "reviews": "avis",
-    "out_of": "sur 5",
-    "based_on": "Basé sur plus de"
+    "based_on": "Basé sur plus de",
+    "out_of": "sur 5"
   },
   "faq_page": {
     "label": "FAQ",
@@ -626,5 +632,45 @@
     "link_cgv": "Conditions générales de vente",
     "link_cgu": "Conditions générales d'utilisation",
     "empty_fallback": "Contenu juridique bientôt disponible."
+  },
+  "bfcm_landing": {
+    "merci_title": "Merci, c'est noté",
+    "merci_body": "Tu es inscrit(e) à l'accès anticipé Black Friday. On te prévient par email avant l'ouverture.",
+    "merci_cta": "Retour à l'accueil",
+    "eyebrow": "Black Friday",
+    "thanks_title": "Merci",
+    "thanks_body": "On a bien enregistré ta sélection — ",
+    "wait": "Ouverture ",
+    "gate_title": "Accès bientôt ouvert",
+    "gate_lead": "Tes deals sont prêts. Compte à rebours — inscris-toi pour l’early access.",
+    "early_title": "Early access",
+    "early_cta": "M’inscrire",
+    "early_placeholder": "Ton email",
+    "early_success": "C’est noté. On te prévient.",
+    "countdown_label": "Compte à rebours Black Friday",
+    "open_deals": "Voir les deals Black Friday",
+    "select_prompt": "Ta pointure ?",
+    "empty": "Rien en stock pour cette pointure. Essaie une autre.",
+    "stock_error": "Plus en stock à cette pointure.",
+    "confirm_error": "Enregistrement impossible. Réessaie.",
+    "blocked_error": "Compte non éligible.",
+    "size_nav": "Pointure"
+  },
+  "home": {
+    "shop_by_size": {
+      "eyebrow": "",
+      "heading": "Choisis ta taille",
+      "subheading": "",
+      "cta": "Voir plus",
+      "grid_label": "Shopper par taille EU",
+      "card_label": "Taille EU {{ size }}",
+      "deal_badge": "-50%"
+    },
+    "rails": {
+      "bfcm": "Black Friday",
+      "soldes": "Soldes 48H",
+      "express_48h": "Express 48H",
+      "bape_tees": "Bape"
+    }
   }
 }

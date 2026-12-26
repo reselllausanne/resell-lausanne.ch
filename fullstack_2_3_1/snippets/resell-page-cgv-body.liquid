@@ -9,7 +9,7 @@
   else
     assign faq_livraison_url = '/pages/faq?category=livraison'
   endif
-  assign return_policy_url = pages['politique-de-retour'].url | default: pages['echanges-remboursements'].url | default: '/pages/politique-de-retour'
+  assign return_policy_url = pages['echanges-remboursements'].url | default: '/pages/echanges-remboursements'
   assign return_request_url = pages['demande-retour'].url | default: '/pages/demande-retour'
   assign privacy_url = shop.privacy_policy.url | default: '/policies/privacy-policy'
   for policy in shop.policies
@@ -98,7 +98,7 @@
 
         <h2>12. Rückgaben, Widerruf und Erstattungen</h2>
         <p>Bedingungen zu Rückgabe, Widerruf, Umtausch, Gutschein und Erstattung sind in der <a href="{{ return_policy_url }}">Rückgabe- und Erstattungsrichtlinie</a> geregelt, die integraler Bestandteil dieser AGB ist. Retourenanfrage: <a href="{{ return_request_url }}">Retourenformular</a>.</p>
-        <p>Freiwillige Retouren betreffen ausschliesslich Sneakers / Schuhe. Bekleidung ist ausgeschlossen, ausser bei unserem Fehler oder nachgewiesenem Mangel. Ausgeschlossen (ausser unser Fehler oder nachgewiesener Mangel): Uhren, Schmuck, Collectibles, jedes Nicht-Sneaker-Produkt, jeder Artikel mit Kaufpreis über CHF&nbsp;650.– sowie jeder Artikel aus Sale, Soldes 48h, Liquidation, Archiv oder zum Aktionspreis (durchgestrichener Preis).</p>
+        <p>Freiwillige Retouren (Schweiz) betreffen Schuhe und berechtigte Bekleidung und müssen innerhalb von 14 Kalendertagen nach Erhalt beantragt werden. Rückerstattung auf die ursprüngliche Zahlungsmethode mit 5&nbsp;% Gebühr oder Shop-Guthaben in Höhe des Warenwerts + 5&nbsp;%; das Rücksendeetikett zahlt der Kunde. Kunden in der EU: vollständige Rückerstattung (Widerrufsrecht). Ausgeschlossen sind die in der Rückgabe- und Erstattungsrichtlinie genannten Produkte sowie Artikel aus Sale, Liquidation / Warehouse und Artikel über CHF&nbsp;650.–.</p>
         <p>Jede Retoure erfordert eine vorherige schriftliche Genehmigung durch Resell Lausanne. Keine Retoure ohne Genehmigung oder an eine nicht mitgeteilte Adresse wird bearbeitet.</p>
         <p>Der Kunde anerkennt, dass:</p>
         <ul>
@@ -213,7 +213,7 @@
 
         <h2>12. Returns, withdrawal and refunds</h2>
         <p>Return, withdrawal, exchange, store-credit and refund rules are set out in the <a href="{{ return_policy_url }}">return and refund policy</a>, which forms an integral part of these T&amp;Cs. Return request: <a href="{{ return_request_url }}">return form</a>.</p>
-        <p>Voluntary returns apply to sneakers / footwear only. Apparel is excluded except for our error or proven defect. Also excluded (except our error or proven defect): watches, jewellery, collectibles, any non-sneaker product, any item with a purchase price above CHF&nbsp;650.–, and any item purchased on sale, Soldes 48h, clearance, archive or at a promotional price (compare-at / strikethrough price).</p>
+        <p>Voluntary returns (Switzerland) apply to footwear and eligible clothing and must be requested within 14 calendar days of receipt. Refund to the original payment method with a 5% fee, or store credit for the item amount + 5%; the return label is paid by the Customer. EU customers: full refund (right of withdrawal). Products listed in the return and refund policy are excluded, as are sale items, clearance / warehouse items and items above CHF&nbsp;650.–.</p>
         <p>Every return requires prior written approval from Resell Lausanne. No return without approval or to an uncommunicated address will be processed.</p>
         <p>The Customer acknowledges that:</p>
         <ul>
@@ -328,7 +328,7 @@
 
         <h2>12. Retours, rétractation et remboursements</h2>
         <p>Les conditions de retour, de rétractation, d’échange, d’avoir et de remboursement sont définies dans la <a href="{{ return_policy_url }}">politique de retour et de remboursement</a>, qui fait partie intégrante des présentes CGV. Demande de retour&nbsp;: <a href="{{ return_request_url }}">formulaire de retour</a>.</p>
-        <p>Les retours volontaires concernent exclusivement les sneakers / chaussures. Les vêtements sont exclus, sauf erreur de notre part ou défaut avéré. Sont également exclus (sauf erreur de notre part ou défaut avéré)&nbsp;: montres, bijoux, collectibles, tout produit hors sneaker, tout article d’un prix d’achat supérieur à CHF&nbsp;650.–, ainsi que tout article acheté en Soldes, Soldes 48h, liquidation, archive ou à prix promotionnel (prix barré).</p>
+        <p>Les retours volontaires (Suisse) concernent les chaussures et vêtements éligibles et doivent être demandés dans les 14 jours calendaires suivant la réception. Remboursement sur le moyen de paiement initial avec 5&nbsp;% de frais, ou crédit boutique du montant du produit + 5&nbsp;% ; l’étiquette de retour est à la charge du Client. Clients de l’UE&nbsp;: remboursement intégral (droit de rétractation). Sont exclus les produits listés dans la politique de retour et de remboursement, ainsi que les articles soldés, en liquidation / warehouse et de plus de CHF&nbsp;650.–.</p>
         <p>Tout retour nécessite une autorisation écrite préalable de Resell Lausanne. Aucun retour sans autorisation ou adressé à une adresse non communiquée ne sera traité.</p>
         <p>Le Client reconnaît que&nbsp;:</p>
         <ul>

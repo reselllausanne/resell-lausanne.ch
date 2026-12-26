@@ -1,0 +1,22 @@
+{%- doc -%}
+  SINGLE source of truth for Black Friday timing.
+  Output (pipe separated): open(1/0) | unlock_epoch | label | unlock_at | vip_open(1/0) | vip_epoch | vip_at
+  Jour J = bfcm_at (26 nov 19:00, ouvert a tous, seuls les inscrits VIP sont prevenus par mail). bfcm_vip_at = meme heure.
+  Change ONLY the assigns below to move the dates.
+{%- enddoc -%}
+{%- liquid
+  assign bfcm_at = '2026-11-26 19:00 +0100'
+  assign bfcm_label = '26 novembre'
+  assign bfcm_vip_at = '2026-11-26 19:00 +0100'
+  assign bfcm_vip_ts = bfcm_vip_at | date: '%s' | plus: 0
+  assign bfcm_ts = bfcm_at | date: '%s' | plus: 0
+  assign bfcm_now = 'now' | date: '%s' | plus: 0
+  assign bfcm_open = 0
+  if bfcm_now >= bfcm_ts
+    assign bfcm_open = 1
+  endif
+  assign bfcm_vip_open = 0
+  if bfcm_now >= bfcm_vip_ts
+    assign bfcm_vip_open = 1
+  endif
+-%}{{- bfcm_open }}|{{ bfcm_ts }}|{{ bfcm_label }}|{{ bfcm_at }}|{{ bfcm_vip_open }}|{{ bfcm_vip_ts }}|{{ bfcm_vip_at -}}

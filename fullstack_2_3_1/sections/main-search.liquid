@@ -98,9 +98,12 @@
         </a>
       </div>
       <predictive-search data-mode="live_page">
+        {%- comment -%}
+          Baymard: explicit submit inside field (ghost icon, same as header).
+          Custom clear × left of submit — native webkit cancel overlaps / inconsistent.
+        {%- endcomment -%}
         <form action="{{ routes.search_url }}" method="get" role="search" class="main-search__form">
           <div class="main-search__input-wrap">
-            <span class="main-search__input-icon material-symbols-{{ settings.icon_style }} notranslate icon" translate="no">search</span>
             <input
               type="search"
               name="q"
@@ -111,11 +114,57 @@
               autocorrect="off"
               autocapitalize="off"
               spellcheck="false"
+              aria-label="{{ 'search.placeholder' | t }}"
               data-ref="search-input"
             >
+            <button
+              type="button"
+              class="main-search__clear"
+              aria-label="{{ 'search.clear' | t }}"
+              data-ref="search-clear"
+              {% if search.terms == blank %}hidden{% endif %}
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M4.22 4.22a.75.75 0 011.06 0L8 6.94l2.72-2.72a.75.75 0 111.06 1.06L9.06 8l2.72 2.72a.75.75 0 11-1.06 1.06L8 9.06l-2.72 2.72a.75.75 0 11-1.06-1.06L6.94 8 4.22 5.28a.75.75 0 010-1.06z"/>
+              </svg>
+            </button>
+            <button
+              type="submit"
+              class="main-search__submit"
+              aria-label="{{ 'search.submit' | t }}"
+            >
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" width="20" height="20" focusable="false">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M9.167 15.833a6.667 6.667 0 100-13.333 6.667 6.667 0 000 13.333zM17.5 17.5l-3.625-3.625"/>
+              </svg>
+            </button>
             <input type="hidden" name="options[prefix]" value="last">
           </div>
         </form>
+        <script>
+          (function () {
+            const wrap = document.querySelector('[data-ref="search-mobile-bar"] .main-search__input-wrap');
+            if (!wrap) return;
+            const input = wrap.querySelector('[data-ref="search-input"]');
+            const clear = wrap.querySelector('[data-ref="search-clear"]');
+            if (!input || !clear) return;
+            const sync = () => {
+              clear.hidden = !input.value;
+            };
+            clear.addEventListener('click', () => {
+              input.value = '';
+              sync();
+              input.focus();
+              input.dispatchEvent(new Event('input', { bubbles: true }));
+            });
+            input.addEventListener('input', sync);
+            sync();
+            const bar = document.querySelector('[data-ref="search-mobile-bar"]');
+            if (bar) {
+              const h = Math.ceil(bar.getBoundingClientRect().height);
+              if (h > 0) bar.style.setProperty('--rl-mobile-search-sticky-height', h + 'px');
+            }
+          })();
+        </script>
       </predictive-search>
     </div>
   </div>
@@ -160,6 +209,7 @@
                     {% content_for 'block', type: 'filters-and-sort', id: 'filters' %}
                   </div>
                 </div>
+                {% render 'plp-applied-filters', filters_source: search %}
               </div>
             </div>
 

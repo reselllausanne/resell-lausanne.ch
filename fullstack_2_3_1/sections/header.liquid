@@ -2,17 +2,17 @@
   assign locale_iso = request.locale.iso_code | default: localization.language.iso_code | default: 'fr' | downcase
   assign locale_base = locale_iso | split: '-' | first
 
-  assign premium_sneakers_label = 'Toutes nos sneakers'
+  assign premium_sneakers_label = 'Sneakers'
   assign premium_streetwear_label = 'Streetwear'
   assign premium_blog_label = 'Blog'
   assign premium_search_placeholder = 'search.placeholder_brand_model' | t
 
   if locale_base == 'de'
-    assign premium_sneakers_label = 'Alle unsere Sneakers'
+    assign premium_sneakers_label = 'Sneakers'
     assign premium_streetwear_label = 'Streetwear'
     assign premium_blog_label = 'Blog'
   elsif locale_base == 'en'
-    assign premium_sneakers_label = 'All our sneakers'
+    assign premium_sneakers_label = 'Sneakers'
     assign premium_streetwear_label = 'Streetwear'
     assign premium_blog_label = 'Blog'
   endif
@@ -252,11 +252,21 @@
                 else
                   assign rl_blog_url = routes.root_url | append: 'blogs/news'
                 endif
+                capture bfcm_cfg
+                  render 'bfcm-config'
+                endcapture
+                assign bfcm_p = bfcm_cfg | strip | split: '|'
+                assign rl_bfcm_url = routes.root_url | append: '/collections/soldes' | replace: '//', '/'
+                if collections['black-friday'] != blank
+                  assign rl_bfcm_url = collections['black-friday'].url
+                endif
               %}
               <div class="rl-desktop-header__links">
                 <a href="{{ rl_sneakers_url }}" class="rl-desktop-header__link" data-rl-fast-collection-link data-no-locale-lock>{{ premium_sneakers_label }}</a>
                 <a href="{{ rl_streetwear_url }}" class="rl-desktop-header__link" data-rl-fast-collection-link data-no-locale-lock>{{ premium_streetwear_label }}</a>
-                <a href="{{ rl_blog_url }}" class="rl-desktop-header__link">{{ premium_blog_label }}</a>
+                <a href="{{ rl_blog_url }}" class="rl-desktop-header__link rl-desktop-header__link--blog">{{ premium_blog_label }}</a>
+                <a href="{{ rl_bfcm_url }}" class="rl-desktop-header__link" data-rl-fast-collection-link data-no-locale-lock>{% case request.locale.iso_code %}{% when 'de' %}Sale{% when 'en' %}Sale{% else %}Soldes{% endcase %}</a>
+                <a href="{{ routes.root_url | append: '/collections/livraison-48h' | replace: '//', '/' }}" class="rl-desktop-header__link" data-rl-fast-collection-link data-no-locale-lock>{% case request.locale.iso_code %}{% when 'de' %}Lieferung 48h{% when 'en' %}48h delivery{% else %}Livraison 48h{% endcase %}</a>
               </div>
             </div>
 

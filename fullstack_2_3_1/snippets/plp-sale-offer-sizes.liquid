@@ -1,0 +1,54 @@
+{%- doc -%}
+  CSV of option sizes with an active sale/48h offer (available variants).
+  Used on PLP card slots so JS can fill Size grids collection-wide
+  (Shopify filter.v.option.size misses option name "Taille").
+
+  @param {product} product
+  @param {string} [sale_mode]
+  @param {string} [sale_active_genders]
+{%- enddoc -%}
+{%- liquid
+  assign plp_os_out = ''
+  assign plp_os_mode = sale_mode | default: '' | strip
+  assign plp_os_genders = sale_active_genders | default: '' | strip
+  assign plp_os_seen = ''
+  if plp_os_mode != blank and product != blank
+    assign plp_os_size_idx = -1
+    for opt_name in product.options
+      assign on = opt_name | default: '' | downcase | strip
+      if on == 'size' or on == 'taille' or on == 'größe' or on == 'grosse' or on == 'taglia' or on == 'rozmiar' or on == 'pointure'
+        assign plp_os_size_idx = forloop.index0
+        break
+      endif
+    endfor
+    for variant in product.variants
+      capture plp_os_ok
+        render 'plp-sale-variant-ok', variant: variant, mode: plp_os_mode, active_genders: plp_os_genders
+      endcapture
+      if plp_os_ok == blank
+        continue
+      endif
+      assign sz = ''
+      if plp_os_size_idx == 0
+        assign sz = variant.option1
+      elsif plp_os_size_idx == 1
+        assign sz = variant.option2
+      elsif plp_os_size_idx == 2
+        assign sz = variant.option3
+      endif
+      assign sz = sz | append: '' | strip
+      if sz == blank
+        continue
+      endif
+      assign needle = '|' | append: sz | append: '|'
+      unless plp_os_seen contains needle
+        assign plp_os_seen = plp_os_seen | append: needle
+        if plp_os_out != blank
+          assign plp_os_out = plp_os_out | append: ','
+        endif
+        assign plp_os_out = plp_os_out | append: sz
+      endunless
+    endfor
+  endif
+-%}
+{{- plp_os_out -}}

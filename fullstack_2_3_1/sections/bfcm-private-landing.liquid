@@ -1,0 +1,275 @@
+{%- doc -%}
+  BFCM private landing — email ?size=XX = sélection enregistrée.
+  Deals visibles seulement à partir du jour J (unlock_at).
+{%- enddoc -%}
+
+{%- liquid
+  assign bfcm_col = section.settings.collection
+  if bfcm_col == blank
+    assign bfcm_col = collections['black-friday']
+  endif
+  if bfcm_col == blank
+    assign bfcm_col = collections['bfcm']
+  endif
+
+  assign size_param = section.settings.size_param | default: 'size' | strip
+  if size_param == blank
+    assign size_param = 'size'
+  endif
+
+  assign confirm_endpoint = section.settings.confirm_endpoint | strip
+  capture bfcm_cfg
+    render 'bfcm-config'
+  endcapture
+  assign bfcm_p = bfcm_cfg | strip | split: '|'
+  assign deals_unlocked = false
+  if bfcm_p[0] == '1'
+    assign deals_unlocked = true
+  endif
+  assign unlock_label = bfcm_p[2]
+  assign unlock_at = bfcm_p[3]
+
+  assign max_products = section.settings.max_products | default: 80
+  if max_products < 12
+    assign max_products = 12
+  endif
+  if max_products > 120
+    assign max_products = 120
+  endif
+
+  assign eyebrow = section.settings.eyebrow | strip
+  if eyebrow == blank
+    assign eyebrow = 'bfcm_landing.eyebrow' | t
+  endif
+
+  assign thanks_title = 'bfcm_landing.thanks_title' | t
+  assign thanks_body = 'bfcm_landing.thanks_body' | t
+  assign wait_msg = 'bfcm_landing.wait' | t
+  assign select_prompt = 'bfcm_landing.select_prompt' | t
+  assign empty_msg = 'bfcm_landing.empty' | t
+  assign stock_error = 'bfcm_landing.stock_error' | t
+  assign confirm_error = 'bfcm_landing.confirm_error' | t
+  assign blocked_error = 'bfcm_landing.blocked_error' | t
+  assign size_nav_label = 'bfcm_landing.size_nav' | t
+
+  assign sizes_raw = section.settings.fallback_sizes | default: '36-37.5,38-39.5,40-41.5,42-43.5,44-46' | strip
+  assign size_pool = ''
+  assign size_list = sizes_raw | split: ','
+  for s in size_list
+    assign got = s | strip
+    if got != blank
+      assign size_pool = size_pool | append: '|' | append: got | append: '|'
+    endif
+  endfor
+
+  assign card_count = 0
+-%}
+
+{{ 'bfcm-private-landing.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="bfcm-land color-{{ section.settings.color_scheme | default: 'scheme-1' }}"
+  data-bfcm-land
+  data-size-param="{{ size_param | escape }}"
+  data-confirm-endpoint="{{ confirm_endpoint | escape }}"
+  data-collection="{{ bfcm_col.handle | default: 'black-friday' | escape }}"
+  data-unlock-at="{{ unlock_at | escape }}"
+  data-deals-unlocked="{% if deals_unlocked %}1{% else %}0{% endif %}"
+  data-stock-error="{{ stock_error | escape }}"
+  data-confirm-error="{{ confirm_error | escape }}"
+  data-blocked-error="{{ blocked_error | escape }}"
+  data-default-size="{{ section.settings.default_size | strip | escape }}"
+  {% if customer and customer.email != blank %}
+    data-customer-email="{{ customer.email | escape }}"
+  {% endif %}
+>
+  <div class="bfcm-land__inner">
+    <p class="bfcm-land__eyebrow">{{ eyebrow }}</p>
+
+    <div class="bfcm-land__thanks" data-bfcm-thanks hidden>
+      <h1 class="bfcm-land__title">{{ thanks_title }}</h1>
+      <p class="bfcm-land__lead">
+        {{ thanks_body }}
+        <strong data-bfcm-thanks-size></strong>.
+      </p>
+    </div>
+
+    <div data-bfcm-select-prompt>
+      <h1 class="bfcm-land__title">{{ select_prompt }}</h1>
+      <div class="bfcm-land__size-row" role="group" aria-label="{{ size_nav_label | escape }}" data-bfcm-size-nav></div>
+    </div>
+
+    <div class="bfcm-land__wait" data-bfcm-wait hidden>
+      <p class="bfcm-land__lead">
+        {{ wait_msg }}
+        {%- if unlock_label != blank -%}
+          <strong>{{ unlock_label }}</strong>.
+        {%- endif -%}
+      </p>
+    </div>
+
+    <div class="bfcm-land__error" data-bfcm-error hidden></div>
+
+    {%- comment -%} Email flow: deals only after jour J (QA: ?bfcm_preview_deals=1) {%- endcomment -%}
+    <div data-bfcm-browse hidden>
+      <ul class="bfcm-land__grid" data-bfcm-grid>
+        {%- if bfcm_col != blank -%}
+          {%- paginate bfcm_col.products by max_products -%}
+            {%- for product in bfcm_col.products -%}
+              {%- liquid
+                assign offer_sizes = ''
+                assign best_variant = nil
+                assign best_price = nil
+                assign best_compare = nil
+                assign size_map_json = ''
+                for variant in product.variants
+                  capture v_ok
+                    render 'plp-sale-variant-ok', variant: variant, mode: 'compare_at'
+                  endcapture
+                  if v_ok != blank
+                    assign map_price_json = variant.price | json
+                    assign map_compare_json = variant.compare_at_price | json
+                    if map_compare_json == 'null' or map_compare_json == blank
+                      assign map_compare_json = '0'
+                    endif
+                    for opt in variant.options
+                      assign got = opt | append: '' | strip
+                      if got != blank
+                        assign needle = '|' | append: got | append: '|'
+                        unless offer_sizes contains needle
+                          assign offer_sizes = offer_sizes | append: needle
+                        endunless
+                        assign size_key = got | replace: '"', ''
+                        assign size_map_json = size_map_json | append: '"' | append: size_key | append: '":{"id":' | append: variant.id | append: ',"price":' | append: map_price_json | append: ',"compare":' | append: map_compare_json | append: '},'
+                      endif
+                    endfor
+                    if best_variant == nil or variant.price < best_price
+                      assign best_variant = variant
+                      assign best_price = variant.price
+                      assign best_compare = variant.compare_at_price
+                    endif
+                  endif
+                endfor
+              -%}
+              {%- if offer_sizes != blank and best_variant != nil and product.featured_media != blank -%}
+                {%- assign card_count = card_count | plus: 1 -%}
+                {%- capture size_map_attr -%}{ {{ size_map_json }} }{%- endcapture -%}
+                {%- assign size_map_attr = size_map_attr | replace: ', }', ' }' | replace: ',}', '}' -%}
+                <li
+                  class="bfcm-land__card"
+                  data-bfcm-card
+                  data-sizes="{{ offer_sizes | escape }}"
+                  data-size-map="{{ size_map_attr | escape }}"
+                  data-product-handle="{{ product.handle | escape }}"
+                  data-product-url="{{ product.url }}"
+                  hidden
+                >
+                  <a
+                    class="bfcm-land__card-link"
+                    href="{{ product.url }}?variant={{ best_variant.id }}"
+                    data-bfcm-product-link
+                    data-handle="{{ product.handle | escape }}"
+                    data-variant-id="{{ best_variant.id }}"
+                  >
+                    <div class="bfcm-land__card-media">
+                      {{
+                        product.featured_media
+                        | image_url: width: 700
+                        | image_tag:
+                          loading: 'lazy',
+                          widths: '240,360,500,700',
+                          sizes: '(min-width: 750px) 22vw, 46vw',
+                          alt: product.title
+                      }}
+                      <span class="bfcm-land__badge">SALES</span>
+                    </div>
+                    <h3 class="bfcm-land__card-title">{{ product.title }}</h3>
+                    <div class="bfcm-land__card-price" data-bfcm-price>
+                      {%- if best_compare > best_price -%}
+                        <s>{{ best_compare | money }}</s>
+                        <span class="is-sale">{{ best_price | money }}</span>
+                      {%- else -%}
+                        <span>{{ best_price | money }}</span>
+                      {%- endif -%}
+                    </div>
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endpaginate -%}
+        {%- endif -%}
+        <li class="bfcm-land__empty" data-bfcm-empty hidden>{{ empty_msg }}</li>
+      </ul>
+    </div>
+  </div>
+
+  {%- if size_pool != blank -%}
+    <template data-bfcm-size-pool>{{ size_pool }}</template>
+  {%- endif -%}
+</section>
+
+<script src="{{ 'bfcm-private-landing.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "BFCM private landing",
+  "tag": "section",
+  "class": "section-bfcm-private-landing",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection BFCM",
+      "info": "Defaults to black-friday"
+    },
+    {
+      "type": "text",
+      "id": "size_param",
+      "label": "URL size param",
+      "default": "size"
+    },
+    {
+      "type": "text",
+      "id": "default_size",
+      "label": "Default size (optional)"
+    },
+    {
+      "type": "text",
+      "id": "fallback_sizes",
+      "label": "Sizes if no email param",
+      "default": "36-37.5,38-39.5,40-41.5,42-43.5,44-46"
+    },
+    {
+      "type": "text",
+      "id": "confirm_endpoint",
+      "label": "Dashboard endpoint (POST size)",
+      "info": "Optionnel. Sinon enregistrement local."
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "min": 20,
+      "max": 120,
+      "step": 10,
+      "label": "Max products (après jour J)",
+      "default": 80
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "BFCM private landing"
+    }
+  ]
+}
+{% endschema %}

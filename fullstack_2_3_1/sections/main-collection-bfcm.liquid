@@ -1,0 +1,1072 @@
+{%- liquid
+  assign locale_iso = request.locale.iso_code | default: localization.language.iso_code | default: 'fr' | downcase
+  assign locale_base = locale_iso | split: '-' | first
+  assign is_fr_locale = false
+  if locale_base == 'fr'
+    assign is_fr_locale = true
+  endif
+  capture bfcm_cfg
+  render 'bfcm-config'
+  endcapture
+  assign bfcm_p = bfcm_cfg | strip | split: '|'
+  assign bfcm_locked = true
+  if bfcm_p[0] == '1'
+    assign bfcm_locked = false
+  endif
+  if request.design_mode
+    assign bfcm_locked = false
+  endif
+-%}
+{%- if bfcm_locked -%}
+  <meta name="robots" content="noindex,nofollow">
+  <noscript><meta http-equiv="refresh" content="0;url=/pages/bfcm-acces"></noscript>
+  <script>window.location.replace('/pages/bfcm-acces');</script>
+  <p style="padding:48px 16px;text-align:center"><a href="/pages/bfcm-acces">Black Friday</a></p>
+{%- else -%}
+  {{ 'bfcm-base-plp.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign related_links_title = 'Liens connexes'
+  if locale_base == 'de'
+    assign related_links_title = 'Verwandte Links'
+  elsif locale_base == 'en'
+    assign related_links_title = 'Related links'
+  endif
+
+  assign collection_faq_items = collection.metafields.custom.collection_faq_items.value
+  assign collection_related_collections = collection.metafields.custom.related_collections.value
+  assign collection_internal_links = collection.metafields.custom.collection_internal_links.value
+  if is_fr_locale == false
+    assign collection_internal_links = blank
+  endif
+  assign quick_links = nil
+  assign quick_links_has = false
+  if section.settings.quick_links_menu != blank
+    assign quick_links = linklists[section.settings.quick_links_menu]
+    if quick_links.links.size > 0
+      assign quick_links_has = true
+    endif
+  endif
+  assign col_handle = collection.handle | default: ''
+  assign products_per_page_effective = section.settings.products_per_page | default: 24
+  if products_per_page_effective > 28
+    assign products_per_page_effective = 28
+  endif
+
+  # Sale PLPs: denser page OK. Soft offer gate ONLY when Size filter is active
+  # (sale-in-selected-size). Unfiltered grid = full Shopify collection + pagination.
+  assign plp_sale_size_handles = 'black-friday,bfcm' | split: ','
+  assign plp_sale_size_collection = false
+  assign plp_sale_size_gate_active = false
+  for h in plp_sale_size_handles
+    if col_handle == h
+      assign plp_sale_size_collection = true
+      break
+    endif
+  endfor
+  if plp_sale_size_collection and products_per_page_effective < 50
+    assign products_per_page_effective = 50
+  endif
+  # Size selected: raise toward Shopify max. Note: filter.v.option.size only
+  # matches option name "Size" — "Taille" products need JS collection-wide fill.
+  assign plp_sale_size_selected = false
+  if plp_sale_size_collection
+    for filter in collection.filters
+      capture plp_kind_pre
+        render 'plp-filter-kind', filter: filter
+      endcapture
+      assign plp_kind_pre = plp_kind_pre | strip
+      if plp_kind_pre == 'size' and filter.active_values.size > 0
+        assign plp_sale_size_selected = true
+        break
+      endif
+    endfor
+  endif
+  if plp_sale_size_selected and products_per_page_effective < 250
+    assign products_per_page_effective = 250
+  endif
+  assign plp_sale_size_counts = ''
+  assign plp_sale_brand_counts = ''
+  assign plp_sale_gender_counts = ''
+  assign plp_gated_visible_count = 0
+
+  assign brand_strip_qs = ''
+  assign raw_query_string = request.query_string | default: '' | downcase
+  if raw_query_string contains 'brand_strip=other'
+    assign brand_strip_qs = 'other'
+  endif
+
+  assign use_autres_marques_grid = false
+  if brand_strip_qs == 'other'
+    if col_handle == 'toutes-nos-paires' or col_handle == 'all' or col_handle == 'nouveautes'
+      assign use_autres_marques_grid = true
+    endif
+  endif
+
+  assign autres_result_count = 0
+  if use_autres_marques_grid
+    capture autres_handles_csv
+      render 'menu-other-sneaker-brands', format: 'handles'
+    endcapture
+    assign autres_handles = autres_handles_csv | strip | split: ','
+    if autres_handles.size == 1 and autres_handles[0] == blank
+      assign autres_handles = '' | split: ','
+    endif
+    for ah in autres_handles
+      assign autres_col = collections[ah]
+      if autres_col != blank
+        assign autres_result_count = autres_result_count | plus: autres_col.products_count
+      endif
+    endfor
+  endif
+
+  assign collection_tax_labels_path = ''
+  assign collection_tax_handles_path = ''
+  capture collection_taxonomy_payload
+    render 'collection-breadcrumb-resolve'
+  endcapture
+  assign collection_taxonomy_payload = collection_taxonomy_payload | strip
+  if collection_taxonomy_payload contains '###'
+    assign collection_tax_labels_path = collection_taxonomy_payload | split: '###' | first | strip
+    assign collection_tax_handles_path = collection_taxonomy_payload | split: '###' | last | strip
+  endif
+-%}
+
+{% comment %}
+  Collection page now mirrors the premium search-page layout:
+  - Full-bleed sticky filter toolbar (main-collection__toolbar-sheet)
+  - Flat filterable grid (filters-container + product-grid-wrap)
+  - SEO blocks (editorial / related / FAQ) rendered in a page-width inner below
+
+  Required metafields/metaobjects:
+  - collection.custom.collection_editorial (rich text)
+  - collection.custom.collection_faq_items (list.metaobject_reference question/answer)
+  - collection.custom.related_collections (list.collection_reference)
+  - collection.custom.collection_internal_links (list.metaobject_reference title/url)
+  - collection.custom.plp_featured_collection (collection_reference, optional override for featured rail)
+{% endcomment %}
+
+<div
+  class="main-collection color-{{ section.settings.color_scheme | default: 'scheme-1' }} main-collection--has-results"
+  data-collection-handle="{{ collection.handle | escape }}"
+  data-collection-title="{{ collection.title | escape }}"
+  data-collection-url="{{ collection.url | escape }}"
+  style="
+    --margin-top: {{ section.settings.margin_top }}px;
+    --margin-bottom: {{ section.settings.margin_bottom }}px;
+  "
+  data-ref="main-collection"
+>
+  {% if section.settings.show_plp_heading %}
+    <div
+      class="main-collection__inner main-collection__inner--header"
+      style="
+        --padding-top: {{ section.settings.padding_top }}px;
+        --padding-bottom: 0px;
+      "
+    >
+      <div class="main-collection__plp-grid">
+        <header class="main-collection__header main-collection__col-span-12" data-commerce-collection-header>
+          {% render 'collection-breadcrumb-nav',
+            breadcrumb_labels_path: collection_tax_labels_path,
+            breadcrumb_handles_path: collection_tax_handles_path
+          %}
+          <h1 class="main-collection__title">{{ collection.title }}</h1>
+        </header>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="main-collection__results-root" data-ref="main-collection-results-root">
+    {% if use_autres_marques_grid %}
+      <div class="main-collection__filterable-grid">
+        <div class="main-collection__filters-container">
+          <div class="main-collection__toolbar-sheet">
+            <div class="main-collection__filters-toggle-bar main-collection__filters-toggle-bar--with-actions">
+              <div class="main-collection__filters-toggle-start">
+                <span class="main-collection__result-count" role="status" data-commerce-result-count>
+                  {{ 'collections.results_count' | t: count: autres_result_count }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="main-collection__product-grid-wrap" data-ref="main-collection-products">
+          <div
+            class="main-collection__products-grid"
+            style="
+              --grid-columns: {{ section.settings.grid_columns }};
+              --grid-columns-mobile: {{ section.settings.grid_columns_mobile }};
+            "
+            data-ref="main-collection-grid"
+          >
+            {%- assign plp_visible_count = 0 -%}
+            {%- assign autres_slots_left = products_per_page_effective -%}
+            {% for ah in autres_handles %}
+              {% if autres_slots_left <= 0 %}
+                {% break %}
+              {% endif %}
+              {% assign autres_col = collections[ah] %}
+              {% if autres_col == blank or autres_col.products_count < 1 %}
+                {% continue %}
+              {% endif %}
+              {% for product in autres_col.products limit: autres_slots_left %}
+                {% unless product.available %}
+                  {% continue %}
+                {% endunless %}
+                {% capture rs_has_real_media %}
+                  {% render 'rs-product-has-real-media', product: product %}
+                {% endcapture %}
+                {% if rs_has_real_media == blank %}
+                  {% continue %}
+                {% endif %}
+                {% assign plp_visible_count = plp_visible_count | plus: 1 %}
+                {% assign autres_slots_left = autres_slots_left | minus: 1 %}
+                {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product %}
+                {% if autres_slots_left <= 0 %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+            {%- if plp_visible_count == 0 -%}
+              <p class="main-collection__empty">{{ 'collections.empty' | t }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {% else %}
+      {% paginate collection.products by products_per_page_effective %}
+        {% render 'collection-plp-itemlist-schema', collection: collection, paginate: paginate %}
+        {%- liquid
+          assign plp_size_rail_handles = 'black-friday,bfcm' | split: ','
+          assign plp_show_size_rail = false
+          assign plp_desktop_sidebar = false
+          for h in plp_size_rail_handles
+            if collection.handle == h
+              assign plp_show_size_rail = true
+              assign plp_desktop_sidebar = true
+              break
+            endif
+          endfor
+
+          # Sale params. Soft gate only when Size selected. Toolbar = Shopify
+          # collection-wide filtered total (paginate.items).
+          # Size chip visibility = offer map > 0 (no EU hardcode / no Shopify facet).
+          # JS ?view=plp-sale-size-map: available + Size/Taille + 48h/compare-at.
+          assign plp_sale_size_counts = ''
+          assign plp_sale_brand_counts = ''
+          assign plp_sale_gender_counts = ''
+          assign plp_sale_mode = ''
+          assign plp_sale_active_sizes = ''
+          assign plp_sale_active_genders = ''
+          assign plp_sale_size_gate_active = false
+          if plp_sale_size_collection
+            capture plp_sale_params
+              render 'plp-sale-active-params', collection: collection
+            endcapture
+            assign plp_sale_params = plp_sale_params | strip
+            assign plp_sale_parts = plp_sale_params | split: '==='
+            assign plp_sale_mode = plp_sale_parts | first | strip
+            assign plp_sale_active_sizes = plp_sale_parts | slice: 1, 1 | first | default: '' | strip
+            assign plp_sale_active_genders = plp_sale_parts | slice: 2, 1 | first | default: '' | strip
+            if plp_sale_active_sizes != blank
+              assign plp_sale_size_gate_active = true
+            endif
+          endif
+
+          assign plp_result_count_display = paginate.items
+          if plp_sale_size_collection and plp_sale_active_sizes == blank
+            assign plp_has_active_filter = false
+            for filter in collection.filters
+              if filter.active_values.size > 0
+                assign plp_has_active_filter = true
+                break
+              endif
+              if filter.type == 'price_range'
+                if filter.min_value.value != blank or filter.max_value.value != blank
+                  assign plp_has_active_filter = true
+                  break
+                endif
+              endif
+            endfor
+            if plp_has_active_filter == false
+              assign plp_result_count_display = collection.products_count
+            endif
+          endif
+        -%}
+        <div
+          class="main-collection__filterable-grid{% if plp_desktop_sidebar %} main-collection__filterable-grid--with-sidebar{% endif %}"
+          {% if plp_sale_size_collection %}
+            data-plp-sale-collection="true"
+            data-plp-sale-mode="{{ plp_sale_mode | escape }}"
+            data-plp-sale-gate="{{ plp_sale_size_gate_active }}"
+            data-plp-sale-size-map-view="plp-sale-size-map"
+            data-plp-sale-size-cards-view="plp-sale-size-cards"
+            data-plp-collection-url="{{ collection.url | escape }}"
+            data-plp-collection-count="{{ collection.products_count }}"
+            data-plp-page-size="{{ products_per_page_effective }}"
+            data-plp-paginate-pages="{{ paginate.pages }}"
+            data-plp-paginate-page="{{ paginate.current_page }}"
+            data-plp-sale-sizes="{{ plp_sale_active_sizes | escape }}"
+          {% endif %}
+        >
+          <div class="main-collection__filters-container">
+            {%- comment -%}
+              Applied chips sit ABOVE the sticky toolbar (between PLP header intro
+              and "Résultats | Filtres") so they scroll away; toolbar sticks alone.
+            {%- endcomment -%}
+            {% render 'plp-applied-filters', filters_source: collection %}
+            <div class="main-collection__toolbar-sheet">
+              {% if quick_links_has %}
+                <div class="main-collection__toolbar-sheet-chips">
+                  <nav
+                    class="main-collection__quick-links"
+                    aria-label="{{ 'collections.quick_links_nav_label' | t }}"
+                  >
+                    <ul class="main-collection__quick-links-track">
+                      {% for link in quick_links.links %}
+                        <li>
+                          <a class="main-collection__quick-link" href="{{ link.url }}">{{ link.title }}</a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </nav>
+                </div>
+              {% endif %}
+
+              <div class="main-collection__filters-toggle-bar main-collection__filters-toggle-bar--with-actions">
+                <div class="main-collection__filters-toggle-start">
+                  <span
+                    class="main-collection__result-count"
+                    role="status"
+                    data-commerce-result-count
+                    data-plp-result-count-value="{{ plp_result_count_display }}"
+                  >
+                    {{ 'collections.results_count' | t: count: plp_result_count_display }}
+                  </span>
+                </div>
+                <div class="main-collection__filters-toggle-actions">
+                  {% content_for 'block', type: 'filters-and-sort', id: 'filters' %}
+                  {%- if plp_sale_size_collection -%}
+                    <div class="main-collection__sale-filters-mobile">
+                      {% render 'filters-modal',
+                        collection: collection,
+                        show_sorting: false,
+                        sale_size_counts: plp_sale_size_counts
+                      %}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+              {%- if plp_show_size_rail -%}
+                {% render 'plp-size-rail', filters_source: collection, sale_size_counts: plp_sale_size_counts %}
+              {%- endif -%}
+            </div>
+          </div>
+
+          {% render 'collection-plp-featured-rail', collection: collection, section: section %}
+
+          <div class="main-collection__plp-body{% if plp_desktop_sidebar %} main-collection__plp-body--with-sidebar{% endif %}">
+            {%- if plp_desktop_sidebar -%}
+              <aside
+                class="main-collection__plp-sidebar"
+                aria-label="{{ 'collections.filters.filter' | t }}"
+              >
+                {% render 'filters-sidebar',
+                  collection: collection,
+                  show_sorting: false,
+                  show_filters: true,
+                  sale_size_counts: plp_sale_size_counts,
+                  sale_brand_counts: plp_sale_brand_counts,
+                  sale_gender_counts: plp_sale_gender_counts
+                %}
+              </aside>
+            {%- endif -%}
+
+
+            <div class="main-collection__product-grid-wrap" data-ref="main-collection-products">
+              <div
+                class="main-collection__products-grid"
+                style="
+                  --grid-columns: {{ section.settings.grid_columns }};
+                  --grid-columns-mobile: {{ section.settings.grid_columns_mobile }};
+                "
+                data-ref="main-collection-grid"
+              >
+                {%- assign plp_visible_count = 0 -%}
+                {% if collection.products.size > 0 %}
+                  {% for product in collection.products %}
+                    {%- unless product.available -%}
+                      {%- continue -%}
+                    {%- endunless -%}
+                    {%- capture rs_has_real_media -%}
+                      {%- render 'rs-product-has-real-media', product: product -%}
+                    {%- endcapture -%}
+                    {%- if rs_has_real_media == blank -%}
+                      {%- continue -%}
+                    {%- endif -%}
+                    {%- if plp_sale_size_gate_active -%}
+                      {%- capture plp_sale_size_ok -%}
+                        {%- render 'plp-sale-size-gate',
+                          product: product,
+                          sale_mode: plp_sale_mode,
+                          sale_active_sizes: plp_sale_active_sizes,
+                          sale_active_genders: plp_sale_active_genders
+                        -%}
+                      {%- endcapture -%}
+                      {%- if plp_sale_size_ok == blank -%}
+                        {%- continue -%}
+                      {%- endif -%}
+                    {%- endif -%}
+                    {%- assign plp_visible_count = plp_visible_count | plus: 1 -%}
+                    {%- if plp_sale_size_collection -%}
+                      {%- capture plp_offer_sizes -%}
+                        {%- render 'plp-sale-offer-sizes',
+                          product: product,
+                          sale_mode: plp_sale_mode,
+                          sale_active_genders: plp_sale_active_genders
+                        -%}
+                      {%- endcapture -%}
+                      <div
+                        class="plp-card-slot"
+                        data-plp-card-slot
+                        data-plp-offer-sizes="{{ plp_offer_sizes | strip | escape }}"
+                      >
+                        {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product %}
+                      </div>
+                    {%- else -%}
+                      {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product %}
+                    {%- endif -%}
+                  {% endfor %}
+                  {%- if plp_visible_count == 0 -%}
+                    {% render 'plp-empty-filter-recovery',
+                      filters_source: collection,
+                      sale_size_gate_emptied: plp_sale_size_gate_active,
+                      paginate_object: paginate
+                    %}
+                  {%- endif -%}
+                {% else %}
+                  {% render 'plp-empty-filter-recovery', filters_source: collection %}
+                {% endif %}
+              </div>
+
+              {%- if paginate.pages > 1 and plp_visible_count > 0 -%}
+                {% render 'pagination', paginate_object: paginate %}
+              {%- elsif paginate.pages > 1 and plp_sale_size_gate_active == false -%}
+                {% render 'pagination', paginate_object: paginate %}
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {% endpaginate %}
+    {% endif %}
+  </div>
+
+  {%- liquid
+    assign brand_faq_snippet = ''
+    if collection_faq_items == blank
+      if col_handle == 'chrome-hearts' or col_handle contains 'chrome-hearts'
+        assign brand_faq_snippet = 'collection-plp-faq-chrome-hearts-content'
+      elsif col_handle == 'denim-tears' or col_handle contains 'denim-tears'
+        assign brand_faq_snippet = 'collection-plp-faq-denim-tears-content'
+      elsif col_handle == 'onitsuka-tiger' or col_handle == 'onitsuka' or col_handle == 'onitsuka-tokuten' or col_handle contains 'onitsuka'
+        assign brand_faq_snippet = 'collection-plp-faq-onitsuka-tiger-content'
+      elsif col_handle == 'adidas-spezial' or col_handle == 'handball-spezial' or col_handle == 'trimm-trab' or col_handle == 'spezial' or col_handle contains 'spezial'
+        assign brand_faq_snippet = 'collection-plp-faq-adidas-spezial-content'
+      elsif col_handle == 'nike-air-max-plus-tn' or col_handle == 'air-max-plus' or col_handle == 'tn' or col_handle == 'nike-tn' or col_handle contains 'air-max-plus' or col_handle contains 'nike-tn'
+        assign brand_faq_snippet = 'collection-plp-faq-nike-tn-content'
+      elsif col_handle == 'dunk' or col_handle == 'dunk-low' or col_handle == 'dunk-sb' or col_handle == 'nike-sb-dunk' or col_handle == 'nike-dunk' or col_handle contains 'dunk'
+        assign brand_faq_snippet = 'collection-plp-faq-dunk-content'
+      elsif col_handle == 'supreme' or col_handle contains 'supreme'
+        assign brand_faq_snippet = 'collection-plp-faq-supreme-content'
+      elsif col_handle == 'off-white' or col_handle == 'nike-x-off-white' or col_handle contains 'off-white'
+        assign brand_faq_snippet = 'collection-plp-faq-off-white-content'
+      elsif col_handle == 'bape' or col_handle == 'a-bathing-ape' or col_handle contains 'bape'
+        assign brand_faq_snippet = 'collection-plp-faq-bape-content'
+      elsif col_handle == 'nike' or col_handle contains 'nike'
+        assign brand_faq_snippet = 'collection-plp-faq-nike-content'
+      elsif col_handle == 'jordan' or col_handle == 'air-jordan' or col_handle contains 'jordan'
+        assign brand_faq_snippet = 'collection-plp-faq-jordan-content'
+      elsif col_handle == 'adidas' or col_handle contains 'adidas'
+        assign brand_faq_snippet = 'collection-plp-faq-adidas-content'
+      elsif col_handle == 'new-balance' or col_handle contains 'new-balance'
+        assign brand_faq_snippet = 'collection-plp-faq-new-balance-content'
+      elsif col_handle == 'asics-double-laces' or col_handle == 'double-laces' or col_handle contains 'double-lace'
+        assign brand_faq_snippet = 'collection-plp-faq-asics-double-laces-content'
+      elsif col_handle == 'new-balance-204' or col_handle == 'new-balance-204l' or col_handle == 'nb-204l'
+        assign brand_faq_snippet = 'collection-plp-faq-new-balance-204-content'
+      elsif col_handle == 'asics' or col_handle contains 'asics'
+        assign brand_faq_snippet = 'collection-plp-faq-asics-content'
+      elsif col_handle == 'salomon' or col_handle contains 'salomon'
+        assign brand_faq_snippet = 'collection-plp-faq-salomon-content'
+      elsif col_handle == 'on-running' or col_handle == 'on' or col_handle contains 'on-running'
+        assign brand_faq_snippet = 'collection-plp-faq-on-running-content'
+      elsif col_handle == 'yeezy' or col_handle contains 'yeezy'
+        assign brand_faq_snippet = 'collection-plp-faq-yeezy-content'
+      elsif col_handle == 'puma' or col_handle contains 'puma'
+        assign brand_faq_snippet = 'collection-plp-faq-puma-content'
+      elsif col_handle == 'converse' or col_handle contains 'converse'
+        assign brand_faq_snippet = 'collection-plp-faq-converse-content'
+      endif
+    endif
+    assign plp_has_theme_locale_content = false
+    if col_handle == 'onitsuka-tiger' or col_handle == 'onitsuka' or col_handle == 'onitsuka-tokuten' or col_handle contains 'onitsuka'
+      assign plp_has_theme_locale_content = true
+    endif
+    if is_fr_locale == false and plp_has_theme_locale_content == false
+      assign brand_faq_snippet = blank
+    endif
+    assign has_seo_blocks = false
+    assign show_brand_faq = false
+    if brand_faq_snippet != blank
+      if is_fr_locale or plp_has_theme_locale_content
+        assign show_brand_faq = true
+      endif
+    endif
+    if is_fr_locale and collection.metafields.custom.collection_editorial != blank
+      assign has_seo_blocks = true
+    endif
+    if collection_related_collections != blank
+      assign has_seo_blocks = true
+    endif
+    if collection_internal_links != blank
+      assign has_seo_blocks = true
+    endif
+    if collection_faq_items != blank
+      assign has_seo_blocks = true
+    endif
+    if show_brand_faq
+      assign has_seo_blocks = true
+    endif
+  -%}
+
+  {% if has_seo_blocks and current_page == 1 %}
+    <div
+      class="main-collection__inner main-collection__inner--seo"
+      style="
+        --padding-top: 0px;
+        --padding-bottom: {{ section.settings.padding_bottom }}px;
+      "
+    >
+      <div class="main-collection__plp-grid">
+        {% if collection.metafields.custom.collection_editorial != blank %}
+          <section class="main-collection__editorial rte main-collection__col-span-12">
+            {% render 'metaobject-rich-text', source: collection.metafields.custom.collection_editorial %}
+          </section>
+        {% endif %}
+
+        {% if collection_related_collections != blank or collection_internal_links != blank %}
+          <section class="main-collection__related-links main-collection__col-span-12">
+            <h2 class="main-collection__related-title">{{ related_links_title }}</h2>
+            <ul class="main-collection__related-list">
+              {% for related_collection in collection_related_collections limit: 10 %}
+                {% if related_collection.url != blank %}
+                  <li><a class="link" href="{{ related_collection.url }}">{{ related_collection.title }}</a></li>
+                {% endif %}
+              {% endfor %}
+              {% for related_link in collection_internal_links limit: 10 %}
+                {% liquid
+                  assign related_url = related_link.url.value | default: related_link.url
+                  assign related_title = related_link.title.value | default: related_link.title
+                %}
+                {% if related_url != blank and related_title != blank %}
+                  <li><a class="link" href="{{ related_url }}">{{ related_title }}</a></li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+
+        {% if collection_faq_items != blank %}
+          <section class="main-collection__faq main-collection__col-span-12" data-commerce-faq-visible>
+            <h2>{{ 'rl_return_request.faq_title' | t }}</h2>
+            {% for faq_item in collection_faq_items limit: 10 %}
+              {% liquid
+                assign faq_question = faq_item.question.value | default: faq_item.question | default: faq_item.title.value | default: faq_item.title
+              %}
+              {% capture faq_answer_html %}
+                {% render 'metaobject-rich-text', source: faq_item.answer, fallback: faq_item.content %}
+              {% endcapture %}
+              {% assign faq_answer_html = faq_answer_html | strip %}
+              {% if faq_question != blank and faq_answer_html != blank %}
+                <details class="main-collection__faq-item">
+                  <summary>{{ faq_question }}</summary>
+                  <div class="rte">{{ faq_answer_html }}</div>
+                </details>
+              {% endif %}
+            {% endfor %}
+          </section>
+        {% elsif show_brand_faq %}
+          <section class="main-collection__faq main-collection__col-span-12" data-commerce-faq-visible>
+            <h2>{{ 'rl_return_request.faq_title' | t }}</h2>
+            {% render 'collection-plp-faq-router', key: brand_faq_snippet %}
+          </section>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{%- if plp_sale_size_collection -%}
+  <script src="{{ 'plp-sale-size-map.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{%- endif -%}
+
+{% stylesheet %}
+  .shopify-section-main-collection {
+    overflow: visible;
+  }
+
+  .main-collection {
+    margin-top: var(--margin-top);
+    margin-bottom: var(--margin-bottom);
+    overflow-x: clip;
+  }
+
+  .main-collection--has-results {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .main-collection--chip-loading [data-ref='main-collection-products'] {
+    opacity: 0.45;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+  }
+
+  .main-collection--chip-loading .main-collection__toolbar-sheet {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .main-collection__inner {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding-top: var(--padding-top);
+    padding-bottom: var(--padding-bottom);
+    padding-inline: var(--page-x);
+  }
+
+  .main-collection__plp-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--grid-gap);
+    row-gap: var(--gap-lg);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .main-collection__col-span-12 {
+    grid-column: span 12;
+    min-width: 0;
+  }
+
+  /* premium results root: flat column, full-bleed filter bar + page-padded grid */
+  .main-collection__results-root {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .main-collection__filterable-grid {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .main-collection__filters-container {
+    display: contents;
+  }
+
+  .main-collection__filterable-grid > .plp-applied-filters,
+  .main-collection__filterable-grid > .main-collection__toolbar-sheet {
+    order: 0;
+  }
+
+  .main-collection__filterable-grid > .main-collection__product-grid-wrap,
+  .main-collection__filterable-grid > .main-collection__plp-body {
+    flex: 1 1 auto;
+    order: 2;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .main-collection__filterable-grid > .main-collection__product-grid-wrap {
+    padding-inline: var(--page-x);
+    margin: 16px 0 0;
+  }
+
+  .main-collection__product-grid-wrap .main-collection__products-grid {
+    margin-top: 0;
+    margin-bottom: 72px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  @media (max-width: 767.98px) {
+    .main-collection__filterable-grid > .main-collection__product-grid-wrap {
+      padding-inline: var(--page-x, 24px);
+    }
+  }
+
+  .main-collection__toolbar-sheet-chips {
+    padding: 10px 0 12px;
+    border-bottom: 1px solid #ededed;
+  }
+
+  .main-collection__toolbar-sheet-chips .main-collection__quick-links {
+    width: 100%;
+    min-width: 0;
+  }
+
+  @media (max-width: 749px) {
+    .main-collection__toolbar-sheet-chips {
+      padding: 10px 0 12px;
+    }
+  }
+
+  .main-collection__quick-links {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .main-collection__quick-links-track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .main-collection__quick-links-track > li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .main-collection__quick-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 1px solid rgb(from var(--color-foreground) r g b / 22%);
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--color-foreground);
+    white-space: nowrap;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .main-collection__quick-link:hover {
+    border-color: rgb(from var(--color-foreground) r g b / 45%);
+    background-color: rgb(from var(--color-foreground) r g b / 4%);
+  }
+
+  .main-collection__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+  }
+
+  .commerce-breadcrumbs {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: rgb(0 0 0 / 65%);
+  }
+
+  .main-collection__title {
+    margin: 0;
+  }
+
+  .main-collection__products-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns-mobile), 1fr);
+    column-gap: var(--grid-gap);
+    row-gap: 40px;
+    margin-top: 0;
+    margin-bottom: 72px;
+  }
+
+  /* Offer-size metadata wrapper — keep product-card as grid item */
+  .main-collection__products-grid .plp-card-slot {
+    display: contents;
+  }
+
+  .main-collection__products-grid[data-plp-sale-filling] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .main-collection__products-grid .product-card-media-gallery-block,
+  .main-collection__products-grid product-card-media-gallery.product-card-media-gallery-block {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .main-collection__products-grid .product-card-media-gallery__media {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    border: 1px solid rgb(0 0 0 / 8%);
+    border-radius: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .main-collection__products-grid .product-card-media-gallery__media .product-media {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (width >= 768px) {
+    .main-collection__products-grid {
+      grid-template-columns: repeat(var(--grid-columns, 4), minmax(0, 1fr));
+      column-gap: var(--grid-gap);
+      row-gap: 44px;
+      margin-bottom: 106px;
+    }
+  }
+
+  .main-collection__editorial,
+  .main-collection__related-links,
+  .main-collection__faq {
+    padding-top: var(--gap-sm);
+    border-top: 1px solid rgb(0 0 0 / 8%);
+  }
+
+  .main-collection__related-title,
+  .main-collection__faq h2 {
+    margin: 0 0 var(--gap-sm);
+  }
+
+  .main-collection__related-list {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .main-collection__faq-item + .main-collection__faq-item {
+    margin-top: 8px;
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "BFCM collection",
+  "class": "shopify-section-main-collection",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_plp_heading",
+      "label": "Show heading and breadcrumbs in this section",
+      "info": "Turn off when the collection title is provided by a section above (recommended for PLP layouts like a premium reference).",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:products_per_page",
+      "default": 24,
+      "min": 10,
+      "max": 40,
+      "step": 2
+    },
+    {
+      "type": "link_list",
+      "id": "quick_links_menu",
+      "label": "PLP quick links",
+      "info": "Optional horizontal chips (e.g. brands). Shown inside the sticky toolbar when the menu has links."
+    },
+    {
+      "type": "header",
+      "content": "Featured delivery rail"
+    },
+    {
+      "type": "checkbox",
+      "id": "featured_rail_enabled",
+      "label": "Show featured delivery rail on parent collections",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "featured_rail_streetwear_handles",
+      "label": "Streetwear parent handles",
+      "default": "vetements,streetwear",
+      "info": "Comma-separated. Rail hidden on child collections like dunk-low."
+    },
+    {
+      "type": "collection",
+      "id": "featured_rail_streetwear_collection",
+      "label": "Streetwear featured collection (48h)"
+    },
+    {
+      "type": "text",
+      "id": "featured_rail_sneakers_handles",
+      "label": "Sneakers parent handles",
+      "default": "toutes-nos-paires,toutes-nos-sneakers"
+    },
+    {
+      "type": "collection",
+      "id": "featured_rail_sneakers_collection",
+      "label": "Sneakers featured collection (48h)"
+    },
+    {
+      "type": "range",
+      "id": "featured_rail_max_products",
+      "label": "Max products in featured rail",
+      "min": 4,
+      "max": 8,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "featured_rail_heading",
+      "label": "Featured rail heading",
+      "default": "Livraison 48h"
+    },
+    {
+      "type": "text",
+      "id": "featured_rail_link_label",
+      "label": "Featured rail link label",
+      "default": "Voir tout"
+    },
+    {
+      "type": "header",
+      "content": "t:style_desktop"
+    },
+    {
+      "type": "range",
+      "id": "grid_columns",
+      "label": "t:layout_grid_columns",
+      "default": 4,
+      "min": 2,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "t:style_mobile"
+    },
+    {
+      "type": "select",
+      "id": "grid_columns_mobile",
+      "label": "t:layout_grid_columns",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "t:paddings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:padding_top",
+      "default": 24,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:padding_bottom",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "t:margins"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:margin_top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:margin_bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "t:go_further"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:go_further_description"
+    }
+  ]
+}
+{% endschema %}

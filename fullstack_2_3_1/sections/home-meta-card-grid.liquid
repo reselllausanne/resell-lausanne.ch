@@ -64,6 +64,9 @@
             if card_link == blank and card_collection != blank
               assign card_link = card_collection.url
             endif
+            capture card_link
+              render 'rl-localize-href', href: card_link
+            endcapture
 
             if card_title == blank and card_product != blank
               assign card_title = card_product.title

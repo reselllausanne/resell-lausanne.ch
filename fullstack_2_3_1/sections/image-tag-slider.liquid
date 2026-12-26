@@ -44,25 +44,6 @@
   assign rail_heading = section.settings.heading
   assign rail_collection = section.settings.collection
   assign rail_heading_link = section.settings.heading_link
-  assign rail_additional_class = section.settings.additional_class | default: ''
-  if rail_additional_class contains 'rl-home-slider-bape-tees'
-    assign rail_heading = 'home.rails.bape_tees' | t
-  elsif rail_additional_class contains 'rl-home-slider-soldes'
-    assign rail_heading = 'home.rails.soldes' | t
-  elsif rail_additional_class contains 'rl-home-slider-express-48h'
-    assign rail_heading = 'home.rails.express_48h' | t
-  endif
-
-  comment
-    DE fallback for merchant-set headings that aren't backed by a
-    translation key (e.g. free-text 'Nouveautés', 'Sale'). Never
-    mutates FR/EN output — the snippet is pass-through unless
-    locale_base == 'de' AND the string matches a known FR key.
-  endcomment
-  capture rail_heading
-    render 'rl-locale-copy-de', text: rail_heading
-  endcapture
-  assign rail_heading = rail_heading | strip
 
   assign heading_link_href = rail_heading_link | strip
   if heading_link_href contains '/collections/'
@@ -156,18 +137,6 @@
         assign data_source = section.settings.source | default: 'manual'
         assign col_obj = rail_collection
         assign max_prod = section.settings.max_products | default: 10
-        assign exclude_handle = section.settings.exclude_collection | strip | handleize
-        assign rotate_days = section.settings.rotate_every_days | default: 0 | plus: 0
-        assign skip_before = 0
-        if rotate_days > 0
-          assign day_of_year = 'now' | date: '%j' | plus: 0
-          assign rotate_bucket = day_of_year | divided_by: rotate_days
-          assign rotate_window = 50 | minus: max_prod
-          if rotate_window < 1
-            assign rotate_window = 1
-          endif
-          assign skip_before = rotate_bucket | modulo: rotate_window
-        endif
       %}
       <div
         class="rl-image-tag-slider__scroller"
@@ -183,89 +152,57 @@
         <ul class="rl-image-tag-slider__track" role="list">
           {% if data_source == 'collection' and col_obj != blank %}
             {% assign col = col_obj %}
-            {% assign rail_shown = 0 %}
-            {% assign rail_skipped = 0 %}
-            {% for product in col.products %}
-              {% if rail_shown >= max_prod %}
-                {% break %}
-              {% endif %}
-              {% unless product.available %}
-                {% continue %}
-              {% endunless %}
-              {% if rail_additional_class contains 'rl-home-slider-bape-tees' %}
-                {% liquid
-                  assign bape_title_down = product.title | downcase
-                  assign bape_type_down = product.type | downcase
-                  assign bape_is_tee = false
-                  if bape_title_down contains 'tee' or bape_title_down contains 't-shirt' or bape_title_down contains 'tshirt'
-                    assign bape_is_tee = true
-                  endif
-                  if bape_type_down contains 'tee' or bape_type_down contains 't-shirt' or bape_type_down contains 'tshirt'
-                    assign bape_is_tee = true
-                  endif
-                %}
-                {% unless bape_is_tee %}
-                  {% continue %}
-                {% endunless %}
-              {% endif %}
-              {% if exclude_handle != blank %}
-                {% assign rail_excluded = false %}
-                {% for product_collection in product.collections %}
-                  {% if product_collection.handle == exclude_handle %}
-                    {% assign rail_excluded = true %}
-                    {% break %}
-                  {% endif %}
-                {% endfor %}
-                {% if rail_excluded %}
-                  {% continue %}
-                {% endif %}
-              {% endif %}
-              {% capture rs_has_real_media %}
-                {% render 'rs-product-has-real-media', product: product %}
-              {% endcapture %}
-              {% if rs_has_real_media == blank %}
-                {% continue %}
-              {% endif %}
-              {% if rail_skipped < skip_before %}
-                {% assign rail_skipped = rail_skipped | plus: 1 %}
-                {% continue %}
-              {% endif %}
-              {% assign rail_shown = rail_shown | plus: 1 %}
+            {% for product in col.products limit: max_prod %}
               <li class="rl-image-tag-slider__item">
                 <a class="rl-image-tag-slider__card" href="{{ product.url }}">
                   <span class="rl-image-tag-slider__media">
-                    {% render 'product-card-promotional-pictos', product: product, stacked: true %}
-                    {% capture product_srcset %}
-                      {{ product.featured_image | image_url: width: 180 }} 180w, {{ product.featured_image | image_url: width: 260 }} 260w, {{ product.featured_image | image_url: width: 360 }} 360w, {{ product.featured_image | image_url: width: 480 }} 480w, {{ product.featured_image | image_url: width: 640 }} 640w
-                    {% endcapture %}
-                    {% liquid
-                      # Only the first visible column of cards loads eagerly; the rest stay
-                      # data-lazy deferred (rl-deferred-img) so deeper rails (e.g. 10) don't hurt LCP.
-                      assign rl_eager_cap = desktop_cols | default: 4
-                      if rl_eager_cap < 2
-                        assign rl_eager_cap = 2
-                      endif
-                      if rl_eager_cap > 4
-                        assign rl_eager_cap = 4
-                      endif
-                      assign rl_img_eager = false
-                      if rail_shown <= rl_eager_cap
-                        assign rl_img_eager = true
-                      endif
-                      assign rl_product_img_src = product.featured_image | image_url: width: 640
-                    %}
-                    {% render 'rl-deferred-img',
-                      lazy_src: rl_product_img_src,
-                      lazy_srcset: product_srcset,
-                      sizes: '(max-width: 749px) 44vw, (max-width: 1100px) 26vw, clamp(120px, 16vw, 220px)',
-                      alt: product.title,
-                      width: 320,
-                      height: 400,
-                      eager: rl_img_eager
-                    %}
+                    {% render 'product-card-promotional-pictos', product: product, stacked: true, lightweight: true %}
+                    {% if product.featured_image != blank %}
+                      {% capture product_srcset %}
+                        {{ product.featured_image | image_url: width: 180 }} 180w, {{ product.featured_image | image_url: width: 260 }} 260w, {{ product.featured_image | image_url: width: 360 }} 360w, {{ product.featured_image | image_url: width: 480 }} 480w, {{ product.featured_image | image_url: width: 640 }} 640w
+                      {% endcapture %}
+                      {% liquid
+                        # Only the first visible column of cards loads eagerly; the rest stay
+                        # data-lazy deferred (rl-deferred-img) so deeper rails (e.g. 10) don't hurt LCP.
+                        assign rl_eager_cap = desktop_cols | default: 4
+                        if rl_eager_cap < 2
+                          assign rl_eager_cap = 2
+                        endif
+                        if rl_eager_cap > 4
+                          assign rl_eager_cap = 4
+                        endif
+                        assign rl_img_eager = false
+                        if forloop.index <= rl_eager_cap
+                          assign rl_img_eager = true
+                        endif
+                        # Rails below the fold (4th section on home, 2nd elsewhere): keep the real src
+                        # but let the browser lazy-load it, so it stops competing with the LCP image.
+                        assign rl_rail_native_lazy = false
+                        if section.index != blank
+                          if section.index > 3
+                            assign rl_rail_native_lazy = true
+                          elsif template.name != 'index' and section.index > 1
+                            assign rl_rail_native_lazy = true
+                          endif
+                        endif
+                        assign rl_product_img_src = product.featured_image | image_url: width: 640
+                      %}
+                      {% render 'rl-deferred-img',
+                        lazy_src: rl_product_img_src,
+                        lazy_srcset: product_srcset,
+                        sizes: '(max-width: 749px) 44vw, (max-width: 1100px) 26vw, clamp(120px, 16vw, 220px)',
+                        alt: product.title,
+                        width: 320,
+                        height: 400,
+                        eager: rl_img_eager,
+                        native_lazy: rl_rail_native_lazy
+                      %}
+                    {% else %}
+                      <span class="rl-image-tag-slider__placeholder" aria-hidden="true"></span>
+                    {% endif %}
                   </span>
                   {%- capture slider_price_snapshot -%}
-                    {% render 'rs-product-price-snapshot', product: product %}
+                    {% render 'rs-rail-card-price', product: product %}
                   {%- endcapture -%}
                   {%- assign slider_price_parts = slider_price_snapshot | strip | split: '|' -%}
                   <span class="rl-image-tag-slider__label">{{ product.title }}</span>
@@ -296,6 +233,10 @@
 
                 if card_manual_image == blank and card_image_asset != blank
                   assign card_image_url = card_image_asset | asset_url
+                  # Home strip thumbs are shown at 36px: ask the CDN for 108px (3x) instead of the 700px original.
+                  if home_strip and card_image_url contains '?'
+                    assign card_image_url = card_image_url | append: '&width=108'
+                  endif
                 endif
 
                 if card_link contains '/collections/'
@@ -360,9 +301,21 @@
                   endif
                 endif
 
+                capture card_link
+                  render 'rl-localize-href', href: card_link
+                endcapture
+
                 assign card_img_eager = false
                 if brand_rail and forloop.index <= desktop_cols
                   assign card_img_eager = true
+                endif
+                assign rl_rail_native_lazy = false
+                if section.index != blank
+                  if section.index > 3
+                    assign rl_rail_native_lazy = true
+                  elsif template.name != 'index' and section.index > 1
+                    assign rl_rail_native_lazy = true
+                  endif
                 endif
               -%}
               <li class="rl-image-tag-slider__item" {{ block.shopify_attributes }}>
@@ -374,7 +327,8 @@
                   collection_image: block_col_image,
                   link: card_link,
                   compact: home_strip,
-                  eager: card_img_eager
+                  eager: card_img_eager,
+                  native_lazy: rl_rail_native_lazy
                 %}
               </li>
             {% endfor %}
@@ -529,676 +483,8 @@
   </script>
 {% endif %}
 
-{% stylesheet %}
-  .rl-image-tag-slider {
-    overflow-x: hidden;
-    overflow-y: visible;
-    margin-top: 0;
-    margin-bottom: 0;
-  }
+{{ 'rl-image-tag-slider.css' | asset_url | stylesheet_tag }}
 
-  /* Block layout: avoid CSS Grid “first column only” when inner is sole child (was ~1/12 width). */
-  .rl-image-tag-slider__base {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    box-sizing: border-box;
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-
-  .rl-image-tag-slider__inner {
-    display: grid;
-    gap: 0.65rem;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .rl-image-tag-slider__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .rl-image-tag-slider__head--premium {
-    align-items: center;
-    flex-wrap: nowrap;
-    margin-bottom: 0;
-  }
-
-  .rl-image-tag-slider__head--premium .rl-image-tag-slider__heading {
-    flex: 1;
-    min-width: 0;
-    font-size: clamp(1.65rem, 4vw, 2.15rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    font-weight: 600;
-  }
-
-  .rl-image-tag-slider__headActions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-shrink: 0;
-  }
-
-  .rl-image-tag-slider__railArrows {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .rl-image-tag-slider__railBtn {
-    box-sizing: border-box;
-    width: 45px;
-    height: 45px;
-    min-width: 45px;
-    min-height: 45px;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-    background: #fff;
-    color: #080808;
-    cursor: pointer;
-  }
-
-  .rl-image-tag-slider__railBtn .icon {
-    font-size: 20px;
-    font-weight: 300;
-    color: #080808;
-  }
-
-  .rl-image-tag-slider__railBtn:disabled {
-    cursor: default;
-    opacity: 1;
-  }
-
-  .rl-image-tag-slider__railBtn:disabled .icon {
-    color: #666;
-  }
-
-  .rl-image-tag-slider__heading {
-    margin: 0;
-    font-size: clamp(1.15rem, 2vw, 1.45rem);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    font-weight: 600;
-  }
-
-  .rl-image-tag-slider__voir-plus {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-    font-size: 0.92rem;
-    font-weight: 500;
-    white-space: nowrap;
-    flex: 0 0 auto;
-  }
-
-  .rl-image-tag-slider__scroller {
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    /* Grid/flex child: without this, min-width:auto grows to track width → no horizontal scroll */
-    min-width: 0;
-    width: 100%;
-    max-width: 100%;
-    overscroll-behavior-x: contain;
-  }
-
-  .rl-image-tag-slider__scroller::-webkit-scrollbar {
-    display: none;
-  }
-
-  .rl-image-tag-slider__track {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: inline-flex;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    gap: 0.6rem;
-    min-width: 100%;
-  }
-
-  .rl-image-tag-slider__item {
-    flex: 0 0 clamp(120px, 28vw, 200px);
-    min-width: 0;
-  }
-
-  .rl-image-tag-slider__card {
-    display: grid;
-    grid-template-rows: auto minmax(2.4em, auto) auto;
-    align-content: start;
-    gap: 0.45rem;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .rl-image-tag-slider__card--static {
-    cursor: default;
-    appearance: none;
-    border: 0;
-    background: transparent;
-    padding: 0;
-    margin: 0;
-    font: inherit;
-    text-align: inherit;
-    width: 100%;
-  }
-
-  /* premium reference strip: 32px under ticker; scroller contained (chips extend right, clip — not full-viewport row) */
-  .rl-image-tag-slider--home-strip {
-    margin-top: 32px;
-    margin-bottom: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__base {
-    padding-left: max(var(--page-x), env(safe-area-inset-left, 0px));
-    padding-right: var(--page-x);
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__inner {
-    gap: 0;
-    max-width: 100%;
-  }
-
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__scroller {
-    cursor: grab;
-    touch-action: pan-x;
-    overflow-x: auto;
-    overflow-y: hidden;
-    min-width: 0;
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    padding-left: 0;
-    padding-right: 0;
-    box-sizing: border-box;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__scroller:active {
-    cursor: grabbing;
-  }
-
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__track {
-    justify-content: flex-start;
-    align-items: center;
-    gap: var(--grid-gap);
-    width: max-content;
-    min-width: min-content;
-    flex-wrap: nowrap;
-    padding-right: 0;
-  }
-
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__item {
-    flex: 0 0 auto;
-    flex-shrink: 0;
-    min-width: 0;
-    max-width: none;
-  }
-
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__card,
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__card--static {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-start;
-    flex-direction: row;
-    gap: 10px;
-    box-sizing: border-box;
-    width: auto;
-    min-width: max-content;
-    max-width: none;
-    min-height: 44px;
-    padding: 1px 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    background: #fff;
-    color: #080808;
-    text-decoration: none;
-    transition: border-color 0.4s linear;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 1;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__card:hover,
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__card--static:hover {
-    border-color: #999;
-  }
-
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__card:focus-visible,
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__card--static:focus-visible {
-    outline: 2px solid #080808;
-    outline-offset: 2px;
-  }
-
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__media {
-    flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    min-height: 36px;
-    padding: 0;
-    margin: 0;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    aspect-ratio: unset;
-    overflow: hidden;
-  }
-
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__media img.rl-deferred-img {
-    width: 100%;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-
-  .rl-image-tag-slider--home-strip .rl-image-tag-slider__label {
-    flex: 0 0 auto;
-    text-align: left;
-    color: #080808;
-    font-size: 14px;
-    line-height: 1.2;
-    font-weight: 400;
-    white-space: nowrap;
-    overflow: visible;
-    text-overflow: clip;
-  }
-
-  @media screen and (min-width: 768px) {
-    .rl-image-tag-slider--home-strip .rl-image-tag-slider__base {
-      padding-left: max(var(--page-x), env(safe-area-inset-left, 0px));
-      padding-right: var(--page-x);
-    }
-  }
-
-  .rl-image-tag-slider__media {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #dcdcdc;
-    border-radius: 2px;
-    background: #fff;
-    aspect-ratio: 5 / 3;
-    overflow: hidden;
-    padding: 0.22rem 0.35rem;
-  }
-
-  .rl-image-tag-slider__media .product-card-promotional-pictos,
-  .rl-image-tag-slider__media .product-card-promotional-pictos-stack {
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  .rl-image-tag-slider__media .product-card-promotional-pictos__picto {
-    position: absolute !important;
-    top: 6px !important;
-    width: 52px !important;
-    height: 22px !important;
-    max-width: 52px !important;
-    max-height: 22px !important;
-    object-fit: contain !important;
-  }
-
-  .rl-image-tag-slider__media .product-card-promotional-pictos__picto--express {
-    width: 66px !important;
-    max-width: 66px !important;
-  }
-
-  .rl-image-tag-slider__media .product-card-promotional-pictos__picto--sales {
-    right: 5px !important;
-    left: auto !important;
-  }
-
-  .rl-image-tag-slider__media .product-card-promotional-pictos__picto--48h,
-  .rl-image-tag-slider__media .product-card-promotional-pictos__picto--express {
-    left: 5px !important;
-    right: auto !important;
-  }
-
-  .rl-image-tag-slider__media img.rl-deferred-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-
-  .rl-image-tag-slider__placeholder {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(140deg, #f2f2f2 0%, #e7e7e7 100%);
-  }
-
-  .rl-image-tag-slider__label {
-    display: -webkit-box;
-    font-size: 14px;
-    line-height: 1.2;
-    font-weight: 500;
-    color: #080808;
-    white-space: normal;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    min-height: calc(1.2em * 2);
-  }
-
-  .rl-image-tag-slider__price {
-    display: block;
-    font-size: 13px;
-    line-height: 1.3;
-    font-weight: 400;
-    color: #737373;
-    margin-top: 0;
-  }
-
-  /* Brand rail: exactly N tiles visible (desktop), rest horizontal scroll */
-  .rl-image-tag-slider--brand-rail {
-    margin-block: 28px;
-  }
-
-  .rl-image-tag-slider--brand-rail.rl-home-slider-soldes,
-  .rl-image-tag-slider--brand-rail.rl-home-slider-nouveautes {
-    margin-top: 44px;
-    margin-bottom: 16px;
-  }
-
-  .rl-image-tag-slider--brand-rail.rl-home-slider-express-48h,
-  .rl-image-tag-slider--brand-rail.rl-home-slider-livraison-48h {
-    margin-top: 16px;
-    margin-bottom: 28px;
-  }
-
-  @media screen and (max-width: 767.98px) {
-    .rl-image-tag-slider--brand-rail.rl-home-slider-soldes,
-    .rl-image-tag-slider--brand-rail.rl-home-slider-nouveautes {
-      margin-top: 32px;
-      margin-bottom: 12px;
-    }
-
-    .rl-image-tag-slider--brand-rail.rl-home-slider-express-48h,
-    .rl-image-tag-slider--brand-rail.rl-home-slider-livraison-48h {
-      margin-top: 12px;
-      margin-bottom: 20px;
-    }
-  }
-
-  .rl-image-tag-slider--brand-rail .rl-image-tag-slider__base {
-    width: 100%;
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    box-sizing: border-box;
-    padding-left: clamp(24px, 6vw, 128px);
-    padding-right: clamp(24px, 6vw, 128px);
-  }
-
-  @media screen and (min-width: 768px) {
-    .rl-image-tag-slider--brand-rail .rl-image-tag-slider__base {
-      padding-left: clamp(48px, 8vw, 128px);
-      padding-right: clamp(48px, 8vw, 128px);
-    }
-  }
-
-  .rl-image-tag-slider--brand-rail .rl-image-tag-slider__inner {
-    gap: 24px;
-    row-gap: 24px;
-  }
-
-  .rl-image-tag-slider--brand-rail .rl-image-tag-slider__scroller {
-    container-type: inline-size;
-    container-name: rl-brand-rail;
-    min-width: 0;
-    width: 100%;
-    max-width: 100%;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 0;
-  }
-
-  .rl-image-tag-slider--brand-rail .rl-image-tag-slider__track {
-    gap: var(--rl-rail-gap, 16px);
-    min-width: unset;
-    width: max-content;
-  }
-
-  .rl-image-tag-slider--brand-rail .rl-image-tag-slider__item {
-    flex: 0 0 calc((100cqi - var(--rl-rail-gap, 16px)) * 0.66);
-    max-width: calc((100cqi - var(--rl-rail-gap, 16px)) * 0.66);
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
-    box-sizing: border-box;
-  }
-
-  @media screen and (min-width: 750px) {
-    .rl-image-tag-slider--brand-rail .rl-image-tag-slider__item {
-      flex: 0 0
-        calc(
-          (100cqi - (var(--rl-desktop-cols, 4) - 1) * var(--rl-rail-gap, 16px)) /
-            var(--rl-desktop-cols, 4)
-        );
-      max-width: calc(
-        (100cqi - (var(--rl-desktop-cols, 4) - 1) * var(--rl-rail-gap, 16px)) /
-          var(--rl-desktop-cols, 4)
-      );
-    }
-  }
-
-  .rl-image-tag-slider--brand-rail .rl-image-tag-slider__media {
-    aspect-ratio: 4 / 5;
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    background: linear-gradient(180deg, #d8dde4 0%, #9aa3ad 100%);
-  }
-
-  .rl-image-tag-slider--brand-rail .rl-image-tag-slider__media img.rl-deferred-img {
-    object-fit: contain;
-    width: 92%;
-    height: 92%;
-    max-width: 92%;
-    max-height: 92%;
-    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.12));
-  }
-
-  .rl-image-tag-slider--brand-rail .rl-image-tag-slider__label {
-    text-align: center;
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  .rl-image-tag-slider--collection.rl-image-tag-slider--brand-rail .rl-image-tag-slider__media {
-    background: #fff;
-    border: 1px solid rgb(0 0 0 / 8%);
-    border-radius: 0;
-    padding: 8%;
-  }
-
-  .rl-image-tag-slider--collection.rl-image-tag-slider--brand-rail .rl-image-tag-slider__media img.rl-deferred-img {
-    width: 100%;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    filter: none;
-  }
-
-  .rl-image-tag-slider--collection .rl-image-tag-slider__card {
-    gap: 0.4rem;
-    grid-template-rows: auto minmax(calc(13px * 1.25 * 2), auto) auto;
-  }
-
-  .rl-image-tag-slider--collection .rl-image-tag-slider__label {
-    text-align: left;
-    font-size: 13px;
-    line-height: 1.25;
-    font-weight: 500;
-    color: #080808;
-    white-space: normal;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    min-height: calc(13px * 1.25 * 2);
-  }
-
-  .rl-image-tag-slider--collection .rl-image-tag-slider__price {
-    text-align: left;
-    font-weight: 400;
-    color: #737373;
-    align-self: start;
-  }
-
-  .rl-image-tag-slider.rl-pdp-product-slider {
-    margin-block: 0 56px;
-  }
-
-  @media screen and (max-width: 767.98px) {
-    .rl-image-tag-slider.rl-pdp-product-slider--first {
-      padding-top: 24px;
-    }
-
-    .rl-image-tag-slider.rl-pdp-product-slider:not(.rl-pdp-product-slider--first) {
-      margin-block: 0 16px;
-    }
-
-    .shopify-section.section-image-tag-slider.rl-pdp-product-slider:not(.rl-pdp-product-slider--first) + .shopify-section.section-custom-section:has(.rl-pdp-see-also) {
-      margin-top: 0 !important;
-    }
-
-    .shopify-section.section-custom-section:has(.rl-pdp-see-also) > .custom-section > .page-width {
-      padding-inline: 0 !important;
-      max-width: none !important;
-    }
-  }
-
-  .rl-image-tag-slider.rl-pdp-product-slider--first {
-    padding-top: 60px;
-  }
-
-  .rl-image-tag-slider.rl-pdp-product-slider .rl-image-tag-slider__base {
-    padding-left: var(--page-x);
-    padding-right: var(--page-x);
-  }
-
-  .rl-image-tag-slider.rl-pdp-product-slider .rl-image-tag-slider__inner {
-    gap: 16px;
-  }
-
-  .rl-image-tag-slider.rl-pdp-product-slider .rl-image-tag-slider__head--premium .rl-image-tag-slider__heading {
-    font-size: 30px;
-    line-height: 1.1;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-
-  .rl-image-tag-slider.rl-pdp-product-slider .rl-image-tag-slider__label {
-    font-size: 13px;
-    line-height: 17px;
-  }
-
-  .rl-image-tag-slider.rl-pdp-product-slider .rl-image-tag-slider__price {
-    font-size: 13px;
-    line-height: 17px;
-    font-weight: 400;
-    color: #4956ed;
-    display: inline-flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-
-  .rl-image-tag-slider.rl-pdp-product-slider .rl-image-tag-slider__price-from {
-    font-size: 13px;
-    line-height: 17px;
-    font-weight: 400;
-    color: #4d4d4d;
-  }
-
-  /* Portrait variant (4/5 ratio, like product cards) */
-  .rl-image-tag-slider--portrait:not(.rl-image-tag-slider--brand-rail) {
-    margin-top: 80px;
-    margin-bottom: 0;
-  }
-
-  .rl-image-tag-slider--portrait:not(.rl-image-tag-slider--brand-rail) .rl-image-tag-slider__inner {
-    gap: 1rem;
-  }
-
-  .rl-image-tag-slider--portrait:not(.rl-image-tag-slider--brand-rail) .rl-image-tag-slider__item {
-    flex: 0 0 clamp(140px, 20vw, 200px);
-  }
-
-  .rl-image-tag-slider--portrait:not(.rl-image-tag-slider--brand-rail) .rl-image-tag-slider__media {
-    aspect-ratio: 4 / 5;
-    padding: 0;
-    border: 1px solid rgb(0 0 0 / 8%);
-    background: #fff;
-    border-radius: 0;
-  }
-
-  .rl-image-tag-slider--portrait:not(.rl-image-tag-slider--brand-rail) .rl-image-tag-slider__media img.rl-deferred-img {
-    object-fit: contain;
-    width: 100%;
-    height: 100%;
-  }
-
-  .rl-image-tag-slider--portrait:not(.rl-image-tag-slider--brand-rail) .rl-image-tag-slider__placeholder {
-    background: linear-gradient(150deg, #e8e8e8 0%, #d8d8d8 100%);
-  }
-
-  .rl-image-tag-slider--portrait:not(.rl-image-tag-slider--brand-rail) .rl-image-tag-slider__label {
-    font-size: 13px;
-    font-weight: 500;
-  }
-
-  @media screen and (min-width: 768px) {
-    .rl-image-tag-slider:not(.rl-image-tag-slider--brand-rail):not(.rl-image-tag-slider--home-strip)
-      .rl-image-tag-slider__base {
-      padding-left: 48px;
-      padding-right: 48px;
-    }
-
-    .rl-image-tag-slider:not(.rl-image-tag-slider--home-strip):not(.rl-image-tag-slider--brand-rail)
-      .rl-image-tag-slider__track {
-      gap: 0.5rem;
-    }
-
-    .rl-image-tag-slider:not(.rl-image-tag-slider--home-strip):not(.rl-image-tag-slider--brand-rail)
-      .rl-image-tag-slider__item {
-      flex-basis: clamp(132px, 14vw, 200px);
-    }
-
-    .rl-image-tag-slider--portrait:not(.rl-image-tag-slider--brand-rail):not(.rl-image-tag-slider--home-strip)
-      .rl-image-tag-slider__item {
-      flex-basis: clamp(150px, 14vw, 196px);
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -1306,22 +592,6 @@
       "max": 24,
       "step": 1,
       "default": 10
-    },
-    {
-      "type": "collection",
-      "id": "exclude_collection",
-      "label": "Exclude products from collection",
-      "info": "Skip products that also belong to this collection (avoids duplicate shoes across home rails)."
-    },
-    {
-      "type": "range",
-      "id": "rotate_every_days",
-      "label": "Auto-rotate every N days",
-      "info": "0 = off. Shifts which products appear so rails don’t stay frozen for months.",
-      "min": 0,
-      "max": 14,
-      "step": 1,
-      "default": 0
     },
     {
       "type": "select",

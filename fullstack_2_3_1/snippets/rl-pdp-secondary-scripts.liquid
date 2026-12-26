@@ -1,0 +1,42 @@
+{%- comment -%}
+  PDP scripts non bloquants : modal taille, bundle, tracking upsell.
+  Chargés au premier intent (clic clavier sur formulaire / taille) ou idle ~3.5s max.
+{%- endcomment -%}
+<script>
+  (function () {
+    if (window.__rlPdpSecondaryLoaded) return;
+    var urls = [
+      {{ 'product-size-selection-modal.js' | asset_url | json }},
+      {{ 'ultimate-bundle-pdp.js' | asset_url | json }},
+      {{ 'rs-upsell-carousel-tracking.js' | asset_url | json }},
+    ];
+    function load() {
+      if (window.__rlPdpSecondaryLoaded) return;
+      window.__rlPdpSecondaryLoaded = true;
+      urls.forEach(function (u) {
+        var s = document.createElement('script');
+        s.src = u;
+        s.defer = true;
+        document.head.appendChild(s);
+      });
+    }
+    function onIntent(ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (
+        t.closest(
+          'product-form, .product-form, [data-rs-size], [data-size-modal], .rs-size-modal, [data-open-size-modal], .product-section__product-info'
+        )
+      ) {
+        load();
+      }
+    }
+    document.addEventListener('pointerdown', onIntent, { capture: true, passive: true });
+    document.addEventListener('keydown', onIntent, { capture: true, passive: true });
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(load, { timeout: 3500 });
+    } else {
+      setTimeout(load, 3500);
+    }
+  })();
+</script>

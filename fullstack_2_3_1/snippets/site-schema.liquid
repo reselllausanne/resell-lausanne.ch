@@ -6,7 +6,7 @@
   "name": {{ shop.name | json }},
   "url": {{ schema_root | json }},
   "logo": {{ schema_logo_url | json }},
-  "description": "Resell Lausanne — boutique suisse spécialisée dans les sneakers, streetwear et collectibles authentiques. Plus de 20 000 références, livraison en Suisse et en Europe.",
+  "description": "Resell Lausanne — boutique en ligne suisse (Lausanne) de sneakers, streetwear et collectibles authentiques. Authenticité vérifiée paire par paire, livraison en Suisse et en Europe, retour sous 14 jours.",
   "foundingDate": "2020",
   "address": {
     "@type": "PostalAddress",
@@ -42,7 +42,7 @@
       Hardcoded entity URLs for GEO/AEO — no theme-editor action required.
       Settings social_* links are merged in when present (deduped).
     endcomment
-    assign org_same_as = 'https://www.instagram.com/resell_lausanne/||https://www.trustpilot.com/review/resell-lausanne.ch||https://judge.me/reviews/stores/www.resell-lausanne.ch||https://g.page/r/CeYZofa-lMfJEAI/review||https://www.resell-lausanne.ch'
+    assign org_same_as = 'https://www.instagram.com/resell_lausanne/||https://www.trustpilot.com/review/resell-lausanne.ch||https://judge.me/reviews/stores/www.resell-lausanne.ch||https://g.page/r/CeYZofa-lMfJEAI/review||https://www.tiktok.com/@resell_lausanne||https://www.resell-lausanne.ch'
     if settings.social_instagram_link != blank
       assign org_same_as = org_same_as | append: '||' | append: settings.social_instagram_link
     endif
@@ -54,6 +54,13 @@
     endif
     if settings.social_tiktok_link != blank
       assign org_same_as = org_same_as | append: '||' | append: settings.social_tiktok_link
+    endif
+    comment
+      The theme's real setting id is `tiktok_url` (settings_schema.json). It has no default, so it is safe to read.
+      facebook_url / youtube_url / linkedin_url are NOT read: their defaults point to the theme vendor's profiles.
+    endcomment
+    if settings.tiktok_url != blank
+      assign org_same_as = org_same_as | append: '||' | append: settings.tiktok_url
     endif
     if settings.social_youtube_link != blank
       assign org_same_as = org_same_as | append: '||' | append: settings.social_youtube_link
@@ -104,55 +111,15 @@
   "applicableCountry": "CH",
   "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
   "merchantReturnDays": 14,
-  "returnPolicyUrl": {{ schema_returns_policy_url | json }},
+  "merchantReturnLink": {{ schema_returns_policy_url | json }},
   "returnMethod": "https://schema.org/ReturnByMail",
-  "refundType": "https://schema.org/StoreCreditRefund",
-  "itemCondition": "https://schema.org/NewCondition"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": {{ schema_lb_id | json }},
-  "name": {{ shop.name | json }},
-  "url": {{ schema_root | json }},
-  "image": {{ schema_logo_url | json }},
-  "description": "Resell Lausanne — boutique suisse spécialisée dans les sneakers, streetwear et collectibles authentiques. Plus de 20 000 références, livraison en Suisse et en Europe.",
-  "priceRange": "$$",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": {{ schema_business_street | json }},
-    "addressLocality": {{ schema_business_city | json }},
-    "postalCode": {{ schema_business_zip | json }},
-    "addressRegion": {{ schema_business_region | json }},
-    "addressCountry": {{ schema_business_country | json }}
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": {{ schema_business_lat | json }},
-    "longitude": {{ schema_business_lng | json }}
-  },
-  "openingHoursSpecification": [
-    {%- for day in schema_open_days -%}
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": {{ day | json }},
-        "opens": {{ schema_opens | json }},
-        "closes": {{ schema_closes | json }}
-      }{%- unless forloop.last -%},{%- endunless -%}
-    {%- endfor -%}
+  "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+  "restockingFee": 5,
+  "refundType": [
+    "https://schema.org/FullRefund",
+    "https://schema.org/StoreCreditRefund"
   ],
-  "parentOrganization": {
-    "@type": "Organization",
-    "@id": {{ schema_org_id | json }}
-  },
-  "hasMerchantReturnPolicy": {
-    "@id": {{ schema_return_policy_id | json }}
-  }
-  {%- comment -%}
-    aggregateRating removed — Judge.me owns review/rating structured data.
-  {%- endcomment -%}
+  "itemCondition": "https://schema.org/NewCondition"
 }
 </script>
 <script type="application/ld+json">

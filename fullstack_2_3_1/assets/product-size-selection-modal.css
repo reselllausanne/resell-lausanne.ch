@@ -635,6 +635,11 @@ body.rs-size-modal-open {
   flex-shrink: 0;
 }
 
+.rs-size-modal__free-shipping-note--cart {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
 .rs-size-modal__cart-delivery-options {
   margin-bottom: 14px;
 }
@@ -739,7 +744,7 @@ body.rs-size-modal-open {
   .rs-size-modal__close-fab {
     width: 62px;
     height: 62px;
-    margin-top: 10px;
+    margin-top: 14px;
   }
 
   .rs-size-modal__size-card {
@@ -844,8 +849,7 @@ body.rs-size-modal-open {
 
   .rs-size-modal__close-fab {
     flex-shrink: 0;
-    /* Tighter to Continuer → panel gains height for upsells (WTN-style). */
-    margin-top: 14px;
+    margin-top: 35px;
   }
 }
 
@@ -881,7 +885,7 @@ body.rs-size-modal-open {
   }
 
   .rs-size-modal__close-fab {
-    margin-top: 10px;
+    margin-top: 14px;
   }
 
   .rs-size-modal__size-card {
@@ -961,8 +965,6 @@ variant-picker.rs-size-modal-source-picker .rs-size-modal__native-size > .select
 
 .rs-size-modal__cart-inner {
   --rs-cart-inner-pad: 18px;
-  display: flex;
-  flex-direction: column;
   min-height: 0;
   overflow-y: auto;
   /* Vertical only: `overflow-y: auto` alone would resolve overflow-x to auto
@@ -1108,191 +1110,31 @@ variant-picker.rs-size-modal-source-picker .rs-size-modal__native-size > .select
 
 .rs-size-modal__cart-delivery-picto {
   display: block;
+  width: 50px;
   height: 26px;
   object-fit: contain;
-}
-
-.rs-size-modal__cart-delivery-picto--48h {
-  width: 50px;
-}
-
-.rs-size-modal__cart-delivery-picto--express {
-  width: 76px;
 }
 
 .rs-size-modal__cart-delivery-picto[hidden] {
   display: none !important;
 }
 
-.rs-size-modal__cart-delivery-badge[hidden],
 .rs-size-modal__cart-delivery-badge.is-48h {
   display: none !important;
-}
-
-/* Same slot as the old free-shipping note — size view + cart view.
-   Scoped to .rs-size-modal so it outranks .rs-trust-badge, which is loaded later. */
-.rs-size-modal .rs-size-modal__trust-banner {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 0 0 10px;
-  padding: 8px 10px;
-  border-radius: 6px;
-  background: rgb(247 249 252);
-}
-
-.rs-size-modal__cart-view .rs-size-modal__trust-banner {
-  margin-bottom: 14px;
-}
-
-.rs-size-modal .rs-size-modal__trust-banner .rs-trust-badge__sub {
-  white-space: nowrap;
-}
-
-/* Ultimate bundle = same carousel card as other upsells */
-[data-rs-modal-cart-upsells] > .rs-size-modal__cart-upsell--ultimate-bundle[hidden] {
-  display: none !important;
-}
-
-[data-rs-modal-cart-upsells] > .rs-size-modal__cart-upsell--ultimate-bundle {
-  /* Wider than socks cards so title fits one line and info reaches +. */
-  width: min(100%, 320px);
-  max-width: none;
-  padding: 10px;
-  position: relative;
-  animation: rs-ub-card-glow 2.4s ease-in-out infinite;
-}
-
-.rs-size-modal__cart-upsell--ultimate-bundle .rs-size-modal__cart-upsell-row {
-  gap: 8px;
-  align-items: center;
-  min-height: 96px;
-}
-
-.rs-size-modal__cart-upsell--ultimate-bundle .rs-size-modal__cart-upsell-media {
-  width: 88px;
-  height: 88px;
-  border-radius: 4px;
-}
-
-.rs-size-modal__cart-upsell--ultimate-bundle .rs-size-modal__cart-upsell-title {
-  display: block;
-  -webkit-line-clamp: unset;
-  -webkit-box-orient: unset;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  letter-spacing: -0.02em;
-}
-
-.rs-size-modal__cart-upsell--ultimate-bundle .rs-size-modal__cart-upsell-select {
-  align-self: stretch;
-  width: 100%;
-  max-width: none;
-  box-sizing: border-box;
-}
-
-.rs-size-modal__cart-upsell--ultimate-bundle .rs-size-modal__cart-upsell-row:not(.is-added) .rs-size-modal__cart-upsell-add {
-  animation: rs-upsell-pulse 1.8s ease-in-out infinite;
-}
-
-.rs-size-modal__cart-upsell--ultimate-bundle .rs-size-modal__cart-upsell-price {
-  display: inline-flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.rs-size-modal__ultimate-bundle-compare {
-  font-size: 11px;
-  font-weight: 500;
-  color: rgb(130 130 130);
-  text-decoration: line-through;
-}
-
-.rs-size-modal__cart-upsell--ultimate-bundle .rs-size-modal__cart-upsell-sub {
-  color: rgb(22 124 71);
-  font-weight: 600;
-}
-
-.rs-size-modal__cart-upsell--colorway .rs-size-modal__cart-upsell-price {
-  display: inline-flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.rs-size-modal__cart-upsell-compare {
-  font-size: 11px;
-  font-weight: 500;
-  color: rgb(130 130 130);
-  text-decoration: line-through;
-}
-
-.rs-size-modal__cart-upsell-discount {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: rgb(8 8 8);
-  color: rgb(255 255 255);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
-}
-
-.rs-size-modal__ultimate-bundle-limited {
-  margin: 4px 0 0;
-  padding: 0 2px;
-  color: rgb(8 8 8);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.rs-size-modal__ultimate-bundle-limited-count {
-  color: rgb(176 27 27);
-  font-variant-numeric: tabular-nums;
-}
-
-@keyframes rs-ub-card-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(8, 8, 8, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 0 3px rgba(8, 8, 8, 0.14), 0 0 12px rgba(8, 8, 8, 0.12);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-rs-modal-cart-upsells] > .rs-size-modal__cart-upsell--ultimate-bundle,
-  .rs-size-modal__cart-upsell--ultimate-bundle .rs-size-modal__cart-upsell-row:not(.is-added) .rs-size-modal__cart-upsell-add {
-    animation: none;
-  }
 }
 
 /* Cart upsell */
 
 .rs-size-modal__cart-upsell-list {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-  margin: 12px calc(-1 * var(--rs-cart-inner-pad, 18px)) 0;
-  padding: 12px var(--rs-cart-inner-pad, 18px) 4px;
+  margin: 14px calc(-1 * var(--rs-cart-inner-pad, 18px)) 0;
+  padding: 14px var(--rs-cart-inner-pad, 18px);
   background: rgb(247 249 252);
 }
 
 .rs-size-modal__cart-upsell-heading {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: rgb(8 8 8);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -1304,58 +1146,8 @@ variant-picker.rs-size-modal-source-picker .rs-size-modal__native-size > .select
   border: 0;
 }
 
-/* Offers scroll sideways so extra suggestions never grow the cart view. */
-[data-rs-modal-cart-upsells] {
-  display: flex;
-  gap: 8px;
-  margin: 0 calc(-1 * var(--rs-cart-inner-pad, 18px));
-  padding: 0 var(--rs-cart-inner-pad, 18px);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  /* Without this the snap aligns the first card to the raw container edge and
-     eats the rail's left padding. */
-  scroll-padding-left: var(--rs-cart-inner-pad, 18px);
-  scrollbar-width: none;
-}
-
-[data-rs-modal-cart-upsells]::-webkit-scrollbar {
-  display: none;
-}
-
-[data-rs-modal-cart-upsells][hidden] {
-  display: none;
-}
-
-[data-rs-modal-cart-upsells] .rs-size-modal__cart-upsell {
-  flex: 0 0 auto;
-  /* Partial next card signals more offers without a scrollbar. */
-  width: clamp(200px, 78%, 264px);
-  padding: 6px 8px;
-  border: 1px solid rgb(228 232 237);
-  border-radius: 8px;
-  background: rgb(255 255 255);
-  scroll-snap-align: start;
-}
-
-[data-rs-modal-cart-upsells] .rs-size-modal__cart-upsell-row {
-  min-height: 44px;
-  padding: 0;
-}
-
-[data-rs-modal-cart-upsells] .rs-size-modal__cart-upsell-media {
-  width: 36px;
-  height: 36px;
-}
-
-[data-rs-modal-cart-upsells] .rs-size-modal__cart-upsell-title {
-  font-size: 12px;
-}
-
-.rs-size-modal__cart-upsell--protection {
-  /* Sit with Continuer: soak free height so carousel↔protection breathes. */
-  margin-top: auto;
-  padding-top: 18px;
+.rs-size-modal__cart-upsell + .rs-size-modal__cart-upsell {
+  margin-top: 4px;
 }
 
 .rs-size-modal__cart-upsell-row {
@@ -1608,7 +1400,10 @@ variant-picker.rs-size-modal-source-picker .rs-size-modal__native-size > .select
 
 .rs-size-modal__cart-footer {
   flex-shrink: 0;
-  padding: 12px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 18px;
   border-top: 1px solid rgb(238 238 238);
   background: rgb(255 255 255);
 }
@@ -1617,26 +1412,47 @@ variant-picker.rs-size-modal-source-picker .rs-size-modal__native-size > .select
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   width: 100%;
-  min-height: 48px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
   text-decoration: none;
+  text-align: center;
   cursor: pointer;
-  transition: opacity 0.15s ease, background 0.15s ease;
-  border: 1px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  border: 1.5px solid transparent;
 }
 
 .rs-size-modal__cart-cta--primary {
-  background: rgb(8 8 8);
+  background: rgb(0 0 0);
   color: rgb(255 255 255);
-  border-color: rgb(8 8 8);
+  border-color: rgb(0 0 0);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
 }
 
 .rs-size-modal__cart-cta--primary:hover {
-  opacity: 0.9;
+  background: rgb(28 28 28);
+  border-color: rgb(28 28 28);
+  transform: translateY(-1px);
+}
+
+.rs-size-modal__cart-cta--primary:active {
+  transform: translateY(0);
+}
+
+.rs-size-modal__cart-cta--secondary {
+  background: rgb(255 255 255);
+  color: rgb(0 0 0);
+  border-color: rgb(0 0 0);
+}
+
+.rs-size-modal__cart-cta--secondary:hover {
+  background: rgb(245 245 245);
 }
 
 @media (max-width: 749px) {
@@ -1646,6 +1462,34 @@ variant-picker.rs-size-modal-source-picker .rs-size-modal__native-size > .select
   }
 
   .rs-size-modal__cart-footer {
-    padding: 10px 16px 12px;
+    gap: 8px;
+    padding: 14px 16px 16px;
   }
+
+  .rs-size-modal__cart-cta {
+    min-height: 50px;
+    font-size: 13.5px;
+  }
+}
+
+/* Trustpilot badge in size + cart view (same slot as old free-shipping note).
+   Scoped to .rs-size-modal so it outranks .rs-trust-badge loaded later. */
+.rs-size-modal .rs-size-modal__trust-banner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgb(247 249 252);
+}
+
+.rs-size-modal__cart-view .rs-size-modal__trust-banner {
+  margin-bottom: 14px;
+}
+
+.rs-size-modal .rs-size-modal__trust-banner .rs-trust-badge__sub {
+  white-space: nowrap;
 }

@@ -4,11 +4,15 @@
   Output: collection handle string, or blank.
 
   Skips merchandising / catch-all buckets so a more specific collection wins.
+  Gender and catch-all clothing buckets are read last: at equal depth the brand or model collection wins
+  (a Supreme shirt is « Streetwear / Supreme », not « Sneakers Homme »).
 {% endcomment %}
 {% liquid
-  assign best_depth = 0
   assign best_handle = ''
+  assign rl_breadcrumb_candidates = ''
   assign skip_merch = 'all,frontpage,express-delivery,nouveautes,soldes,soldes-48h,liquidation,archive' | split: ','
+  assign rl_late_buckets = 'homme,femme,enfant,vetements' | split: ','
+  assign rl_breadcrumb_late = ''
 
   for coll in product.collections
     assign lookup_handle = coll.handle | default: '' | strip | handleize
@@ -38,20 +42,31 @@
         assign lookup_handle = 'vetement-travis'
     endcase
 
+    assign is_late = false
+    for late_h in rl_late_buckets
+      if lookup_handle == late_h
+        assign is_late = true
+        break
+      endif
+    endfor
+    if is_late
+      assign rl_breadcrumb_late = rl_breadcrumb_late | append: lookup_handle | append: '|'
+      continue
+    endif
+
+    assign rl_breadcrumb_candidates = rl_breadcrumb_candidates | append: lookup_handle | append: '|'
+  endfor
+  assign rl_breadcrumb_candidates = rl_breadcrumb_candidates | append: rl_breadcrumb_late
+
+  if rl_breadcrumb_candidates != blank
     capture taxonomy_payload
-      render 'breadcrumb-taxonomy-map', primary_collection_handle: lookup_handle
+      render 'breadcrumb-taxonomy-map', candidate_handles: rl_breadcrumb_candidates
     endcapture
     assign taxonomy_payload = taxonomy_payload | strip
-
     if taxonomy_payload contains '###'
-      assign taxonomy_labels_path = taxonomy_payload | split: '###' | first | strip
-      assign taxonomy_depth = taxonomy_labels_path | split: '|' | size
-      if taxonomy_depth > best_depth
-        assign best_depth = taxonomy_depth
-        assign best_handle = lookup_handle
-      endif
+      assign best_handle = taxonomy_payload | split: '###' | last | split: '|' | last | strip
     endif
-  endfor
+  endif
 
   if best_handle == blank
     assign infer_vendor_handle = product.vendor | handleize

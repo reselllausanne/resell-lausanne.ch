@@ -23,6 +23,7 @@
   assign label_shoes = 'Chaussures'
   assign label_collectibles = 'Collectibles'
   assign label_express_delivery = 'Livraison express'
+  assign label_48h = 'Livraison 48h'
   assign label_nouveautes = 'Les Nouveautés'
   assign label_categories = 'Catégories'
   assign label_collabs = 'Les Meilleures Collaborations'
@@ -73,6 +74,7 @@
     assign label_shoes = 'Schuhe'
     assign label_collectibles = 'Collectibles'
     assign label_express_delivery = 'Expresslieferung'
+    assign label_48h = 'Lieferung in 48 Std.'
     assign label_nouveautes = 'Neuheiten'
     assign label_categories = 'Kategorien'
     assign label_collabs = 'Die besten Kollaborationen'
@@ -122,6 +124,7 @@
     assign label_shoes = 'Shoes'
     assign label_collectibles = 'Collectibles'
     assign label_express_delivery = 'Express delivery'
+    assign label_48h = '48h delivery'
     assign label_nouveautes = 'New arrivals'
     assign label_categories = 'Categories'
     assign label_collabs = 'Best collaborations'
@@ -191,16 +194,17 @@
     assign rl_menu_url_vetements = '/collections/vetements'
   endif
 
-  assign rl_menu_sales_handle = 'soldes-48h'
-  if collections[rl_menu_sales_handle] == blank
-    assign rl_menu_sales_handle = 'soldes'
+  # The sale page: black-friday until its address becomes soldes.
+  assign rl_menu_sales_handle = 'soldes'
+  if collections['black-friday'] != blank
+    assign rl_menu_sales_handle = 'black-friday'
   endif
 
   assign rl_menu_col_sales = collections[rl_menu_sales_handle]
   if rl_menu_col_sales != blank
     assign rl_menu_url_sales = rl_menu_col_sales.url
   else
-    assign rl_menu_url_sales = routes.root_url | append: 'collections/soldes-48h'
+    assign rl_menu_url_sales = routes.root_url | append: 'collections/soldes' | replace: '//', '/'
   endif
 
   assign rl_menu_col_nouveautes = collections['nouveautes']
@@ -312,7 +316,7 @@
 
 {% if _show_root %}
 <section class="header__mobile-menu-panel is-active" data-panel-id="root" data-panel-depth="0" aria-hidden="false">
-  {% render 'drawer-menu-panel-hero', show_hero: show_top_image, hero_filename: root_hero_filename, title: drawer_menu_title %}
+  {% render 'drawer-menu-panel-hero', show_hero: show_top_image, hero_filename: root_hero_filename, title: drawer_menu_title, defer_until_intent: true %}
   <div class="header__mobile-menu-panel-header">
     <p class="header__mobile-menu-panel-title">{{ drawer_menu_title }}</p>
     <a class="header__mobile-menu-panel-link" href="{{ view_all_url | default: '/collections/toutes-nos-paires' }}">{{ drawer_view_all }}</a>
@@ -323,6 +327,13 @@
       <span class="header__mobile-menu-link-main">
         {% render 'drawer-menu-collection-image', handle: rl_menu_sales_handle, alt: label_sales, wrap_modifier: 'is-badge-image' %}
         <span class="header__mobile-menu-link-text">{{ label_sales }}</span>
+      </span>
+    </a>
+
+    <a href="{{ routes.root_url | append: '/collections/livraison-48h' | replace: '//', '/' }}" class="header__mobile-menu-link">
+      <span class="header__mobile-menu-link-main">
+        {% render 'drawer-menu-collection-image', handle: 'livraison-48h', alt: label_48h, wrap_modifier: 'is-badge-image' %}
+        <span class="header__mobile-menu-link-text">{{ label_48h }}</span>
       </span>
     </a>
 
@@ -388,6 +399,29 @@
       <span class="header__mobile-menu-link-main">
         {% render 'drawer-menu-collection-image', handle: 'express-delivery', alt: 'Livraison express', wrap_modifier: 'is-badge-image' %}
         <span class="header__mobile-menu-link-text">{{ label_express_delivery }}</span>
+      </span>
+    </a>
+
+    {%- liquid
+      assign rl_menu_blog = blogs['news']
+      if rl_menu_blog != blank
+        assign rl_menu_url_blog = rl_menu_blog.url
+        assign rl_menu_blog_img = rl_menu_blog.articles.first.image
+      else
+        assign rl_menu_url_blog = routes.root_url | append: '/blogs/news' | replace: '//', '/'
+        assign rl_menu_blog_img = blank
+      endif
+    -%}
+    <a href="{{ rl_menu_url_blog }}" class="header__mobile-menu-link">
+      <span class="header__mobile-menu-link-main">
+        <span class="header__mobile-menu-link-image-wrap is-badge-image">
+          {%- if rl_menu_blog_img != blank -%}
+            {% render 'drawer-menu-thumb-img', image: rl_menu_blog_img, alt: 'Blog', loading: 'lazy' %}
+          {%- else -%}
+            <span class="header__mobile-menu-link-placeholder">BL</span>
+          {%- endif -%}
+        </span>
+        <span class="header__mobile-menu-link-text">Blog</span>
       </span>
     </a>
 

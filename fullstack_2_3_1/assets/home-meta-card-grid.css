@@ -31,7 +31,8 @@
   position: relative;
   display: block;
   overflow: hidden;
-  color: #fff;
+  color: #080808;
+  background: #f4f4f4;
   text-decoration: none;
   isolation: isolate;
   min-height: 220px;
@@ -50,8 +51,14 @@
   height: 100%;
 }
 
+.rl-meta-grid__media {
+  inset: 16px 16px 72px;
+  width: auto;
+  height: auto;
+}
+
 .rl-meta-grid__media img {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   display: block;
   transform: scale(1);
@@ -72,7 +79,7 @@
   align-items: flex-start;
   gap: 0.2rem;
   padding: 1.1rem 1.15rem;
-  background: linear-gradient(to top, rgb(0 0 0 / 62%) 0%, rgb(0 0 0 / 0%) 55%);
+  background: none;
   pointer-events: none;
 }
 
@@ -97,7 +104,7 @@
 }
 
 .rl-meta-grid__card:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #080808;
   outline-offset: 3px;
 }
 

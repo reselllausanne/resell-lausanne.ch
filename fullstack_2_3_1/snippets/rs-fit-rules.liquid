@@ -1,0 +1,136 @@
+{%- doc -%}
+  Fit/size advice derived from the brand+model rules of the size guide
+  (resell-size-guide-brand-text-*.liquid). Outputs plain text in the current
+  locale, or nothing when no rule matches. Never outputs a default.
+
+  Match is on product.handle + product.vendor (stable across locales).
+
+  @param {product} product
+{%- enddoc -%}
+{%- liquid
+  assign f_h = product.handle | downcase
+  assign f_v = product.vendor | downcase
+  assign f_code = ''
+
+  if f_h contains 'yeezy'
+    if f_h contains 'slide' or f_h contains 'foam'
+      assign f_code = 'vsmall'
+    elsif f_h contains '350' or f_h contains '500'
+      assign f_code = 'small'
+    elsif f_h contains '700'
+      assign f_code = 'true'
+    endif
+  elsif f_h contains 'jordan'
+    assign f_code = 'true'
+  elsif f_v contains 'nike'
+    if f_h contains 'air-force-1'
+      assign f_code = 'large'
+    elsif f_h contains 'blazer'
+      assign f_code = 'small'
+    elsif f_h contains 'dunk' or f_h contains 'air-max'
+      assign f_code = 'true'
+    endif
+  elsif f_v contains 'adidas'
+    if f_h contains 'superstar'
+      assign f_code = 'large'
+    elsif f_h contains 'stan-smith'
+      assign f_code = 'slightly_large'
+    elsif f_h contains 'samba' or f_h contains 'gazelle' or f_h contains 'forum'
+      assign f_code = 'true'
+    endif
+  elsif f_v contains 'new balance'
+    if f_h contains '550' or f_h contains '530' or f_h contains '2002r'
+      assign f_code = 'true'
+    endif
+  elsif f_v contains 'asics'
+    if f_h contains 'kayano' or f_h contains 'nimbus'
+      assign f_code = 'small'
+    elsif f_h contains 'gel-lyte' or f_h contains 'japan-s'
+      assign f_code = 'true'
+    endif
+  elsif f_v contains 'converse'
+    if f_h contains 'chuck-70' or f_h contains 'all-star-70'
+      assign f_code = 'slightly_large'
+    elsif f_h contains 'chuck-taylor'
+      assign f_code = 'large'
+    elsif f_h contains 'one-star' or f_h contains 'run-star'
+      assign f_code = 'true'
+    endif
+  elsif f_v contains 'salomon'
+    if f_h contains 'xt-6' or f_h contains 'xt-4'
+      assign f_code = 'true'
+    endif
+  elsif f_v contains 'puma'
+    if f_h contains 'speedcat'
+      assign f_code = 'slightly_small'
+    elsif f_h contains 'rs-x'
+      assign f_code = 'true'
+    endif
+  elsif f_v contains 'veja'
+    if f_h contains 'esplar'
+      assign f_code = 'large'
+    elsif f_h contains 'v-10' or f_h contains 'v-12' or f_h contains 'campo'
+      assign f_code = 'slightly_large'
+    endif
+  elsif f_v contains 'ugg'
+    if f_h contains 'tasman' or f_h contains 'ultra-mini'
+      assign f_code = 'true'
+    endif
+  elsif f_v contains 'saucony'
+    if f_h contains 'jazz' or f_h contains 'shadow' or f_h contains 'grid'
+      assign f_code = 'true'
+    endif
+  endif
+
+  assign f_locale = request.locale.iso_code | default: 'fr' | downcase | split: '-' | first
+  assign f_text = ''
+  if f_code != ''
+    if f_locale == 'de'
+      case f_code
+        when 'true'
+          assign f_text = 'Dieses Modell fällt normal aus — nehmen Sie Ihre übliche Größe.'
+        when 'slightly_large'
+          assign f_text = 'Dieses Modell fällt etwas groß aus — eine halbe Größe kleiner ist möglich.'
+        when 'large'
+          assign f_text = 'Dieses Modell fällt groß aus — oft wird eine halbe Größe kleiner empfohlen.'
+        when 'slightly_small'
+          assign f_text = 'Dieses Modell fällt etwas klein aus — nehmen Sie eine halbe Größe größer.'
+        when 'small'
+          assign f_text = 'Dieses Modell fällt klein aus — nehmen Sie eine halbe Größe größer.'
+        when 'vsmall'
+          assign f_text = 'Dieses Modell fällt sehr klein aus — nehmen Sie mindestens eine ganze Größe größer.'
+      endcase
+    elsif f_locale == 'fr'
+      case f_code
+        when 'true'
+          assign f_text = 'Ce modèle taille normalement — prenez votre pointure habituelle.'
+        when 'slightly_large'
+          assign f_text = 'Ce modèle taille légèrement grand — une demi-pointure en dessous est possible.'
+        when 'large'
+          assign f_text = 'Ce modèle taille grand — une demi-pointure en dessous est souvent conseillée.'
+        when 'slightly_small'
+          assign f_text = 'Ce modèle taille légèrement petit — prenez une demi-pointure au-dessus.'
+        when 'small'
+          assign f_text = 'Ce modèle taille petit — prenez une demi-pointure au-dessus.'
+        when 'vsmall'
+          assign f_text = 'Ce modèle taille très petit — prenez au moins une pointure au-dessus.'
+      endcase
+    else
+      case f_code
+        when 'true'
+          assign f_text = 'This model fits true to size — take your usual size.'
+        when 'slightly_large'
+          assign f_text = 'This model runs slightly large — you can go down half a size.'
+        when 'large'
+          assign f_text = 'This model runs large — half a size down is often recommended.'
+        when 'slightly_small'
+          assign f_text = 'This model runs slightly small — go up half a size.'
+        when 'small'
+          assign f_text = 'This model runs small — go up half a size.'
+        when 'vsmall'
+          assign f_text = 'This model runs very small — go up at least one full size.'
+      endcase
+    endif
+  endif
+-%}
+{{- f_text -}}

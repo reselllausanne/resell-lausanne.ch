@@ -32,6 +32,28 @@
     assign products_per_page_effective = 28
   endif
 
+  # Sale pages (soldes, 48h): when a size is chosen, show only pairs whose chosen
+  # size itself is on offer (discounted / 48h), not every pair that has that size.
+  capture rl_sale_params
+    render 'plp-sale-active-params', collection: collection
+  endcapture
+  assign rl_sale_parts = rl_sale_params | strip | split: '==='
+  assign rl_sale_mode = rl_sale_parts | first | default: '' | strip
+  assign rl_sale_sizes = rl_sale_parts | slice: 1, 1 | first | default: '' | strip
+  assign rl_sale_genders = rl_sale_parts | slice: 2, 1 | first | default: '' | strip
+  assign rl_sale_gate = false
+  # The sale page itself (soldes) uses its own size row built from real offers
+  # (Shopify's size filter only sees products whose option is named "Size").
+  assign rl_sale_page = false
+  if col_handle == 'soldes' or col_handle == 'black-friday'
+    assign rl_sale_page = true
+    assign products_per_page_effective = 250
+  endif
+  if rl_sale_page == false and rl_sale_mode != blank and rl_sale_sizes != blank
+    assign rl_sale_gate = true
+    assign products_per_page_effective = 250
+  endif
+
   assign brand_strip_qs = ''
   assign raw_query_string = request.query_string | default: '' | downcase
   if raw_query_string contains 'brand_strip=other'
@@ -180,6 +202,32 @@
     {% else %}
       {% paginate collection.products by products_per_page_effective %}
         {% render 'collection-plp-itemlist-schema', collection: collection, paginate: paginate %}
+        {%- liquid
+          assign rl_count_display = paginate.items
+          assign rl_gate_ids = ','
+          if rl_sale_gate
+            assign rl_gate_count = 0
+            for product in collection.products
+              unless product.available
+                continue
+              endunless
+              capture rl_media_ok
+                render 'rs-product-has-real-media', product: product
+              endcapture
+              if rl_media_ok == blank
+                continue
+              endif
+              capture rl_gate_ok
+                render 'plp-sale-size-gate', product: product, sale_mode: rl_sale_mode, sale_active_sizes: rl_sale_sizes, sale_active_genders: rl_sale_genders
+              endcapture
+              if rl_gate_ok != blank
+                assign rl_gate_ids = rl_gate_ids | append: product.id | append: ','
+                assign rl_gate_count = rl_gate_count | plus: 1
+              endif
+            endfor
+            assign rl_count_display = rl_gate_count
+          endif
+        -%}
         <div class="main-collection__filterable-grid">
           <div class="main-collection__filters-container">
             <div class="main-collection__toolbar-sheet">
@@ -203,19 +251,39 @@
               <div class="main-collection__filters-toggle-bar main-collection__filters-toggle-bar--with-actions">
                 <div class="main-collection__filters-toggle-start">
                   <span class="main-collection__result-count" role="status" data-commerce-result-count>
-                    {{ 'collections.results_count' | t: count: paginate.items }}
+                    {{ 'collections.results_count' | t: count: rl_count_display }}
                   </span>
                 </div>
                 <div class="main-collection__filters-toggle-actions">
                   {% content_for 'block', type: 'filters-and-sort', id: 'filters' %}
                 </div>
               </div>
+              {% render 'plp-applied-filters', filters_source: collection %}
             </div>
           </div>
 
           {% render 'collection-plp-featured-rail', collection: collection, section: section %}
 
+
           <div class="main-collection__product-grid-wrap" data-ref="main-collection-products">
+            {%- if rl_sale_page -%}
+              {%- liquid
+                assign rl_loc = request.locale.iso_code | default: 'fr' | downcase | split: '-' | first
+                assign rl_size_label = 'Pointure'
+                assign rl_all_label = 'Toutes'
+                if rl_loc == 'de'
+                  assign rl_size_label = 'Größe'
+                  assign rl_all_label = 'Alle'
+                elsif rl_loc == 'en'
+                  assign rl_size_label = 'Size'
+                  assign rl_all_label = 'All'
+                endif
+              -%}
+              <div class="rl-sale-sizes" data-rl-sale-sizes data-all-label="{{ rl_all_label | escape }}" hidden>
+                <span class="rl-sale-sizes__label">{{ rl_size_label }}</span>
+                <div class="rl-sale-sizes__track" role="group" aria-label="{{ rl_size_label | escape }}" data-rl-sale-sizes-track></div>
+              </div>
+            {%- endif -%}
             <div
               class="main-collection__products-grid"
               style="
@@ -236,6 +304,24 @@
                   {%- if rs_has_real_media == blank -%}
                     {%- continue -%}
                   {%- endif -%}
+                  {%- if rl_sale_gate -%}
+                    {%- assign rl_gate_needle = ',' | append: product.id | append: ',' -%}
+                    {%- unless rl_gate_ids contains rl_gate_needle -%}
+                      {%- continue -%}
+                    {%- endunless -%}
+                  {%- endif -%}
+                  {%- if rl_sale_page -%}
+                    {%- capture rl_offers -%}{%- render 'rl-sale-offers', product: product -%}{%- endcapture -%}
+                    {%- assign rl_offers = rl_offers | strip -%}
+                    {%- if rl_offers == blank -%}
+                      {%- continue -%}
+                    {%- endif -%}
+                    {%- assign plp_visible_count = plp_visible_count | plus: 1 -%}
+                    <div class="rl-sale-slot" data-rl-sale-slot data-offers="{{ rl_offers | escape }}">
+                      {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product %}
+                    </div>
+                    {%- continue -%}
+                  {%- endif -%}
                   {%- assign plp_visible_count = plp_visible_count | plus: 1 -%}
                   {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product %}
                 {% endfor %}
@@ -252,6 +338,98 @@
             {%- endif -%}
           </div>
         </div>
+        {%- if rl_sale_page -%}
+          <script>
+            (function () {
+              var box = document.querySelector('[data-rl-sale-sizes]');
+              var track = box && box.querySelector('[data-rl-sale-sizes-track]');
+              var slots = Array.prototype.slice.call(document.querySelectorAll('[data-rl-sale-slot]'));
+              var countEl = document.querySelector('[data-commerce-result-count]');
+              if (!box || !track || !slots.length) return;
+              var countText = countEl ? countEl.textContent : '';
+              var letters = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
+              function rank(s) {
+                var m = /^(\d+(?:[.,]\d+)?)(?:\s+(\d)\/(\d))?$/.exec(s);
+                if (m) return parseFloat(m[1].replace(',', '.')) + (m[2] ? m[2] / m[3] : 0);
+                var i = letters.indexOf(s.toUpperCase());
+                return i >= 0 ? 1000 + i : 2000;
+              }
+              var bySize = {};
+              slots.forEach(function (slot) {
+                slot._offers = {};
+                (slot.getAttribute('data-offers') || '').split(';').forEach(function (o) {
+                  var p = o.split('~');
+                  if (p.length < 4 || !p[0]) return;
+                  var prev = slot._offers[p[0]];
+                  if (!prev || +p[1] < prev.cents) slot._offers[p[0]] = { cents: +p[1], price: p[2], compare: p[3] };
+                });
+                Object.keys(slot._offers).forEach(function (s) { bySize[s] = (bySize[s] || 0) + 1; });
+              });
+              var sizes = Object.keys(bySize).sort(function (a, b) { return rank(a) - rank(b) || a.localeCompare(b); });
+              if (!sizes.length) return;
+              function chip(value, label, n) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'rl-sale-sizes__chip';
+                b.setAttribute('data-size', value);
+                b.setAttribute('aria-pressed', 'false');
+                b.textContent = label;
+                if (n) { var c = document.createElement('span'); c.className = 'rl-sale-sizes__n'; c.textContent = n; b.appendChild(c); }
+                track.appendChild(b);
+              }
+              chip('', box.getAttribute('data-all-label') || 'Toutes', 0);
+              sizes.forEach(function (s) { chip(s, s, bySize[s]); });
+              box.hidden = false;
+              function setPrice(slot, offer) {
+                var el = slot.querySelector('.product-card-plp-price');
+                if (!el) return;
+                if (slot._html == null) slot._html = el.innerHTML;
+                if (!offer) { el.innerHTML = slot._html; return; }
+                el.innerHTML = slot._html;
+                var from = el.querySelector('.product-card-plp-price__from');
+                var cmp = el.querySelector('.product-card-plp-price__compare');
+                var cur = el.querySelector('.product-card-plp-price__current');
+                if (from) from.hidden = true;
+                if (cmp) { cmp.textContent = offer.compare; cmp.hidden = false; }
+                if (cur) { cur.textContent = offer.price; cur.classList.add('product-card-plp-price__current--sale'); }
+              }
+              function apply(size, push) {
+                var shown = 0;
+                slots.forEach(function (slot) {
+                  var offer = size ? slot._offers[size] : null;
+                  var visible = !size || !!offer;
+                  slot.hidden = !visible;
+                  if (visible) { shown++; setPrice(slot, offer); }
+                });
+                Array.prototype.forEach.call(track.children, function (b) {
+                  var on = b.getAttribute('data-size') === size;
+                  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                  if (on && size) track.scrollLeft = b.offsetLeft - (track.clientWidth - b.offsetWidth) / 2;
+                });
+                if (countEl) countEl.textContent = countText.replace(/\d[\d'’.,]*/, String(shown));
+                if (push !== false) {
+                  var u = new URL(window.location.href);
+                  if (size) u.searchParams.set('taille', size); else u.searchParams.delete('taille');
+                  history.replaceState(null, '', u.toString());
+                }
+              }
+              track.addEventListener('click', function (e) {
+                var b = e.target.closest('.rl-sale-sizes__chip');
+                if (b) apply(b.getAttribute('data-size'));
+              });
+              var url = new URL(window.location.href);
+              var legacy = url.searchParams.get('filter.v.option.size');
+              if (legacy) {
+                url.searchParams.delete('filter.v.option.size');
+                url.searchParams.set('taille', legacy);
+                window.location.replace(url.toString());
+                return;
+              }
+              var wanted = url.searchParams.get('taille') || '';
+              apply(bySize[wanted] ? wanted : '', false);
+            })();
+          </script>
+        {%- endif -%}
       {% endpaginate %}
     {% endif %}
   </div>
@@ -402,6 +580,74 @@
 </div>
 
 {% stylesheet %}
+  .rl-sale-slot {
+    display: contents;
+  }
+
+  .rl-sale-slot[hidden] {
+    display: none;
+  }
+
+  .rl-sale-sizes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 20px;
+  }
+
+  .rl-sale-sizes[hidden] {
+    display: none;
+  }
+
+  .rl-sale-sizes__label {
+    flex: 0 0 auto;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .rl-sale-sizes__track {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 0;
+  }
+
+  .rl-sale-sizes__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rl-sale-sizes__chip {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #d4d4d4;
+    border-radius: 999px;
+    background: #fff;
+    color: #171717;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    align-items: center;
+  }
+
+  .rl-sale-sizes__chip[aria-pressed='true'] {
+    background: #171717;
+    border-color: #171717;
+    color: #fff;
+  }
+
+  .rl-sale-sizes__n {
+    font-size: 11px;
+    opacity: 0.6;
+  }
+
   .shopify-section-main-collection {
     overflow: visible;
   }

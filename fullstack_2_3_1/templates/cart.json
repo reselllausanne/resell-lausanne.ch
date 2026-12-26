@@ -38,10 +38,10 @@
                 "step2_label": "",
                 "step3_text": "",
                 "step3_label": "",
-                "step_completed_text": "Vous bénéficiez de la livraison gratuite !",
+                "step_completed_text": "Félicitations, vous bénéficiez de la livraison gratuite en Suisse !",
                 "margin_top": 0,
                 "margin_bottom": 0,
-                "additional_class": "rs-cart-shipping-progress"
+                "additional_class": ""
               },
               "blocks": {}
             }

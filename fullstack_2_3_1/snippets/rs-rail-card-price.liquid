@@ -1,0 +1,34 @@
+{%- doc -%}
+  Lightweight price for home/PDP product rails (carousel cards).
+  One variant effective-price lookup — not full rs-product-price-snapshot (no variant loop).
+
+  Output pipe fields aligned with rs-product-price-snapshot indices used by image-tag-slider:
+  2 = display money (cents), 5 = show_from (1/0), 8 = min_present (1/0)
+
+  @param {product} product
+{%- enddoc -%}
+
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign min_present = 0
+  assign show_from = 0
+  assign min_price = 0
+
+  if v != blank
+    capture eff_raw
+      render 'rs-variant-effective-price', variant: v
+    endcapture
+    assign eff = eff_raw | strip | plus: 0
+    if eff > 0
+      assign min_present = 1
+      assign min_price = eff
+      if product.price_varies
+        assign show_from = 1
+      endif
+    elsif eff == 0 and product.price_varies == false
+      assign min_present = 1
+      assign min_price = 0
+    endif
+  endif
+-%}
+0|0|{{ min_price }}|0|0|{{ show_from }}|0|0|{{ min_present }}|0|0

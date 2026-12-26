@@ -1,0 +1,75 @@
+{%- doc -%}
+  Sale PLP Size counts from loaded products (offer + active Genre).
+  Skips Shopify count==0 values. Page-scoped (≤50).
+
+  @param {collection} collection
+  @param {string} [sale_mode]
+  @param {string} [sale_active_sizes]
+  @param {string} [sale_active_genders]
+{%- enddoc -%}
+{%- liquid
+  assign plp_mode = sale_mode | default: '' | strip
+  assign plp_sizes = sale_active_sizes | default: '' | strip
+  assign plp_genders = sale_active_genders | default: '' | strip
+  if plp_mode == blank and collection != blank
+    capture plp_params
+      render 'plp-sale-active-params', collection: collection
+    endcapture
+    assign plp_params = plp_params | strip
+    assign plp_mode = plp_params | split: '===' | first | strip
+    assign plp_genders = plp_params | split: '===' | last | strip
+  endif
+
+  assign plp_c_size_filter = nil
+  if plp_mode != blank
+    for filter in collection.filters
+      capture plp_kind
+        render 'plp-filter-kind', filter: filter
+      endcapture
+      assign plp_kind = plp_kind | strip
+      if plp_kind == 'size'
+        assign plp_c_size_filter = filter
+        break
+      endif
+    endfor
+  endif
+
+  assign plp_c_map = ''
+  if plp_mode != blank and plp_c_size_filter != blank
+    for filter_value in plp_c_size_filter.values
+      if filter_value.count == 0 and filter_value.active == false
+        continue
+      endif
+      assign want = filter_value.value | default: filter_value.label | append: '' | strip
+      if want == blank
+        continue
+      endif
+
+      assign gated_n = 0
+      for product in collection.products
+        unless product.available
+          continue
+        endunless
+        capture rs_has_real_media
+          render 'rs-product-has-real-media', product: product
+        endcapture
+        if rs_has_real_media == blank
+          continue
+        endif
+
+        for variant in product.variants
+          capture plp_v_ok
+            render 'plp-sale-variant-ok', variant: variant, mode: plp_mode, active_genders: plp_genders, force_size: want
+          endcapture
+          if plp_v_ok != blank
+            assign gated_n = gated_n | plus: 1
+            break
+          endif
+        endfor
+      endfor
+
+      assign plp_c_map = plp_c_map | append: '|' | append: want | append: ':' | append: gated_n
+    endfor
+  endif
+-%}
+{{- plp_c_map -}}

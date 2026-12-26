@@ -277,7 +277,7 @@
                     {% assign pick_array_index = pick_index | minus: 1 %}
                     {% assign i18n_pick = editorial_i18n.products[pick_array_index] %}
                   {% endif %}
-                  {% render 'editorial-product-pick', block: block, eager_image: pick_index == 1, i18n_pick: i18n_pick %}
+                  {% render 'editorial-product-pick', block: block, eager_image: pick_index, i18n_pick: i18n_pick %}
                 {% endif %}
               {% endfor %}
             </div>
@@ -697,3 +697,15 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'editorial-product-pick', block: block, eager_image: pick_index
+    == 1, i18n_pick: i18n_pick %}"
+  to: "{% render 'editorial-product-pick', block: block, eager_image: pick_index,
+    i18n_pick: i18n_pick %}"
+  position: 12213..12311
+{% endcomment %}

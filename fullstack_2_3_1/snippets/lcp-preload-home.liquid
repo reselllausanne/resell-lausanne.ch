@@ -1,10 +1,14 @@
 {%- comment -%}
   Homepage LCP preload — first tags in theme.liquid <head>.
-  Bundle slide is HTML (crisp text); keep classic Files preload for following slides.
+  URLs come from rl-hero-files-media.liquid (same srcsets as rendered <picture>).
+
+  Shopify Files (Admin → Content → Files):
+  - hero-asics-gel-kayano-mobile-v5.webp
+  - hero-asics-gel-kayano-desktop-v6.webp
 {%- endcomment -%}
 
 {% render 'rl-hero-files-media',
   mode: 'preload',
-  mobile_file: 'resell-lausanne-back-to-school-mobile-v2.png',
-  desktop_file: 'resell-lausanne-back-to-school-desktop-v2.webp'
+  mobile_file: 'hero-asics-gel-kayano-mobile-v5.webp',
+  desktop_file: 'hero-asics-gel-kayano-desktop-v6.webp'
 %}

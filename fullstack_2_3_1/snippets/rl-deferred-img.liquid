@@ -12,6 +12,7 @@
   @param height {number}
   @param class {string} - optional extra classes
   @param eager {boolean} - skip deferral (LCP / above fold)
+  @param native_lazy {boolean} - with eager: real src but loading="lazy" (first cards of a rail that sits below the fold)
 {% endcomment %}
 {% liquid
   assign rl_placeholder = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='
@@ -23,7 +24,7 @@
 {% if eager %}
   <img
     class="{{ img_class }}"
-    loading="eager"
+    loading="{% if native_lazy %}lazy{% else %}eager{% endif %}"
     decoding="async"
     src="{{ lazy_src }}"
     {% if lazy_srcset != blank %}

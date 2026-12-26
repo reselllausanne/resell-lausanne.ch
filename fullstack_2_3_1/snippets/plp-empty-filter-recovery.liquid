@@ -1,0 +1,85 @@
+{%- comment -%}
+  Baymard: empty results with recovery — list active filters to remove.
+  @param {object} filters_source - collection or search
+  @param {boolean} [sale_size_gate_emptied] - Size gate hid all Shopify matches
+  @param {object} [paginate_object] - optional; next-page hint when sparse
+{%- endcomment -%}
+{%- liquid
+  assign plp_empty_af = 0
+  for filter in filters_source.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign plp_empty_af = plp_empty_af | plus: 1
+      endif
+    else
+      assign plp_empty_af = plp_empty_af | plus: filter.active_values.size
+    endif
+  endfor
+
+  if template.name == 'search'
+    assign plp_empty_clear = routes.search_url | append: '?q=' | append: filters_source.terms | url_encode | append: '&options[prefix]=last'
+  else
+    assign plp_empty_clear = filters_source.url
+  endif
+
+  assign plp_gate_emptied = false
+  if sale_size_gate_emptied == true or sale_size_gate_emptied == 'true'
+    assign plp_gate_emptied = true
+  endif
+
+  assign plp_empty_next = blank
+  if plp_gate_emptied and paginate_object != blank and paginate_object.pages > 1 and paginate_object.next != blank
+    assign plp_empty_next = paginate_object.next.url
+  endif
+-%}
+<div class="main-collection__empty-wrap" data-ref="plp-empty-recovery">
+  {%- if plp_empty_af > 0 -%}
+    {%- if plp_gate_emptied -%}
+      <p class="main-collection__empty">{{ 'collections.filters.empty_sale_size' | t }}</p>
+      <p class="main-collection__empty-hint">{{ 'collections.filters.empty_sale_size_hint' | t }}</p>
+    {%- else -%}
+      <p class="main-collection__empty">{{ 'collections.filters.empty_with_filters' | t }}</p>
+      <p class="main-collection__empty-hint">{{ 'collections.filters.empty_try_remove' | t }}</p>
+    {%- endif -%}
+    <ul class="main-collection__empty-chips">
+      {%- for filter in filters_source.filters -%}
+        {%- case filter.type -%}
+          {%- when 'price_range' -%}
+            {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+              {%- liquid
+                assign price_min = filter.min_value.value | default: 0 | money_without_currency | strip
+                assign price_max = filter.max_value.value | default: filter.range_max | money_without_currency | strip
+              -%}
+              <li>
+                <a class="main-collection__empty-chip" href="{{ filter.url_to_remove }}">
+                  <span>{{ filter.label }}: {{ price_min }}–{{ price_max }}</span>
+                  <span aria-hidden="true">×</span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- else -%}
+            {%- for value in filter.active_values -%}
+              <li>
+                <a class="main-collection__empty-chip" href="{{ value.url_to_remove }}">
+                  <span>{{ value.label }}</span>
+                  <span aria-hidden="true">×</span>
+                </a>
+              </li>
+            {%- endfor -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </ul>
+    {%- if plp_empty_next != blank -%}
+      <p class="main-collection__empty-hint">
+        <a class="main-collection__empty-clear" href="{{ plp_empty_next }}">
+          {{ 'collections.filters.empty_sale_size_next_page' | t }}
+        </a>
+      </p>
+    {%- endif -%}
+    <a class="main-collection__empty-clear" href="{{ plp_empty_clear }}">
+      {{ 'collections.filters.clear' | t }}
+    </a>
+  {%- else -%}
+    <p class="main-collection__empty">{{ 'collections.empty' | t }}</p>
+  {%- endif -%}
+</div>
