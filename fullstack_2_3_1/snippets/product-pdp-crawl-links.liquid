@@ -36,20 +36,57 @@
   assign link_count = 0
   assign link_limit = 6
 
+  comment
+    Other models of the same brand (menu order): the first five, then three that turn with the product,
+    so every model page gets links from its brand's product pages.
+  endcomment
+  capture rl_bm_payload
+    render 'rl-pdp-brand-model', product: product, primary_collection_handle: primary_collection_handle
+  endcapture
+  assign rl_bm_fields = rl_bm_payload | strip | split: '|'
+  assign rl_brand_handle = rl_bm_fields[0] | default: '' | strip
+  assign rl_sibling_items = rl_bm_fields[2] | default: '' | split: ','
+  assign rl_family_handle = rl_bm_fields[3] | default: '' | strip
+  assign rl_family_title = ''
+  if rl_family_handle != blank and rl_sibling_items.size > 0
+    assign rl_family_col = collections[rl_family_handle]
+    if rl_family_col != blank
+      assign rl_family_title = rl_family_col.title
+    endif
+  endif
+  assign rl_sibling_fixed = 5
+  assign rl_sibling_turning = 3
+  assign rl_sibling_rest = rl_sibling_items.size | minus: rl_sibling_fixed
+  assign rl_sibling_seed = 0
+  if rl_sibling_rest > rl_sibling_turning
+    assign rl_sibling_seed = product.id | modulo: rl_sibling_rest
+  endif
+
   assign rl_loc = request.locale.iso_code | default: 'fr' | slice: 0, 2
   case rl_loc
     when 'de'
+      assign rl_models_title = 'Weitere Modelle von ' | append: rl_family_title
+    when 'en'
+      assign rl_models_title = 'More ' | append: rl_family_title | append: ' models'
+    else
+      assign rl_models_title = 'Autres modèles ' | append: rl_family_title
+  endcase
+  case rl_loc
+    when 'de'
       assign rl_explore_title = 'Siehe auch'
+      assign rl_sale_label = 'Sale'
       assign rl_all_label = 'Alle Sneaker'
       assign rl_new_label = 'Neuheiten'
       assign rl_cta_label = 'Ganze Kollektion'
     when 'en'
       assign rl_explore_title = 'See also'
+      assign rl_sale_label = 'Sale'
       assign rl_all_label = 'All sneakers'
       assign rl_new_label = 'New in'
       assign rl_cta_label = 'Full collection'
     else
       assign rl_explore_title = 'À voir aussi'
+      assign rl_sale_label = 'Soldes'
       assign rl_all_label = 'Toutes nos paires'
       assign rl_new_label = 'Nouveautés'
       assign rl_cta_label = 'Voir toute la collection'
@@ -59,7 +96,7 @@
     Internal-link mesh: collections with the most search demand (Ahrefs, CH, Nov 2026) where we rank 4-30.
     Every PDP links to them (minus its own taxonomy path) to push authority to those collection pages.
   endcomment
-  assign rl_priority = 'toutes-nos-paires|' | append: rl_all_label | append: ',derniers-produits|' | append: rl_new_label | append: ',soldes|Soldes,alo-yoga|Alo Yoga,supreme|Supreme,denim-tears|Denim Tears,nike-mind|Nike Mind,bape|BAPE,onitsuka-tiger-mexico|Onitsuka Tiger Mexico 66,nike-x-nocta|Nike x NOCTA,air-jordan-11|Air Jordan 11,yeezy-700|Yeezy 700,adidas-handball-spezial|Adidas Handball Spezial,air-jordan-x-travis-scott|Travis Scott,gel-nyc|Asics Gel-NYC,yeezy|Yeezy,nike-air-max-one|Air Max 1,fear-of-god-essentials|Essentials,ugg|UGG'
+  assign rl_priority = 'toutes-nos-paires|' | append: rl_all_label | append: ',derniers-produits|' | append: rl_new_label | append: ',soldes|' | append: rl_sale_label | append: ',alo-yoga|Alo Yoga,supreme|Supreme,denim-tears|Denim Tears,nike-mind|Nike Mind,bape|BAPE,onitsuka-tiger-mexico|Onitsuka Tiger Mexico 66,nike-x-nocta|Nike x NOCTA,air-jordan-11|Air Jordan 11,yeezy-700|Yeezy 700,adidas-handball-spezial|Adidas Handball Spezial,air-jordan-x-travis-scott|Travis Scott,gel-nyc|Asics Gel-NYC,yeezy|Yeezy,nike-air-max-one|Air Max 1,fear-of-god-essentials|Essentials,ugg|UGG'
   assign rl_priority_items = rl_priority | split: ','
 
   comment
@@ -75,10 +112,64 @@
   assign rl_extra_limit = 12
 -%}
 
+{%- capture rl_sibling_links -%}
+  {%- if rl_family_title != blank -%}
+    {%- for rl_sib in rl_sibling_items -%}
+      {%- liquid
+        assign rl_sib_show = false
+        if forloop.index0 < rl_sibling_fixed
+          assign rl_sib_show = true
+        elsif rl_sibling_rest <= rl_sibling_turning
+          assign rl_sib_show = true
+        else
+          assign rl_sib_pos = forloop.index0 | minus: rl_sibling_fixed | minus: rl_sibling_seed | plus: rl_sibling_rest | modulo: rl_sibling_rest
+          if rl_sib_pos < rl_sibling_turning
+            assign rl_sib_show = true
+          endif
+        endif
+      -%}
+      {%- assign rl_sib_needle = ',' | append: rl_sib | append: ',' -%}
+      {%- if rl_seen contains rl_sib_needle -%}
+        {%- assign rl_sib_show = false -%}
+      {%- endif -%}
+      {%- if rl_sib_show -%}
+        {%- assign rl_sib_col = collections[rl_sib] -%}
+        {%- if rl_sib_col != blank and rl_sib_col.products_count > 0 -%}
+          <li class="rl-pdp-explore__item">
+            <a class="rl-pdp-explore__link" href="{{ rl_sib_col.url }}">{{ rl_sib_col.title | escape }}</a>
+          </li>
+          {%- assign rl_seen = rl_seen | append: rl_sib | append: ',' -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign rl_sibling_links = rl_sibling_links | strip -%}
+
 {%- if true -%}
   <nav class="rl-pdp-explore" aria-label="Explorer la sélection">
+    {%- if rl_sibling_links != blank -%}
+      <p class="rl-pdp-explore__label">{{ rl_models_title | escape }}</p>
+      <ul class="rl-pdp-explore__list rl-pdp-explore__list--models" role="list">
+        {{ rl_sibling_links }}
+      </ul>
+    {%- endif -%}
     <p class="rl-pdp-explore__label">{{ rl_explore_title }}</p>
     <ul class="rl-pdp-explore__list" role="list">
+      {%- comment -%} The product's own brand comes first when its path does not name it (a Supreme shirt filed under « Homme »). {%- endcomment -%}
+      {%- assign rl_brand_needle = ',' | append: rl_brand_handle | append: ',' -%}
+      {%- if rl_brand_handle != blank and taxonomy_handles_path != blank -%}
+        {%- unless rl_seen contains rl_brand_needle -%}
+          {%- assign rl_brand_col = collections[rl_brand_handle] -%}
+          {%- if rl_brand_col != blank and rl_brand_col.products_count > 0 -%}
+            <li class="rl-pdp-explore__item">
+              <a class="rl-pdp-explore__link" href="{{ rl_brand_col.url }}">{{ rl_brand_col.title | escape }}</a>
+            </li>
+            {%- assign rl_seen = rl_seen | append: rl_brand_handle | append: ',' -%}
+            {%- assign link_count = link_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
       {%- if taxonomy_handles_path != blank -%}
         {%- assign bc_labels = taxonomy_labels_path | split: '|' -%}
         {%- assign bc_handles = taxonomy_handles_path | split: '|' -%}

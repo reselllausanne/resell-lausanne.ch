@@ -4,11 +4,15 @@
   Output: collection handle string, or blank.
 
   Skips merchandising / catch-all buckets so a more specific collection wins.
+  Gender and catch-all clothing buckets are read last: at equal depth the brand or model collection wins
+  (a Supreme shirt is « Streetwear / Supreme », not « Sneakers Homme »).
 {% endcomment %}
 {% liquid
   assign best_handle = ''
   assign rl_breadcrumb_candidates = ''
   assign skip_merch = 'all,frontpage,express-delivery,nouveautes,soldes,soldes-48h,liquidation,archive' | split: ','
+  assign rl_late_buckets = 'homme,femme,enfant,vetements' | split: ','
+  assign rl_breadcrumb_late = ''
 
   for coll in product.collections
     assign lookup_handle = coll.handle | default: '' | strip | handleize
@@ -38,8 +42,21 @@
         assign lookup_handle = 'vetement-travis'
     endcase
 
+    assign is_late = false
+    for late_h in rl_late_buckets
+      if lookup_handle == late_h
+        assign is_late = true
+        break
+      endif
+    endfor
+    if is_late
+      assign rl_breadcrumb_late = rl_breadcrumb_late | append: lookup_handle | append: '|'
+      continue
+    endif
+
     assign rl_breadcrumb_candidates = rl_breadcrumb_candidates | append: lookup_handle | append: '|'
   endfor
+  assign rl_breadcrumb_candidates = rl_breadcrumb_candidates | append: rl_breadcrumb_late
 
   if rl_breadcrumb_candidates != blank
     capture taxonomy_payload
